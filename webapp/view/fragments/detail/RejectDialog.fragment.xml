@@ -1,0 +1,18 @@
+<c:FragmentDefinition xmlns="sap.m"
+    xmlns:c="sap.ui.core">
+    <Dialog id="idRejectDialog" title="{i18n>REJECT_TITLE}" class="sapUiResponsivePadding" busy="{detailModel>/pageBusy}" busyIndicatorDelay="0">
+        <content>
+            <VBox id="idRejectDialogVBox" class="sapUiSmallMargin">
+                <Text id="idRejectConfirmText" text="{i18n>REJECT_CONFIRM_MSG}" class="sapUiTinyMarginBottom"/>
+                <TextArea id="idRejectCommentsTextArea" placeholder="{i18n>REJECT_COMMENTS_PLACEHOLDER}" value="{detailModel>/rejectComment}" width="20rem" maxLength="1000"/>
+            </VBox>
+        </content>
+        <footer>
+            <Toolbar id="idRejectDialogToolbar">
+                <ToolbarSpacer id="idRejectDialogToolbarSpacer"/>
+                <Button id="idRejectDialogButton" type="Emphasized" text="{i18n>REJECT_BTN}" press=".onRejectConfirm"/>
+                <Button id="idCancelRejectButton" text="{i18n>CANCEL_BTN}" press="onRejectCancel" />
+            </Toolbar>
+        </footer>
+    </Dialog>
+</c:FragmentDefinition>

@@ -1,0 +1,120 @@
+<c:FragmentDefinition xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:c="sap.ui.core">
+    <VBox id="idTEDetailVBox" visible="{=%{contractType} === ${constants>/CONTRACT_TYPES/TIME_EXPENSE/KEY} &amp;&amp; !(%{productID} || '').includes(${constants>/DISBURSEMENT_PRODUCT/KEY})}">
+        <f:SimpleForm id="idTEPricingDetailSimpleForm" editable="true" layout="ColumnLayout" title="{i18n>TE_PRICING_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+            <Label id="idValidFromTEDetailLabel" text="{i18n>VALID_FROM_LBL}" required="true"/>
+            <Text id="idValidFromTEDetailText" text="{startDate}"/>
+            <Label id="idValidToTEDetailLabel" text="{i18n>VALID_TO_LBL}" required="true"/>
+            <Text id="idValidToTEDetailText" text="{endDate}"/>
+            <Label id="idDiscountTEDetailLabel" text="{i18n>DISCOUNT_PERCENT_LBL}" required="true"/>
+            <Text id="idDiscountTEDetailText" text="{discountPercentage}"/>
+        </f:SimpleForm>
+
+        <Table id="idTEDetailTable" items="{path: 'pricingConditions', sorter: {path: 'product', descending: false}}">
+            <columns>
+                <Column id="idRoleTEDetailColumn">
+                    <Label id="idRoleTEDetailLabel" text="{i18n>ROLE_COL}" required="true"/>
+                </Column>
+                <Column id="idRoleDescTEDetailColumn">
+                    <Label id="idRoleDescDetailLabel" text="{i18n>ROLE_DESC_COL}" required="true"/>
+                </Column>
+                <Column id="idRateTEDetailColumn" hAlign="End">
+                    <Label id="idRateTEDetailLabel" text="{i18n>PROJECT_RATE_COL}" required="true"/>
+                </Column>
+                <Column id="idCurrencyTEDetailColumn" width="6rem">
+                    <Label id="idCurrencyTEDetailLabel" text="{i18n>CURRENCY_COL}" required="true"/>
+                </Column>
+                <Column id="idPerTEDetailColumn" hAlign="End" width="4rem">
+                    <Label id="idPerTEDetailLabel" text="{i18n>PER_COL}" required="true"/>
+                </Column>
+                <Column id="idUOMTEDetailColumn">
+                    <Label id="idUOMTEDetailLabel" text="{i18n>UOM_COL}" required="true"/>
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem id="idTEDetailColumnListItem">
+                    <cells>
+                        <Text id="idProductDetailText" text="{product}"/>
+                        <Text id="idProductDescriptionTEDetailText" text="{productDescription}"/>
+                        <Text id="idAmountPricingDetailText" text="{amount}"/>
+                        <Text id="idCurrencyTEDetailText" text="{workPackage/project/currency}"/>
+                        <Text id="idPricingUnitDetailText" text="{pricingUnit}"/>
+                        <Text id="idUnitOfMeasureDetailText" text="{unitOfMeasure}"/>
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </VBox>
+
+    <VBox id="idUsageDetailVBox" visible="{=%{contractType} === ${constants>/CONTRACT_TYPES/USAGE/KEY}}">
+        <f:SimpleForm id="idUsagePricingDetailSimpleForm" editable="true" layout="ColumnLayout" title="{i18n>USAGE_PRICING_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+            <Label id="idValidFromUsageDetailLabel" text="{i18n>VALID_FROM_LBL}"/>
+            <Text id="idValidFromUsageDetailText" text="{startDate}"/>
+            <Label id="idValidToUsageDetailLabel" text="{i18n>VALID_TO_LBL}"/>
+            <Text id="idValidToUsageDetailText" text="{endDate}"/>
+        </f:SimpleForm>
+
+        <VBox id="idBaseDetailVBox" items="{path: 'pricingConditions'}">
+            <f:SimpleForm id="idUsageBaseDetailSimpleForm" editable="true" layout="ColumnLayout" title="{i18n>BASE_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+                <Label id="idAmountUsageBaseDetailLabel" text="{i18n>MIN_AMT_LBL}" required="true"/>
+                <Text id="idAmountUsageBaseDetailText" text="{amount}"/>
+                <Label id="idCurrencyUsageBaseDetailLabel" text="{i18n>CURRENCY_LBL}" required="true"/>
+                <Text id="idCurrencyUsageBaseDetailText" text="{workPackage/project/currency}"/>
+            </f:SimpleForm>
+        </VBox>
+
+        <VBox id="idStaticDetailVBox" items="{path: 'pricingConditions'}">
+            <f:SimpleForm id="idUsageStaticDetailSimpleForm" editable="true" layout="ColumnLayout" title="{i18n>STATIC_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+                <Label id="idAmountUsageStaticDetailLabel" text="{i18n>FLAT_RATE_LBL}" required="true"/>
+                <Text id="idAmountUsageStaticDetailInput" text="{amount}"/>
+                <Label id="idCurrencyUsageStaticDetailLabel" text="{i18n>CURRENCY_LBL}" required="true"/>
+                <Text id="idCurrencyUsageStaticDetailText" text="{workPackage/project/currency}"/>
+                <Label id="idPerStaticDetailLabel" text="{i18n>PER_LBL}" required="true"/>
+                <Text id="idPricingUnitStaticDetailText" text="{pricingUnit}"/>
+                <Label id="idUOMStaticDetailLabel" text="{i18n>UOM_LBL}" required="true"/>
+                <Text id="idUOMStaticDetailText" text="{unitOfMeasure}"/>
+            </f:SimpleForm>
+        </VBox>
+
+        <Table id="idUsageDetailTable" items="{path: 'pricingConditions', sorter: {path: 'scaleQuantityFrom', descending: false}}">
+            <headerToolbar>
+                <OverflowToolbar id="idUsageDetailOverflowToolbar">
+                    <Title id="idTierDetailTitle" text="{i18n>TIER_TITLE}"/>
+                </OverflowToolbar>
+            </headerToolbar>
+            <columns>
+                <Column id="idFromUsageDetailColumn" hAlign="End">
+                    <Label id="idScaleFromDetailLabel" text="{i18n>SCALE_QTY_FROM_LBL}" required="true"/>
+                </Column>
+                <Column id="idToUsageDetailColumn" hAlign="End">
+                    <Label id="idScaleToDetailLabel" text="{i18n>SCALE_QTY_TO_LBL}" required="true"/>
+                </Column>
+                <Column id="idAmountUsageDetailColumn" hAlign="End">
+                    <Label id="idAmountUsageDetailLabel" text="{i18n>PROJECT_AMT_COL}" required="true"/>
+                </Column>
+                <Column id="idCurrencyUsageDetailColumn" width="6rem">
+                    <Label id="idCurrencyUsageDetailLabel" text="{i18n>CURRENCY_COL}" required="true"/>
+                </Column>
+                <Column id="idPerUsageizardColumn" hAlign="End" width="4rem">
+                    <Label id="idPerUsageDetailLabel" text="{i18n>PER_COL}" required="true"/>
+                </Column>
+                <Column id="idUOMUsageDetailColumn">
+                    <Label id="idUOMUsageDetailLabel" text="{i18n>UOM_COL}" required="true"/>
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem id="idUsageDetailColumnListItem">
+                    <cells>
+                        <Text id="idFromUsageDetailText" text="{scaleQuantityFrom}"/>
+                        <Text id="idToUsageDetailText" text="{scaleQuantityTo}"/>
+                        <Text id="idAmountUsageDetailText" text="{amount}"/>
+                        <Text id="idCurrencyUsageDetailText" text="{workPackage/project/currency}"/>
+                        <Text id="idPricingUnitUsageDetailText" text="{pricingUnit}"/>
+                        <Text id="idUnitOfMeasureUsageDetailText" text="{unitOfMeasure}"/>
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </VBox>
+</c:FragmentDefinition>

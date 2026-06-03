@@ -1,0 +1,74 @@
+<c:FragmentDefinition xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:c="sap.ui.core">
+    <f:SimpleForm id="idDetailBasicInfoSimpleForm" editable="false" layout="ColumnLayout" title="{i18n>BASIC_INFO_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+        <f:content>
+            <Label id="idWorkPackageNameDetailLabel" text="{i18n>WP_NAME_LBL}" />
+            <Text id="idWorkPackageNameDetailInput" text="{workPackageName}"/>
+            <Label id="idWorkPackageDescriptionDetailLabel" text="{i18n>WP_DESC_LBL}" />
+            <Text id="idLongDescDetailText" text="{longDesc}"/>
+            <Label id="idDetailWorkPackageStartDateLabel" text="{i18n>WP_START_DATE_LBL}" />
+            <Text id="idDetailStartDateWPText" text="{startDate}"/>
+            <Label id="idDetailWorkPackageEndDateLabel" text="{i18n>WP_END_DATE_LBL}" />
+            <Text id="idDetailEndDateWPText" text="{endDate}"/>
+            <Label id="idClosureReasonDetailWPLabel" text="{i18n>CLOSURE_REASON_LBL}" visible="{=%{transactionType} === ${constants>/TRANSACTION_TYPES/DOWNSELL_WP/KEY}}"/>
+            <Text id="idClosureReasonVHDetailWPText" text="{parts: [{path: 'closureReason'}, {path: 'vhModel>/ClosureReasonVH'}], formatter: '.formatter.formatDescriptionID'}" visible="{=%{transactionType} === ${constants>/TRANSACTION_TYPES/DOWNSELL_WP/KEY}}"/>
+            <Label id="idClosureEffectiveDateDetailWPLabel" text="{i18n>CLOSURE_EFFECTIVE_DATE_LBL}" visible="{=%{transactionType} === ${constants>/TRANSACTION_TYPES/DOWNSELL_WP/KEY}}"/>
+            <Text id="idClosureEffectiveDateDetailWPText" text="{effectiveDate}" visible="{=%{transactionType} === ${constants>/TRANSACTION_TYPES/DOWNSELL_WP/KEY}}"/>
+        </f:content>
+    </f:SimpleForm>
+    <f:SimpleForm id="idDetailServiceInfoSimpleForm" editable="false" layout="ColumnLayout" title="{i18n>SERVICE_INFO_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+        <f:content>
+            <Label id="idWorkPackageTypeDetailLabel" text="{i18n>WP_TYPE_LBL}" />
+            <Text id="idWorkPackageTypeDetailText" text="{workPackageType}"/>
+            <Label id="idContractTypeDetailLabel" text="{i18n>CONTRACT_TYPE_LBL}" />
+            <Text id="idContractTypeDetailText" text="{path: 'contractType', formatter: '.formatter.formatContractType'}"/>
+            <Label id="idProductIDDetailLabel" text="{i18n>PRODUCT_ID_LBL}" />
+            <Text id="idProductIDDetailText" text="{productID}"/>
+            <Label id="idProductDescriptionDetailLabel" text="{i18n>PRODUCT_DESC_LBL}" />
+            <Text id="idProductNameDetailText" text="{productDescription}"/>
+        </f:content>
+    </f:SimpleForm>
+    <f:SimpleForm id="idDetailFinanceInfoSimpleForm" editable="false" layout="ColumnLayout" title="{i18n>FINANCE_INFO_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+        <f:content>
+            <Label id="idProfitCenterDetailLabel" text="{i18n>PROFIT_CENTER_LBL}" />
+            <Text id="idProfitCenterDetailText" text="{profitCenter}"/>
+            <Label id="idAmountToBeBilledDetailLabel" text="{i18n>BILLED_AMT_LBL}" />
+            <Text id="idAmountDetailText" text="{billingAmount}"/>
+            <Label id="idWBSElementDetailLabel" text="{i18n>WBS_ELEMENT_LBL}" />
+            <Text id="idWBSDetailText" text="{wbsElement}"/>
+            <Label id="idDiscountPercentageDetailLabel" text="{i18n>DISCOUNT_PERCENT_LBL}" />
+            <Text id="idDiscountDetailText" text="{discount}"/>
+            <Label id="idACVDetailLabel" text="{i18n>ACV_LBL}" />
+            <Text id="idACVValueWPDetailText" text="{ACVValue}"/>
+            <Label id="idCombineDetailLabel" text="{i18n>OVERRIDE_BILLING_LBL}" />
+            <Text id="idCombineWPDetailInput" text="{combineWPForBilling}" />
+        </f:content>
+    </f:SimpleForm>
+    <f:SimpleForm id="idBlockedFunctionsDetailSimpleForm" editable="false" layout="ColumnLayout" title="{i18n>BLOCKED_FUNCTIONS_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+        <f:content>
+            <Label id="idTimeRecordingDetailLabel" text="{i18n>TIME_RECORDING_LBL}"/>
+            <Text id="idTimeRecordingBlockedDetailText" text="{timeRecordingBlocked}"/>
+            <Label id="idActivityAllocationDetailLabel" text="{i18n>ACTIVITY_ALLOC_LBL}"/>
+            <Text id="idActivityAllocationDetailText" text="{activityAllocationBlocked}"/>
+            <Label id="idConcurExpenseDetailLabel" text="{i18n>CONCUR_EXPENSE_LBL}"/>
+            <Text id="idConcurExpenseDetailText" text="{concurExpensePostingBlocked}"/>
+            <Label id="idPurchasingDetailLabel" text="{i18n>PURCHASING_LBL}"/>
+            <Text id="idPurchasingDetailText" text="{purchasingBlocked}"/>
+            <Label id="idOtherExpenseDetailLabel" text="{i18n>OTHER_EXPENSE_LBL}"/>
+            <Text id="idOtherExpenseDetailText" text="{otherExpensePostingBlocked}"/>
+        </f:content>
+    </f:SimpleForm>
+    <f:SimpleForm id="idDetailOtherInfoSimpleForm" editable="false" layout="ColumnLayout" title="{i18n>OTHER_INFO_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+        <f:content>
+            <Label id="idBridgeCategoryDetailLabel" text="{i18n>BRIDGE_CATEGORY_LBL}" />
+            <Text id="idBridgeCategoryDetailText" text="{transactionType}"/>
+            <Label id="idAffiliateIndicatorDetailLabel" text="{i18n>AFFILIATE_IND_LBL}" />
+            <Text id="idAffiliateIndicatorDetailText" text="{= %{affiliateIndicator} ? ${i18n>YES_TXT} : ${i18n>NO_TXT}}"/>
+            <Label id="idAffiliatePRNoDetailLabel" text="{i18n>AFFILIATE_PR_NO_LBL}" />
+            <Text id="idAffiliatePONumDetailInput" text="{affiliatePONum}"/>
+            <Label id="idWPOppIDWizardLabel" text="{i18n>WP_OPPORTUNITY_LBL}"/>
+            <Text id="idWPOppIDText" text="{opportunityID}" visible="{=%{transactionType} === ${constants>/TRANSACTION_TYPES/UPSELL/KEY}}"/>
+        </f:content>
+    </f:SimpleForm>
+</c:FragmentDefinition>

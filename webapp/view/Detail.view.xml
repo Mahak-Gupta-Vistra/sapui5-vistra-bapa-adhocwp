@@ -1,0 +1,61 @@
+<mvc:View controllerName="com.vistra.bapa.adhocwp.controller.Detail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.f"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core" displayBlock="true" height="100%" busyIndicatorDelay="0">
+    <f:DynamicPage fitContent="true" id="idDetailDynamicPage" stickySubheaderProvider="idDetailIconTabHeader" preserveHeaderStateOnScroll="true" showFooter="{=%{status} === ${constants>/STATUSES/SUBMITTED/KEY}}" busy="{detailModel>/pageBusy}" busyIndicatorDelay="0">
+        <f:title>
+            <f:DynamicPageTitle id="idDetailDynamicPageTitle">
+                <f:heading>
+                    <VBox id="idDetailHeadingVbox">
+                        <Title id="idProjectDescDetailTitle" text="{projectName}"/>
+                        <ObjectAttribute id="idProjectID" text="{projectID}" />
+                    </VBox>
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:header>
+            <f:DynamicPageHeader id="idDetailDynamicPageHeader" pinnable="true">
+                <f:content>
+                    <HBox id="idDetailHeaderHbox" justifyContent="SpaceBetween" alignContent="Center">
+                        <VBox id="idVboxDetailPageHeaderOne">
+                            <ObjectAttribute id="idCustomer" title="{i18n>CUSTOMER_TITLE}" text="{customerName}" />
+                            <ObjectAttribute id="idOppID" title="{i18n>OPPORTUNITY_TITLE_ID}" text="{opportunityID}" />
+                            <ObjectAttribute id="idTransactionTypeDetailObjectAttribute" title="{i18n>TRANSACTION_TYPE_LBL}" text="{path: 'transactionType', formatter: '.formatter.formatTransactionTypeText'}" />
+                        </VBox>
+                        <VBox id="idVboxDetailPageHeaderTwo">
+                            <Text id="idTextDetailPageHeader" text="{i18n>STATUS_TEXT}" class="sapUiLargeText"/>
+                            <ObjectStatus id="idBtnDetailPageHeaderOne" text="{path: 'status', formatter: '.formatter.formatStatusText'}" state="{path:'status',formatter:'.formatter.formatStatusColour'}" class="sapMObjectStatusLarge" />
+                        </VBox>
+                    </HBox>
+                </f:content>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+                <IconTabBar id="idDetailIconTabHeader" selectedKey="{detailModel>/iconTabKey}" stretchContentHeight="{=%{detailModel>/iconTabKey} !== ${constants>/ICON_TAB_KEYS/HEADER}}" select="onIconTabBarSelect">
+                    <items>
+                        <IconTabFilter id="idHeaderDetailIconTabFilter" key="{constants>/ICON_TAB_KEYS/HEADER}" text="{i18n>HEADER_TAB}">
+                            <core:Fragment fragmentName="com.vistra.bapa.adhocwp.view.fragments.detail.ProjectHeader" type="XML"/>
+                        </IconTabFilter>
+                        <IconTabFilter id="idWorkPackagesDetailIconTabFilter" key="{constants>/ICON_TAB_KEYS/WORK_PACKAGES}" text="{i18n>WORK_PACKAGE_TAB}">
+                            <f:FlexibleColumnLayout id="idDetailFlexibleColumnLayout" defaultTransitionNameBeginColumn="show" defaultTransitionNameMidColumn="show" layout="{detailModel>/layout}" backgroundDesign="Transparent">
+                                <f:beginColumnPages>
+                                    <core:Fragment fragmentName="com.vistra.bapa.adhocwp.view.fragments.detail.WorkPackageList" type="XML"/>
+                                </f:beginColumnPages>
+                            </f:FlexibleColumnLayout>
+                        </IconTabFilter>
+                        <IconTabFilter id="idAuditLogIconTabFilter" key="{constants>/ICON_TAB_KEYS/AUDIT_LOG}" text="{i18n>AUDIT_LOG_TAB}">
+                            <core:Fragment fragmentName="com.vistra.bapa.adhocwp.view.fragments.detail.AuditLog" type="XML"/>
+                        </IconTabFilter>
+                    </items>
+                </IconTabBar>
+        </f:content>
+        <f:footer>
+            <Toolbar id="idDetailOverflowToolbar">
+                <ToolbarSpacer id="idDetailToolbarSpacer"/>
+                <Button id="idApproveButton" text="{i18n>APPROVE_BTN}" type="Accept" press="onApprove" visible="{=%{status} === ${constants>/STATUSES/SUBMITTED/KEY}}" enabled="{=!!%{detailModel>/loggedInUser} &amp;&amp; %{detailModel>/loggedInUser} !== %{modifiedBy}}"/>
+                <Button id="idRejectButton" text="{i18n>REJECT_BTN}" type="Reject" press="onReject" visible="{=%{status} === ${constants>/STATUSES/SUBMITTED/KEY}}" enabled="{=!!%{detailModel>/loggedInUser} &amp;&amp; %{detailModel>/loggedInUser} !== %{modifiedBy}}"/>
+            </Toolbar>
+        </f:footer>
+    </f:DynamicPage>
+</mvc:View>

@@ -1,0 +1,66 @@
+<c:FragmentDefinition xmlns="sap.m"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:c="sap.ui.core">
+    <smartTable:SmartTable id="idS4ProjectsSmartTable" entitySet="S4Projects" tableType="ResponsiveTable" showRowCount="true" useVariantManagement="true" persistencyKey="com.vistra.bapa.adhocwp.s4" header="{i18n>S4_PROJECTS_ICON_TAB}" enableCopy="false" enableExport="true" exportType="UI5Client" enableAutoColumnWidth="true" enableAutoBinding="true" beforeRebindTable=".onBeforeRebindS4" initiallyVisibleFields="colCustomer,colOppId,colOrgId,colCdm,colProject,colBillTo,colCurr,colEdit">
+        <Table id="idDashboardS4ProjectsTable" growing="true" growingThreshold="100" sticky="ColumnHeaders,HeaderToolbar" mode="None" itemPress="onEditProject" inset="false" autoPopinMode="true">
+            <columns>
+                <Column id="idCustomerS4Column">
+                    <customData>
+                        <c:CustomData key="p13nData" value='{"columnKey":"customerName","leadingProperty":"customerName","filterProperty":"customerName","sortProperty":"customerName"}'/>
+                    </customData>
+                    <Label id="idSoldtoS4ColumnLabel" text="{i18n>SOLD_TO_COL}" />
+                </Column>
+                <Column id="idOpportunityS4DashboardColumn">
+                    <customData>
+                        <c:CustomData key="p13nData" value='{"columnKey":"opportunityID","leadingProperty":"opportunityID","filterProperty":"opportunityID","sortProperty":"opportunityID"}'/>
+                    </customData>
+                    <Label id="idOpportunityIDS4ColumnLabel" text="{i18n>OPPORTUNITY_ID_COL}" wrapping="true"/>
+                </Column>
+                <Column id="idServiceOrgS4Column">
+                    <customData>
+                        <c:CustomData key="p13nData" value='{"columnKey":"organizationID","leadingProperty":"organizationID","filterProperty":"organizationID","sortProperty":"organizationID"}'/>
+                    </customData>
+                    <Label id="idServiceOrganizationS4ColumnLabel" text="{i18n>SERVICE_ORG_COL}" wrapping="true"/>
+                </Column>
+                <Column id="idCDMS4Column">
+                    <customData>
+                        <c:CustomData key="p13nData" value='{"columnKey":"clientDeliveryMarket","leadingProperty":"clientDeliveryMarket","filterProperty":"clientDeliveryMarket","sortProperty":"clientDeliveryMarket"}'/>
+                    </customData>
+                    <Label id="idCDMColumnS4Label" text="{i18n>CDM_COL}" />
+                </Column>
+                <Column id="idProjectS4Column">
+                    <customData>
+                        <c:CustomData key="p13nData" value='{"columnKey":"projectName","leadingProperty":"projectName","filterProperty":"projectName","sortProperty":"projectName"}'/>
+                    </customData>
+                    <Label id="idProjectNameColumnS4Label" text="{i18n>PROJECT_COL}" wrapping="true"/>
+                </Column>
+                <Column id="idBillToS4Column">
+                    <customData>
+                        <c:CustomData key="p13nData" value='{"columnKey":"billToName","leadingProperty":"billToName","filterProperty":"billToName","sortProperty":"billToName"}'/>
+                    </customData>
+                    <Label id="idBilltoS4Label" text="{i18n>BILL_TO_COL}" />
+                </Column>
+                <Column id="idCurrencyDashboardS4Column">
+                    <customData>
+                        <c:CustomData key="p13nData" value='{"columnKey":"currency","leadingProperty":"currency","filterProperty":"currency","sortProperty":"currency"}'/>
+                    </customData>
+                    <Label id="idCurrencyColumnS4Label" text="{i18n>CURRENCY_COL}" />
+                </Column>
+            </columns>
+
+            <items>
+                <ColumnListItem id="idDashboardS4ColumnListItem" type="Navigation">
+                    <cells>
+                        <Text id="idNameCustomerS4Text" text="{customerName}"/>
+                        <Text id="idOpportunityIDDashboardS4Text" text="{opportunityID}" />
+                        <Text id="idOrganizationIDS4Text" text="{organizationID}"/>
+                        <Text id="idClientDeliveryMarketS4Text" text="{clientDeliveryMarket}"/>
+                        <Text id="idProjectNameS4Text" text="{projectName}" />
+                        <Text id="idBillToNameS4Text" text="{billToName}" />
+                        <Text id="idCurrencyS4Text" text="{currency}" />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </smartTable:SmartTable>
+</c:FragmentDefinition>

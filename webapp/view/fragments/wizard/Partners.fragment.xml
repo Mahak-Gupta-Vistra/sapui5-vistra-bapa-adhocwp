@@ -1,0 +1,50 @@
+<c:FragmentDefinition xmlns="sap.m"
+	xmlns:c="sap.ui.core">
+	<Table id="idPartnersWizardTable" growing="true" mode="None" inset="false" width="auto" autoPopinMode="true" class="sapUiSmallMarginTop">
+		<headerToolbar>
+			<OverflowToolbar id="idPartnerWizardOverflowToolbar">
+				<Title id="idPartnersWizardTitle" text="{i18n>PARTNERS_TITLE}" />
+			</OverflowToolbar>
+		</headerToolbar>
+		<columns>
+			<Column id="idPartnerFunctionWizardColumn">
+				<Label id="idPartnerFunctionWizardLabel" text="{i18n>PARTNER_FUNCTION_COL}"/>
+			</Column>
+			<Column id="idBPIDWizardColumn">
+				<Label id="idBusinessPartnerIDS4WizardLabel" text="{i18n>BP_ID_S4_COL}"/>
+			</Column>
+			<Column id="idBPartnerNameWizardColumn">
+				<Label id="idBusinessPartnersNameWizardLabel" text="{i18n>BP_NAME_COL}"/>
+			</Column>
+		</columns>
+		<items>
+			<ColumnListItem id="idSoldToWizardColumnListItem">
+				<cells>
+					<Text id="idSoldToText" text="{i18n>SOLD_TO_TXT}"/>
+					<Text id="idSAPCustomerIDPartnerText" text="{SAPCustomerID}"/>
+					<Text id="idCustomerNamePartnerText" text="{customerName}"/>
+				</cells>
+			</ColumnListItem>
+			<ColumnListItem id="idBillToWizardColumnListItem">
+				<cells>
+					<Text id="idBillToText" text="{i18n>BILL_TO_TXT}"/>
+					<Input id="idBillToSPartnerInput" autocomplete="false" value="{billToS4}" showSuggestion="true" suggestionItemSelected="onPartnerSelect($event, 'billToName')" change="onPartnerChange($event, 'billToName')" suggest="onSuggestCustomer" suggestionItems="{path: '/CustomersVH'
+					, sorter: {path: 'ID'} }" filterSuggests="false" enabled="{path: 'transactionType', targetType: 'any', formatter: '.formatter.isProjectEditable'}">
+						<c:ListItem id="idBillToSPartnerListItem" key="{ID}" text="{ID}" additionalText="{Description}"/>
+					</Input>
+					<Text id="idBillToNamePartnerText" text="{billToName}"/>
+				</cells>
+			</ColumnListItem>
+			<ColumnListItem id="idShipToWizardColumnListItem">
+				<cells>
+					<Text id="idShipToText" text="{i18n>SHIP_TO_TXT}"/>
+					<Input id="idShipToSPartnerInput" autocomplete="false" value="{shipToS4}" showSuggestion="true" suggestionItemSelected="onPartnerSelect($event, 'shipToName')" change="onPartnerChange($event, 'shipToName')" suggest="onSuggestCustomer" suggestionItems="{path: '/CustomersVH'
+					, sorter: {path: 'ID'} }" filterSuggests="false" enabled="{path: 'transactionType', targetType: 'any', formatter: '.formatter.isProjectEditable'}">
+						<c:ListItem id="idShipToSPartnerListItem" key="{ID}" text="{ID}" additionalText="{Description}"/>
+					</Input>
+					<Text id="idShipToNamePartnerText" text="{shipToName}"/>
+				</cells>
+			</ColumnListItem>
+		</items>
+	</Table>
+</c:FragmentDefinition>

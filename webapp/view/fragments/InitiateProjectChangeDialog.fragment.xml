@@ -1,0 +1,80 @@
+<c:FragmentDefinition xmlns="sap.m"
+    xmlns:c="sap.ui.core">
+    <Dialog id="idEditProjectDialog" title="{i18n>EDIT_PROJECT_TITLE}" busy="{dashboardModel>/pageBusy}" busyIndicatorDelay="0">
+        <content>
+            <VBox class="sapUiSmallMargin" id="idEditDialogVBox">
+                <Label id="idProjectNameEditLabel" text="{i18n>PROJECT_NAME_LBL}:"/>
+                <Text id="idProjectNameEditText" text="{dashboardModel>/editProject/projectName}"/>
+                <Label id="idSelectTransactionTypeLabel" text="{i18n>SELECT_TRANSACTION_LBL}:" class="sapUiTinyMarginTop"/>
+                <ComboBox id="idTransactionTypesVHComboBox" selectedKey="{dashboardModel>/editProject/transactionType}" placeholder="{i18n>TRANSACTION_TYPE_PLACEHOLDER}" items="{path: '/TransactionTypesVH', parameters: {$$updateGroupId: '$direct',
+                    $$groupId: '$direct'}, filters: [{path: 'ID', operator: 'EQ', value1: 'Downsell_WP'},{path: 'ID', operator: 'EQ', value1: 'Downsell_Project'}, {path: 'ID', operator: 'EQ', value1: 'Change'}]}">
+                    <c:Item id="idDescriptionEditTransactionTypeItem" key="{ID}" text="{Description}" />
+                </ComboBox>
+                <Label id="idClosureReasonEditLabel" text="{i18n>CLOSURE_REASON_LBL}" visible="{=%{dashboardModel>/editProject/transactionType} === ${constants>/TRANSACTION_TYPES/DOWNSELL_PROJECT/KEY}}" required="true"/>
+                <ComboBox id="idClosureReasonVHComboBox" selectedKey="{dashboardModel>/editProject/closureReason}" placeholder="{i18n>CLOSURE_REASON_PLACEHOLDER}" items="{ path: '/ClosureReasonVH', sorter: { path: 'Description' }}" visible="{=%{dashboardModel>/editProject/transactionType} === ${constants>/TRANSACTION_TYPES/DOWNSELL_PROJECT/KEY}}">
+                    <c:ListItem id="idDescriptionClosureVHListItem" key="{ID}" text="{Description}" additionalText="{ID}"/>
+                </ComboBox>
+                <Label id="idEffectiveDateEditLabel" text="{i18n>EFFECTIVE_DATE_LBL}" visible="{=%{dashboardModel>/editProject/transactionType} === ${constants>/TRANSACTION_TYPES/DOWNSELL_PROJECT/KEY}}" required="true"/>
+                <DatePicker id="idEffectiveDateEditDatePicker" dateValue="{dashboardModel>/editProject/effectiveDate}" visible="{=%{dashboardModel>/editProject/transactionType} === ${constants>/TRANSACTION_TYPES/DOWNSELL_PROJECT/KEY}}"/>
+                <Table id="idWorkPackagesEditTable" visible="{=${dashboardModel>/editProject/transactionType} === ${constants>/TRANSACTION_TYPES/DOWNSELL_WP/KEY}}" growing="true" sticky="ColumnHeaders,HeaderToolbar" mode="MultiSelect" inset="false" items="{path: 'dashboardModel>/editProject/workPackages', sorter: {path: 'productDescription', descending: true}}" width="auto" autoPopinMode="true">
+                    <columns>
+                        <Column id="idWorkPackageIDEditColumn">
+                            <Label id="idWorkPackageIDEditLabel" text="{i18n>WP_ID_COL}" wrapping="true"/>
+                        </Column>
+                        <Column id="idWorkPackageNameEditColumn">
+                            <Label id="idWorkPackageNameEditLabel" text="{i18n>WP_NAME_COL}" wrapping="true"/>
+                        </Column>
+                        <Column id="idDurationFromEditColumn">
+                            <Label id="idDurationFromEditLabel" text="{i18n>DURATION_FROM_COL}" wrapping="true"/>
+                        </Column>
+                        <Column id="idDurationToEditColumn">
+                            <Label id="idDurationToEditLabel" text="{i18n>DURATION_TO_COL}" wrapping="true"/>
+                        </Column>
+                        <Column id="idContractTypeEditColumn">
+                            <Label id="idContractTypeEditLabel" text="{i18n>CONTRACT_TYPE_COL}" wrapping="true"/>
+                        </Column>
+                        <Column id="idProductIDEditColumn">
+                            <Label id="idProductIDEditLabel" text="{i18n>PRODUCT_ID_COL}" wrapping="true"/>
+                        </Column>
+                        <Column id="idProductDescriptionEditColumn">
+                            <Label id="idProductDescriptionEditLabel" text="{i18n>PRODUCT_DESC_COL}" wrapping="true"/>
+                        </Column>
+                        <Column id="idClosureReasonEditColumn" importance="High" width="14rem">
+                            <Label id="idClosureReasonEditWPLabel" text="{i18n>CLOSURE_REASON_COL}" required="true"/>
+                        </Column>
+                        <Column id="idEffectiveDateEditColumn" importance="High" width="14rem">
+                            <Label id="idEffectiveDateEditWPLabel" text="{i18n>EFFECTIVE_DATE_COL}" required="true"/>
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem id="idSelectWorkPackageColumnListItem">
+                            <cells>
+                                <Text id="idWorkPackageIDEditText" text="{dashboardModel>workPackageID}"/>
+                                <Text id="idWorkPackageNameEditText" text="{dashboardModel>workPackageName}"/>
+                                <Text id="idWorkPackageStartDateEditText" text="{path: 'dashboardModel>workPackageStartDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'MMM dd, yyyy'}}"/>
+                                <Text id="idWorkPackageEndDateEditText" text="{path: 'dashboardModel>workPackageEndDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'MMM dd, yyyy'}}"/>
+                                <Text id="idContractTypeEditText" text="{path: 'dashboardModel>contractType', formatter: '.formatter.formatContractType'}"/>
+                                <Text id="idProductIDEditText" text="{dashboardModel>productID}"/>
+                                <Text id="idProductDescriptionEditText" text="{dashboardModel>productDescription}"/>
+                                <ComboBox id="idClosureReasonVHWPComboBox" selectedKey="{dashboardModel>closureReason}" placeholder="{i18n>CLOSURE_REASON_PLACEHOLDER}" items="{ path: '/ClosureReasonVH', sorter: { path: 'Description' }, templateShareable: false}">
+                                    <c:ListItem id="idDescriptionClosureVHEditWPListItem" key="{ID}" text="{Description}" additionalText="{ID}"/>
+                                </ComboBox>
+                                <DatePicker id="idEffectiveDateWPDatePicker" dateValue="{dashboardModel>effectiveDate}"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+        <footer>
+            <Toolbar id="idEditDialogToolbar">
+                <content>
+                    <ToolbarSpacer id="idEditDialogToolbarSpacer"/>
+                    <Button id="idSaveButton" type="Emphasized" text="{i18n>SAVE_BTN}" press="onSubmitProjectChange" enabled="{=!!${dashboardModel>/editProject/transactionType}}"/>
+                    <Button id="idCancelButton" text="{i18n>CANCEL_BTN}" press="onCancelEdit" ariaHasPopup="Dialog" />
+                </content>
+            </Toolbar>
+        </footer>
+    </Dialog>
+</c:FragmentDefinition>

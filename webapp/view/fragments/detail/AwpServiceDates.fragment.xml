@@ -1,0 +1,39 @@
+<c:FragmentDefinition xmlns="sap.m"
+    xmlns:c="sap.ui.core">
+    <Table id="idAwpServiceDatesTable" growing="true" items="{path: 'workpackageModel>/billingPlan', sorter: {path: 'billingDueDate', descending: false}}">
+        <headerToolbar>
+            <OverflowToolbar id="idAwpServiceDateToolbar">
+                <Title id="idAwpServiceDateTitle" text="{i18n>SERVICE_DATE_TITLE}"/>
+                <ToolbarSpacer id="idAwpServiceDateToolbarSpacer"/>
+            </OverflowToolbar>
+        </headerToolbar>
+        <columns>
+            <Column id="idAwpServiceStartDateColumn" visible="{= ${workpackageModel>/contractType} === ${constants>/CONTRACT_TYPES/PERIODIC_SRV/KEY} }">
+                <Label id="idAwpServiceStartDateLabel" text="{i18n>SERVICE_START_DATE_COL}" required="true"/>
+            </Column>
+            <Column id="idAwpServiceEndDateColumn" visible="{= ${workpackageModel>/contractType} === ${constants>/CONTRACT_TYPES/PERIODIC_SRV/KEY} }">
+                <Label id="idAwpServiceEndDateLabel" text="{i18n>SERVICE_END_DATE_COL}" required="true"/>
+            </Column>
+            <Column id="idAwpBillingDueColumn">
+                <Label id="idAwpBillingDueLabel" text="{i18n>BILLING_DUE_DATE_COL}" required="true"/>
+            </Column>
+            <Column id="idAwpAmountColumn" hAlign="End" visible="{= ${workpackageModel>/contractType} !== ${constants>/CONTRACT_TYPES/USAGE/KEY} &amp;&amp; ${workpackageModel>/contractType} !== ${constants>/CONTRACT_TYPES/TIME_EXPENSE/KEY} }">
+                <Label id="idAwpAmountLabel" text="{i18n>AMOUNT_COL}" required="true"/>
+            </Column>
+            <Column id="idAwpProcessStatusColumn" hAlign="End">
+                <Label id="idAwpProcessStatusLabel" text="{i18n>PROCESS_STATUS_COL}"/>
+            </Column>
+        </columns>
+        <items>
+            <ColumnListItem id="idAwpServiceDateColumnListItem">
+                <cells>
+                    <DatePicker id="idAwpServiceStartDatePicker" value="{workpackageModel>serviceStartDate}" placeholder="e.g. Dec 31, 2026"/>
+                    <DatePicker id="idAwpServiceEndDatePicker" value="{workpackageModel>serviceEndDate}" placeholder="e.g. Dec 31, 2026"/>
+                    <DatePicker id="idAwpBillingDueDatePicker" value="{workpackageModel>billingDueDate}" placeholder="e.g. Dec 31, 2026"/>
+                    <Input id="idAwpAmountInput" value="{workpackageModel>amount}" textAlign="End"/>
+                    <Text id="idAwpProcessingStatusText" text="{workpackageModel>processingStatus}"/>
+                </cells>
+            </ColumnListItem>
+        </items>
+    </Table>
+</c:FragmentDefinition>

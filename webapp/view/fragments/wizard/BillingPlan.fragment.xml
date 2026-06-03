@@ -1,0 +1,27 @@
+<c:FragmentDefinition xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:c="sap.ui.core">
+    <f:SimpleForm id="idBillingPlanWizardSimpleForm" editable="true" layout="ColumnLayout" title="{i18n>BILLING_PLAN_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+        <f:content>
+            <Label id="idBillingFrequencyLabel" text="{i18n>BILLING_FREQUENCY_LBL}" visible="{=%{path: 'contractType'} !== ${constants>/CONTRACT_TYPES/FIXED_PRICE/KEY}}"/>
+            <Select id="idBillingFrequencyWizardSelect" selectedKey="{billingFrequency}"
+                visible="{=%{path: 'contractType'} !== ${constants>/CONTRACT_TYPES/FIXED_PRICE/KEY}}"
+                enabled="{=%{path: 'project/transactionType'} === ${constants>/TRANSACTION_TYPES/NEW/KEY} || %{path: 'project/transactionType'} === ${constants>/TRANSACTION_TYPES/UPSELL/KEY} || %{path: 'project/transactionType'} === ${constants>/TRANSACTION_TYPES/UPSELL_CDM/KEY}}"
+                items="{path: 'constants>/BILLING_FREQUENCY'}">
+                <c:Item key="{constants>KEY}" text="{constants>DESC}"/>
+            </Select>
+            
+            <Label id="idFirstBillingDateLabel" text="{i18n>FIRST_BILLING_DATE_LBL}" required="true"/>
+            <DatePicker id="idFirstBillingDateDatePicker" value="{firstBillingDate}" enabled="{=%{path: 'project/transactionType'} === ${constants>/TRANSACTION_TYPES/NEW/KEY} || %{path: 'project/transactionType'} === ${constants>/TRANSACTION_TYPES/UPSELL/KEY} || %{path: 'project/transactionType'} === ${constants>/TRANSACTION_TYPES/UPSELL_CDM/KEY}}"/>
+            
+            <Label id="idFirstBillingAmountLabel" text="{i18n>FIRST_BILLING_AMT_LBL}" visible="{=%{path: 'contractType'} !== ${constants>/CONTRACT_TYPES/TIME_EXPENSE/KEY} &amp;&amp;  %{path: 'contractType'} !== ${constants>/CONTRACT_TYPES/USAGE/KEY}}" required="true"/>
+            <Input id="idFirstBillingAmountInput" value="{firstBillingAmount}" visible="{=%{path: 'contractType'} !== ${constants>/CONTRACT_TYPES/TIME_EXPENSE/KEY} &amp;&amp; %{path: 'contractType'} !== ${constants>/CONTRACT_TYPES/USAGE/KEY}}" enabled="{=%{path: 'project/transactionType'} === ${constants>/TRANSACTION_TYPES/NEW/KEY} || %{path: 'project/transactionType'} === ${constants>/TRANSACTION_TYPES/UPSELL/KEY} || %{path: 'project/transactionType'} === ${constants>/TRANSACTION_TYPES/UPSELL_CDM/KEY}}"/>
+            
+            <Label id="idSubsequentBillingDateLabel" text="{i18n>SUBSEQUENT_BILLING_DATE_LBL}" visible="{=%{path: 'contractType'} !== ${constants>/CONTRACT_TYPES/FIXED_PRICE/KEY} &amp;&amp; %{billingFrequency} !== ${constants>/BILLING_FREQ/ONE_OFF}}"/>
+            <DatePicker id="idSubsequentBillingDateWizardDatePicker" value="{subsequentBillingDate}" visible="{=%{path: 'contractType'} !== ${constants>/CONTRACT_TYPES/FIXED_PRICE/KEY} &amp;&amp; %{billingFrequency} !== ${constants>/BILLING_FREQ/ONE_OFF}}" enabled="{=%{path: 'project/transactionType'} === ${constants>/TRANSACTION_TYPES/NEW/KEY} || %{path: 'project/transactionType'} === ${constants>/TRANSACTION_TYPES/UPSELL/KEY} || %{path: 'project/transactionType'} === ${constants>/TRANSACTION_TYPES/UPSELL_CDM/KEY}}"/>
+            
+            <Label id="idSubsequentBillingAmountLabel" text="{i18n>SUBSEQUENT_BILLING_AMT_LBL}" visible="{=%{path: 'contractType'} !== ${constants>/CONTRACT_TYPES/FIXED_PRICE/KEY} &amp;&amp; %{path: 'contractType'} !== ${constants>/CONTRACT_TYPES/TIME_EXPENSE/KEY} &amp;&amp;  %{path: 'contractType'} !== ${constants>/CONTRACT_TYPES/USAGE/KEY}}"/>
+            <Input id="idSubsequentBillingAmountWizardInput" value="{subsequentBillingAmountPerCycle}" visible="{=%{path: 'contractType'} !== ${constants>/CONTRACT_TYPES/FIXED_PRICE/KEY} &amp;&amp; %{path: 'contractType'} !== ${constants>/CONTRACT_TYPES/TIME_EXPENSE/KEY} &amp;&amp;  %{path: 'contractType'} !== ${constants>/CONTRACT_TYPES/USAGE/KEY}}" enabled="{=%{path: 'project/transactionType'} === ${constants>/TRANSACTION_TYPES/NEW/KEY} || %{path: 'project/transactionType'} === ${constants>/TRANSACTION_TYPES/UPSELL/KEY} || %{path: 'project/transactionType'} === ${constants>/TRANSACTION_TYPES/UPSELL_CDM/KEY}}"/>
+        </f:content>
+    </f:SimpleForm>
+</c:FragmentDefinition>

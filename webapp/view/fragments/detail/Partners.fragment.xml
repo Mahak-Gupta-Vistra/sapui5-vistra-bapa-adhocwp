@@ -1,0 +1,16 @@
+<c:FragmentDefinition xmlns="sap.m"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:c="sap.ui.core">
+	<f:SimpleForm id="idDetailPartnersForm" editable="true" layout="ColumnLayout" title="{i18n>PARTNERS_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+		<f:content>
+			<Label id="idPartnerFuncLabel" text="{i18n>PARTNER_FUNCTION_LBL}"/>
+			<Text id="idPartnerFuncText"/>
+
+			<Label id="idBusinessIDLabel" text="{i18n>BP_ID_S4_LBL}"/>
+			<Text id="idBusinessIDText"/>
+
+			<Label id="idBusinessPartnerNameLabel" text="{i18n>BP_NAME_LBL}"/>
+			<Text id="idBusinessPartnerNameText"/>
+		</f:content>
+	</f:SimpleForm>
+</c:FragmentDefinition>

@@ -1,0 +1,52 @@
+<c:FragmentDefinition xmlns="sap.m"
+	xmlns:c="sap.ui.core">
+	<Table id="idAwpResourceManagementTable" growing="true" mode="None" inset="false" items="{path: 'workpackageModel>/workPackageResources', sorter: {path: 'resourceID'}}" width="auto" autoPopinMode="true">
+		<headerToolbar>
+			<OverflowToolbar id="idAwpResourceToolbar">
+				<Title id="idAwpResourceTitle" text="{i18n>RESOURCE_MANAGEMENT_TITLE}"/>
+				<ToolbarSpacer id="idAwpResourceToolbarSpacer"/>
+				<Button id="idAwpAddResourceButton" text="{i18n>ADD_RESOURCE_BTN}" press="onAddResource"/>
+			</OverflowToolbar>
+		</headerToolbar>
+		<columns>
+			<Column id="idAwpRoleColumn">
+				<Label id="idAwpRoleIDLabel" text="{i18n>ROLE_ID_LBL}"/>
+			</Column>
+			<Column id="idAwpDelivOrgColumn">
+				<Label id="idAwpDeliveryOrgLabel" text="{i18n>DELIV_ORG_ID_LBL}" wrapping="true"/>
+			</Column>
+			<Column id="idAwpResourceIDColumn">
+				<Label id="idAwpResourceIDLabel" text="{i18n>RESOURCE_ID_LBL}"/>
+			</Column>
+			<Column id="idAwpResourceNameColumn">
+				<Label id="idAwpResourceNameLabel" text="{i18n>RESOURCE_NAME_LBL}"/>
+			</Column>
+			<Column id="idAwpPlannedHoursColumn" hAlign="End">
+				<Label id="idAwpPlannedHoursLabel" text="{i18n>PLANNED_EFFORT_LBL}" wrapping="true"/>
+			</Column>
+			<Column id="idAwpConfirmationColumn" hAlign="Center" importance="High" width="6rem">
+				<Label id="idAwpConfirmationLabel" text="{i18n>CONFIRMATION_LBL}"/>
+			</Column>
+			<Column id="idAwpDeleteResourceColumn" hAlign="End" importance="High" width="3rem"/>
+		</columns>
+		<items>
+			<ColumnListItem id="idAwpResourceColumnListItem">
+				<cells>
+					<ComboBox id="idAwpResourceRoleVHComboBox" selectedKey="{workpackageModel>role}" showSecondaryValues="true" placeholder="{i18n>ROLE_PLACEHOLDER}" items="{ path: '/ResourceRoleVH', sorter: { path: 'Description' }, length: 200, templateShareable: false }">
+						<c:ListItem id="idAwpDescriptionResourceRoleListItem" key="{ID}" text="{Description}" additionalText="{ID}"/>
+					</ComboBox>
+					<ComboBox id="idAwpDeliveryOrgVHResourceComboBox" selectedKey="{workpackageModel>deliveryOrg}" placeholder="{i18n>DELIVERY_ORG_PLACEHOLDER}" items="{ path: '/DeliveryOrgVH', sorter: { path: 'Description' }, length: 200, templateShareable: false }">
+						<c:ListItem id="idAwpDescriptionDeliveryOrgResourceListItem" key="{Description}" text="{Description}"/>
+					</ComboBox>
+					<Input id="idAwpResourceIDInput" autocomplete="false" value="{workpackageModel>resourceID}" showSuggestion="true" change="onResourceChange($event, false)" suggest="onSuggestIDDesc" suggestionItems="{path: '/UpdateResourceVH', sorter: {path: 'ID'}, templateShareable: false}" filterSuggests="false" suggestionItemSelected="onChangeResourceSelected" placeholder="{i18n>RESOURCE_PLACEHOLDER}">
+						<c:ListItem id="idAwpDescriptionListItem" key="{PersonelNumber}" text="{Description}" additionalText="{PersonelNumber}"/>
+					</Input>
+					<Text id="idAwpResourceNameText" text="{workpackageModel>resourceName}"/>
+					<Input id="idAwpEffortInput" value="{workpackageModel>effort}" textAlign="End" placeholder="{i18n>EFFORT_PLACEHOLDER}"/>
+					<Switch id="idAwpIsConfirmedSwitch" state="{workpackageModel>isConfirmed}"/>
+					<Button id="idAwpDeleteResourceButton" icon="sap-icon://delete" type="Transparent" press="onDeleteResource"/>
+				</cells>
+			</ColumnListItem>
+		</items>
+	</Table>
+</c:FragmentDefinition>

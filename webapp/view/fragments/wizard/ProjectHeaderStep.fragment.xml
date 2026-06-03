@@ -1,0 +1,117 @@
+
+<c:FragmentDefinition xmlns="sap.m"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:c="sap.ui.core">
+	<Text id="idHeaderStepText" text="{i18n>HEADER_STEP_TXT}"/>
+	<c:Fragment fragmentName="com.vistra.bapa.adhocwp.view.fragments.wizard.Partners" type="XML"/>
+	<f:SimpleForm id="idHeaderStepSimpleForm" title="{i18n>GENERAL_DATA_TITLE}" editable="true" layout="ColumnLayout" columnsM="3" columnsL="4" columnsXL="6" class="sapUiSmallMarginTop">
+		<f:content>
+			<Label id="idProjectIDWizardHeaderLabel" text="{i18n>PROJECT_ID_LBL}" required="true"/>
+			<Text id="idProjectIDWizardHeaderText" text="{projectID}"/>
+			<Label id="idProjectNameWizardHeaderLabel" text="{i18n>PROJECT_NAME_LBL}" required="true"/>
+			<Text id="idProjectNameWizardHeaderText" text="{projectName}"/>
+			<Label id="idDurationFromWizardHeaderLabel" text="{i18n>DURATION_FROM_LBL}" required="true"/>
+			<DatePicker id="idStartDateWizardDatePicker" dateValue="{startDate}" enabled="{=%{path: 'transactionType'} === ${constants>/TRANSACTION_TYPES/NEW/KEY}}"/>
+			<Label id="idDurationToWizardHeaderLabel" text="{i18n>DURATION_TO_LBL}" required="true"/>
+			<DatePicker id="idEndDateWizardDatePicker" dateValue="{endDate}" enabled="{path: 'transactionType', targetType: 'any', formatter: '.formatter.isProjectEditable'}"/>
+			<Label id="idProjectManagerWizardHeaderLabel" text="{i18n>PROJECT_MANAGER_LBL}" required="true"/>
+			<Input id="idProjectManagerWizardHeaderInput" autocomplete="false" value="{projectManagerID}" showSuggestion="true" change=".onProjectManagerChanged" suggestionItemSelected="onProjectManagerSelect" suggest="onSuggestIDDesc" suggestionItems="{path: '/ResourceVH', sorter: {path: 'PersonExternalID'}}" showValueHelp="true" valueHelpRequest="onValueHelpRequest($event, ${constants>/VH_CONFIG/PROJECT_MANAGER})" filterSuggests="false" placeholder="{i18n>RESOURCE_PLACEHOLDER}" enabled="{path: 'transactionType', targetType: 'any', formatter: '.formatter.isProjectEditable'}">
+				<suggestionItems>
+					<c:ListItem id="idIdResourceHeaderListItem" key="{PersonExternalID}" text="{PersonExternalID}" additionalText="{Description}"/>
+				</suggestionItems>
+			</Input>
+			<Text id="idProjectManagerWizardName" text="{projectManagerName}"/>
+			<Label id="idStatusWizardHeaderLabel" text="{i18n>STAGE_LBL}" required="true"/>
+			<ComboBox id="idProjectStageWizardHeaderInput" selectedKey="{projectStage}" items="{path: '/ProjectStageVH', sorter: {path: 'ID'}}" placeholder="{i18n>RESOURCE_PLACEHOLDER}" enabled="{path: 'transactionType', targetType: 'any', formatter: '.formatter.isProjectStageEditable'}">
+				<c:Item id="idBillPrepStatusInputCore" key="{ID}" text="{Description}"/>
+			</ComboBox>
+			<Label id="idCurrencyWizardHeaderLabel" text="{i18n>CURRENCY_LBL}" required="true"/>
+			<Text id="idCurrencyWizardText" text="{currency}"/>
+			<Label id="idDescriptionWizardHeaderLabel" text="{i18n>DESC_LBL}"/>
+			<TextArea id="idProjectDescWizardHeaderTextArea" value="{projectDesc}" enabled="{path: 'transactionType', targetType: 'any', formatter: '.formatter.isProjectEditable'}"/>
+			<Label id="idServiceOrganizationWizardHeaderLabel" text="{i18n>SERVICE_ORG_LBL}" required="true"/>
+			<Text id="idOrganizationIDWizardText" text="{organizationName} ({organizationID})"/>
+			<Label id="idCostCenterWizardHeaderLabel" text="{i18n>COST_CENTER_LBL}" required="true"/>
+			<Text id="idCostCentreWizardHeaderText" text="{costCentreDesc} ({costCentre})"/>
+			<Label id="idProfitCenterWizardHeaderLabel" text="{i18n>PROFIT_CENTER_LBL}" required="true"/>
+			<Text id="idProfitCentreWizardHeaderText" text="{profitCentreDesc} ({profitCentre})"/>
+			<Label id="idPublicProjectWizardHeaderLabel" text="{i18n>PUBLIC_PROJECT_LBL}" required="true"/>
+			<CheckBox id="idPublicProjectWizardHeaderCheckBox" selected="{publicProject}" enabled="{path: 'transactionType', targetType: 'any', formatter: '.formatter.isProjectEditable'}"/>
+			<Label id="idRestrictUnstaffedPostingWizardHeaderLabel" text="{i18n>RESTRICT_POSTING_LBL}" required="true"/>
+			<CheckBox id="idRestrictPostingWizardHeaderCheckBox" selected="{restrictTimePosting}" enabled="false"/>
+			<Label id="idUseProjectBillingNewWizardHeaderLabel" text="{i18n>USE_PROJECT_BILLING_LBL}" required="true"/>
+			<CheckBox id="idUseProjectBillingWizardHeaderCheckBox" selected="{useProjectBilling}" enabled="false"/>
+			<Label id="idOpportunityIDWizardHeaderLabel" text="{i18n>OPPORTUNITY_ID_LBL}" required="true"/>
+			<Input id="idOpportunityIDWizardHeaderInput" value="{opportunityID}" enabled="{=%{transactionType} === ${constants>/TRANSACTION_TYPES/CHANGE/KEY}}" maxLength="18"/>
+			<Label id="idCDMCodeWizardLabel" text="{i18n>CDM_CODE_LBL}" required="true"/>
+			<ComboBox id="idCDMWizardHeaderComboBox" selectedKey="{clientDeliveryMarket}" items="{path: '/ClientMarketDeliveryVH', sorter: {path: 'ID'}, length: 300}" placeholder="{i18n>CDM_PLACEHOLDER}" enabled="{=%{transactionType} === ${constants>/TRANSACTION_TYPES/CHANGE/KEY}}">
+				<c:Item id="idCDMInputItem" key="{ID}" text="{Description}"/>
+			</ComboBox>
+			<Label id="idACVWizardHeaderLabel" text="{i18n>ACV_LBL}" required="true"/>
+			<Input id="idACVValueWizardInput" value="{ACVValue}" enabled="{=%{transactionType} === ${constants>/TRANSACTION_TYPES/CHANGE/KEY}}"/>
+			<Label id="idPriceIncreaseIndicatorWizardHeaderLabel" text="{i18n>PRICE_INCREASE_IND_LBL}" required="true"/>
+			<CheckBox id="idPriceIncreaseIndicatorWizardHeaderCheckBox" selected="{priceIncreaseIndicator}" enabled="{=%{transactionType} === ${constants>/TRANSACTION_TYPES/CHANGE/KEY}}"/>
+			<Label id="idOpportunityOwnerWizardHeaderLabel" text="{i18n>OPPORTUNITY_OWNER_LBL}" required="true"/>
+			<Input id="idOpportunityOwnerWizardHeaderInput" value="{opportunityOwner}" enabled="{=%{transactionType} === ${constants>/TRANSACTION_TYPES/CHANGE/KEY}}"/>
+			<Label id="idCPIRPIWizardHeaderLabel" text="{i18n>CPI_RPI_LBL}" required="true"/>
+			<ComboBox id="idCPIWizardHeaderComboBox" selectedKey="{CPIRPIIndicator}" items="{path: '/CPIRPIIndicatorVH', sorter: {path: 'ID'}}" placeholder="{i18n>CPI_PLACEHOLDER}" enabled="{=%{transactionType} === ${constants>/TRANSACTION_TYPES/CHANGE/KEY}}">
+				<c:Item id="idCPIInputItem" key="{ID}" text="{Description}"/>
+			</ComboBox>
+			<Label id="idPIPercentWizardHeaderLabel" text="{i18n>PI_PERCENT_LBL}" required="true"/>
+			<Input id="idCPIPercentWizardHeaderInput" value="{priceIncreasePercent}" enabled="{=%{transactionType} === ${constants>/TRANSACTION_TYPES/CHANGE/KEY}}"/>
+			<Label id="idRefreshDateWizardHeaderLabel" text="{i18n>FIRST_REFRESH_DATE_LBL}" required="true"/>
+			<DatePicker id="idFirstPriceRefreshDateWizardDatePicker" dateValue="{firstPriceRefreshDate}" enabled="{=%{transactionType} === ${constants>/TRANSACTION_TYPES/CHANGE/KEY}}"/>
+			<Label id="idRefreshCountryWizardHeaderLabel" text="{i18n>REFRESH_COUNTRY_LBL}" required="true"/>
+			<ComboBox id="idCountryVHWizardComboBox" placeholder="{i18n>COUNTRY_PH}" selectedKey="{priceRefreshCountry}" items="{path: '/CountryVH', length: 300, sorter: {path: 'Description'}, templateShareable: false}" enabled="{=%{transactionType} === ${constants>/TRANSACTION_TYPES/CHANGE/KEY}}">
+				<c:ListItem id="idDescriptionCountryListItem" key="{ID}" text="{ID}"/>
+			</ComboBox>
+			<Label id="idKYCWizardHeaderLabel" text="{i18n>KYC_LBL}"/>
+			<CheckBox id="idIsKYCWizardHeaderCheckBox" selected="{isKYC}" enabled="{path: 'transactionType', targetType: 'any', formatter: '.formatter.isProjectEditable'}"/>
+			<Label id="idAdminFeeWizardLabel" text="{i18n>ADMIN_FEE_LBL}"/>
+			<Text id="idAdminFeeWizardText" text="{adminFee}%"/>
+			<Label id="idReferenceWizardLabel" text="{i18n>REFERENCE_LBL}"/>
+			<Input id="idCustomerReferenceWizardInput" value="{customerReference}" placeholder="{i18n>REFERENCE_PH}" enabled="{path: 'transactionType', targetType: 'any', formatter: '.formatter.isProjectEditable'}"/>
+		</f:content>
+	</f:SimpleForm>
+
+	<Table id="idRolesWizardTable" growing="true" mode="None" inset="false" width="auto" autoPopinMode="true">
+		<headerToolbar>
+			<OverflowToolbar id="idRoleWizardOverflowToolbar">
+				<Title id="idResponsibilitiesWizardTitle" text="{i18n>RESPONSIBILITIES_TITLE}" />
+			</OverflowToolbar>
+		</headerToolbar>
+		<columns>
+			<Column id="idRoleWizardColumn">
+				<Label id="idRoleWizardLabel" text="{i18n>ROLE_COL}"/>
+			</Column>
+			<Column id="idBPWizardColumn">
+				<Label id="idBusinessPartnerWizardLabel" text="{i18n>BP_COL}"/>
+			</Column>
+			<Column id="idBPNameWizardColumn">
+				<Label id="idBusinessPartnerNameWizardLabel" text="{i18n>BP_NAME_COL}"/>
+			</Column>
+			<Column id="idEmailStatusWizardColumn">
+				<Label id="idEmailStatusWizardLabel" text="{i18n>EMAIL_STATUS_COL}"/>
+			</Column>
+		</columns>
+		<items>
+			<ColumnListItem id="idPartnerWizardColumnListItem">
+				<cells>
+					<Text id="idProjectPartnerWizardText" text="{i18n>PROJECT_PARTNER_LBL}"/>
+					<Input id="idProjectPartnerIDHeaderStepInput" autocomplete="false" value="{projectPartnerID}" showValueHelp="true" valueHelpRequest="onValueHelpRequest($event, ${constants>/VH_CONFIG/PROJECT_PARTNER})" showSuggestion="true" change="onProjectPartnerChange" liveChange="onProjectPartnerLiveChange" suggest="onSuggestIDDesc" suggestionItemSelected="onPartnerSelect($event, 'projectPartnerName')" suggestionItems="{path: '/ResourceVH', sorter: {path: 'ID'}}" filterSuggests="false" placeholder="{i18n>RESOURCE_PLACEHOLDER}" enabled="{path: 'transactionType', targetType: 'any', formatter: '.formatter.isProjectEditable'}">
+						<c:ListItem id="idDescriptionPartnerListItem" key="{ID}" text="{ID}" additionalText="{Description}"/>
+					</Input>
+					<Text id="idProjectPartnerNameWizardText" text="{projectPartnerName}"/>
+					<HBox id="idEmailStatusHBox" alignItems="Center">
+						<Text id="idEmailStatusWizardText" text="{=${isProjectManagerRequest} ? ${i18n>REQUESTED_TXT} : ${i18n>NOT_REQUESTED_TXT}}"/>
+						<Button id="idRequestButton" class="sapUiTinyMarginBegin" text="{i18n>REQUEST_EMAIL_BTN}" press="onRequestEmail" type="Emphasized" enabled="{=!!%{projectPartnerID}}"/>
+					</HBox>
+				</cells>
+			</ColumnListItem>
+		</items>
+	</Table>
+
+	<List id="idRejectionCommentsList" headerText="{i18n>REJECTION_COMMENTS_TITLE}" items="{path: 'rejectionComments', sorter: {path: 'modifiedAt', descending: true}}" visible="{=%{rejectionComments}.length > 0}" class="sapUiSmallMarginTop">
+		<FeedListItem id="idRejectionCommentFeedListItem" sender="{modifiedBy}" timestamp="{modifiedAt}" text="{rejectionComment}"/>
+	</List>
+</c:FragmentDefinition>

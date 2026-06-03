@@ -1,0 +1,15 @@
+<c:FragmentDefinition xmlns="sap.m"
+    xmlns:c="sap.ui.core">
+    <Page id="WorkPackageListFragment" showHeader="false" showFooter="false">
+        <content>            
+            <List id="idWorkPackagesTable" items="{workPackages}" growing="true" growingThreshold="10" mode="SingleSelectMaster" itemPress="onWorkPackagePress" headerText="{detailModel>/workPackageTableTitle}" updateFinished="onWorkPackagesListUpdateFinished">
+                <headerToolbar>
+                    <Toolbar id="idDetailToolbar">
+                        <SearchField id="idDetailWorkPackageSearchField" placeholder="{i18n>SEARCHFIELD_PH}" search="onSearchWorkPackage" />
+                    </Toolbar>
+                </headerToolbar>
+                <DisplayListItem id="idWorkPackageListTitle" type="Navigation" label="{workPackageName}" value="{workPackageID}" />
+            </List>
+        </content>
+    </Page>
+</c:FragmentDefinition>

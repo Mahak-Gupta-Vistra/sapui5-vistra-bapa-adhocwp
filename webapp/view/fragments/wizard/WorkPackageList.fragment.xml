@@ -1,0 +1,32 @@
+<c:FragmentDefinition xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:c="sap.ui.core">
+    <f:DynamicPage id="idWPListDynamicPage" showFooter="false">
+        <f:title>
+            <f:DynamicPageTitle id="idWizardWPDynamicPageTitle">
+                <f:heading>
+                    <Title text="{projectName}" id="idProjectNameWizardTitle"/>
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:header>
+            <f:DynamicPageHeader id="idWizardWPDynamicPageHeader">
+                <ObjectAttribute id="idStartDateObjectAttribute" title="{i18n>START_DATE_LBL}" text="{startDate}"/>
+                <ObjectAttribute id="idEndDateObjectAttribute" title="{i18n>END_DATE_LBL}" text="{endDate}"/>
+                <ObjectAttribute id="idCurrencyObjectAttribute" title="{i18n>CURRENCY_LBL}" text="{currency}"/>
+                <ObjectAttribute id="idCustomerNameObjectAttribute" title="{i18n>SOLD_TO_LBL}" text="{customerName}"/>
+                <ObjectAttribute id="idBillToNameObjectAttribute" title="{i18n>BILL_TO_LBL}" text="{billToName}"/>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+            <List id="idWorkPackagesWizardList" items="{workPackages}" growing="true" growingThreshold="10" growingScrollToLoad="false" mode="SingleSelectMaster" itemPress="onWorkPackagePress" headerText="{wizardModel>/workPackageTableTitle}" updateFinished="onWorkPackagesListUpdateFinished">
+                <headerToolbar>
+                    <Toolbar id="idWizardToolbar">
+                        <SearchField id="idWorkPackageSearchField" placeholder="{i18n>SEARCHFIELD_PH}" search="onSearchWorkPackage" />
+                    </Toolbar>
+                </headerToolbar>
+                <DisplayListItem id="idWPWizardDisplayListItem" type="Navigation" label="{workPackageName}" value="{workPackageID}" />
+            </List>
+        </f:content>
+    </f:DynamicPage>
+</c:FragmentDefinition>

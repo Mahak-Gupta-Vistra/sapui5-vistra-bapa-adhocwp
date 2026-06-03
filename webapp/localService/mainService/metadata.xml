@@ -1,0 +1,640 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+        <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+        <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+        <edmx:Include Alias="UI" Namespace="com.sap.vocabularies.UI.v1"/>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema Namespace="CPVTProjectService" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+            <Annotation Term="Core.Links">
+                <Collection>
+                    <Record>
+                        <PropertyValue Property="rel" String="author"/>
+                        <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+                    </Record>
+                </Collection>
+            </Annotation>
+            <EntityContainer Name="EntityContainer">
+                <EntitySet Name="Projects" EntityType="CPVTProjectService.Projects">
+                    <NavigationPropertyBinding Path="workPackages" Target="WorkPackage"/>
+                    <NavigationPropertyBinding Path="salesOrders" Target="SalesOrder"/>
+                </EntitySet>
+                <EntitySet Name="WorkPackage" EntityType="CPVTProjectService.WorkPackage">
+                    <NavigationPropertyBinding Path="project" Target="Projects"/>
+                    <NavigationPropertyBinding Path="workPackageItems" Target="WorkPackageItem"/>
+                    <NavigationPropertyBinding Path="workPackageFunctions" Target="WorkPackageFunction"/>
+                    <NavigationPropertyBinding Path="workPackageResources" Target="WorkPackageResource"/>
+                </EntitySet>
+                <EntitySet Name="SalesOrder" EntityType="CPVTProjectService.SalesOrder">
+                    <NavigationPropertyBinding Path="project" Target="Projects"/>
+                    <NavigationPropertyBinding Path="partners" Target="SalesOrderPartner"/>
+                    <NavigationPropertyBinding Path="salesOrderItems" Target="SalesOrderItem"/>
+                </EntitySet>
+                <EntitySet Name="WorkPackageItem" EntityType="CPVTProjectService.WorkPackageItem">
+                    <NavigationPropertyBinding Path="workPackage" Target="WorkPackage"/>
+                </EntitySet>
+                <EntitySet Name="WorkPackageFunction" EntityType="CPVTProjectService.WorkPackageFunction">
+                    <NavigationPropertyBinding Path="workPackage" Target="WorkPackage"/>
+                </EntitySet>
+                <EntitySet Name="WorkPackageResource" EntityType="CPVTProjectService.WorkPackageResource">
+                    <NavigationPropertyBinding Path="workPackage" Target="WorkPackage"/>
+                </EntitySet>
+                <EntitySet Name="SalesOrderPartner" EntityType="CPVTProjectService.SalesOrderPartner">
+                    <NavigationPropertyBinding Path="salesOrder" Target="SalesOrder"/>
+                </EntitySet>
+                <EntitySet Name="SalesOrderItem" EntityType="CPVTProjectService.SalesOrderItem">
+                    <NavigationPropertyBinding Path="salesOrder" Target="SalesOrder"/>
+                    <NavigationPropertyBinding Path="partners" Target="SalesOrderItemPartner"/>
+                    <NavigationPropertyBinding Path="billingItems" Target="BillingItem"/>
+                </EntitySet>
+                <EntitySet Name="SalesOrderItemPartner" EntityType="CPVTProjectService.SalesOrderItemPartner">
+                    <NavigationPropertyBinding Path="salesOrderItemNo" Target="SalesOrderItem"/>
+                </EntitySet>
+                <EntitySet Name="BillingItem" EntityType="CPVTProjectService.BillingItem">
+                    <NavigationPropertyBinding Path="salesOrderItemNo" Target="SalesOrderItem"/>
+                </EntitySet>
+            </EntityContainer>
+            <EntityType Name="Projects">
+                <Key>
+                    <PropertyRef Name="opportunityID"/>
+                    <PropertyRef Name="projectID"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="opportunityID" Type="Edm.String" MaxLength="18" Nullable="false"/>
+                <Property Name="projectID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="projectName" Type="Edm.String" MaxLength="100"/>
+                <Property Name="projectDesc" Type="Edm.String" MaxLength="100"/>
+                <Property Name="organizationID" Type="Edm.String" MaxLength="100"/>
+                <Property Name="customerID" Type="Edm.String" MaxLength="100"/>
+                <Property Name="projectCategory" Type="Edm.String" MaxLength="1"/>
+                <Property Name="projectStage" Type="Edm.String" MaxLength="3"/>
+                <Property Name="costCentre" Type="Edm.String" MaxLength="100"/>
+                <Property Name="profitCentre" Type="Edm.String" MaxLength="100"/>
+                <Property Name="projectManagerID" Type="Edm.String" MaxLength="100"/>
+                <Property Name="projectPartnerID" Type="Edm.String" MaxLength="100"/>
+                <Property Name="projectControllerID" Type="Edm.String" MaxLength="100"/>
+                <Property Name="projectAccountantID" Type="Edm.String" MaxLength="100"/>
+                <Property Name="startDate" Type="Edm.Date"/>
+                <Property Name="endDate" Type="Edm.Date"/>
+                <Property Name="currency" Type="Edm.String" MaxLength="100"/>
+                <Property Name="useProjectBilling" Type="Edm.Boolean"/>
+                <Property Name="restrictTimePosting" Type="Edm.String" MaxLength="1"/>
+                <Property Name="opportunityOwner" Type="Edm.String" MaxLength="100"/>
+                <Property Name="priceIncreaseIndicator" Type="Edm.String" MaxLength="100"/>
+                <Property Name="CPIRPIIndicator" Type="Edm.String" MaxLength="100"/>
+                <Property Name="priceIncreasePercent" Type="Edm.String" MaxLength="100"/>
+                <Property Name="firstPriceRefreshDate" Type="Edm.Date"/>
+                <Property Name="closureReason" Type="Edm.String" MaxLength="100"/>
+                <Property Name="priceRefreshCountry" Type="Edm.String" MaxLength="100"/>
+                <Property Name="status" Type="Edm.String" MaxLength="100"/>
+                <NavigationProperty Name="workPackages" Type="Collection(CPVTProjectService.WorkPackage)" Partner="project">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
+                <NavigationProperty Name="salesOrders" Type="Collection(CPVTProjectService.SalesOrder)" Partner="project">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="WorkPackage">
+                <Key>
+                    <PropertyRef Name="project_opportunityID"/>
+                    <PropertyRef Name="project_projectID"/>
+                    <PropertyRef Name="uniqueBundleID"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <NavigationProperty Name="project" Type="CPVTProjectService.Projects" Partner="workPackages">
+                    <ReferentialConstraint Property="project_opportunityID" ReferencedProperty="opportunityID"/>
+                    <ReferentialConstraint Property="project_projectID" ReferencedProperty="projectID"/>
+                </NavigationProperty>
+                <Property Name="project_opportunityID" Type="Edm.String" MaxLength="18" Nullable="false"/>
+                <Property Name="project_projectID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="uniqueBundleID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="workPackageName" Type="Edm.String" MaxLength="100"/>
+                <Property Name="longDesc" Type="Edm.String" MaxLength="100"/>
+                <Property Name="startDate" Type="Edm.Date"/>
+                <Property Name="endDate" Type="Edm.Date"/>
+                <Property Name="workPackageType" Type="Edm.String" MaxLength="100"/>
+                <Property Name="executionCountry" Type="Edm.String" MaxLength="100"/>
+                <Property Name="workPackageID" Type="Edm.String" MaxLength="100"/>
+                <Property Name="unitID" Type="Edm.String" MaxLength="100"/>
+                <Property Name="unitQuantity" Type="Edm.String" MaxLength="100"/>
+                <Property Name="ACVValue" Type="Edm.String" MaxLength="100"/>
+                <Property Name="billingType" Type="Edm.String" MaxLength="100"/>
+                <Property Name="bridgeCategory" Type="Edm.String" MaxLength="100"/>
+                <Property Name="affiliateIndicator" Type="Edm.String" MaxLength="100"/>
+                <Property Name="affiliatePONum" Type="Edm.String" MaxLength="100"/>
+                <Property Name="discount" Type="Edm.String" MaxLength="100"/>
+                <NavigationProperty Name="workPackageItems" Type="Collection(CPVTProjectService.WorkPackageItem)" Partner="workPackage">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
+                <NavigationProperty Name="workPackageFunctions" Type="Collection(CPVTProjectService.WorkPackageFunction)" Partner="workPackage">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
+                <NavigationProperty Name="workPackageResources" Type="Collection(CPVTProjectService.WorkPackageResource)" Partner="workPackage">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="SalesOrder">
+                <Key>
+                    <PropertyRef Name="project_opportunityID"/>
+                    <PropertyRef Name="project_projectID"/>
+                    <PropertyRef Name="salesOrderID"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <NavigationProperty Name="project" Type="CPVTProjectService.Projects" Partner="salesOrders">
+                    <ReferentialConstraint Property="project_opportunityID" ReferencedProperty="opportunityID"/>
+                    <ReferentialConstraint Property="project_projectID" ReferencedProperty="projectID"/>
+                </NavigationProperty>
+                <Property Name="project_opportunityID" Type="Edm.String" MaxLength="18" Nullable="false"/>
+                <Property Name="project_projectID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="salesOrderID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="soldToParty" Type="Edm.String" MaxLength="100"/>
+                <Property Name="billToParty" Type="Edm.String" MaxLength="100"/>
+                <Property Name="salesOrg" Type="Edm.String" MaxLength="4"/>
+                <Property Name="distributionChannel" Type="Edm.String" MaxLength="2"/>
+                <Property Name="division" Type="Edm.String" MaxLength="2"/>
+                <NavigationProperty Name="partners" Type="Collection(CPVTProjectService.SalesOrderPartner)" Partner="salesOrder">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
+                <NavigationProperty Name="salesOrderItems" Type="Collection(CPVTProjectService.SalesOrderItem)" Partner="salesOrder">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="WorkPackageItem">
+                <Key>
+                    <PropertyRef Name="workPackage_project_opportunityID"/>
+                    <PropertyRef Name="workPackage_project_projectID"/>
+                    <PropertyRef Name="workPackage_uniqueBundleID"/>
+                    <PropertyRef Name="uniqueBundleID"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <NavigationProperty Name="workPackage" Type="CPVTProjectService.WorkPackage" Partner="workPackageItems">
+                    <ReferentialConstraint Property="workPackage_project_opportunityID" ReferencedProperty="project_opportunityID"/>
+                    <ReferentialConstraint Property="workPackage_project_projectID" ReferencedProperty="project_projectID"/>
+                    <ReferentialConstraint Property="workPackage_uniqueBundleID" ReferencedProperty="uniqueBundleID"/>
+                </NavigationProperty>
+                <Property Name="workPackage_project_opportunityID" Type="Edm.String" MaxLength="18" Nullable="false"/>
+                <Property Name="workPackage_project_projectID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="workPackage_uniqueBundleID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="uniqueBundleID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="workItemID" Type="Edm.String" MaxLength="100"/>
+                <Property Name="workItemDesc" Type="Edm.String" MaxLength="100"/>
+            </EntityType>
+            <EntityType Name="WorkPackageFunction">
+                <Key>
+                    <PropertyRef Name="workPackage_project_opportunityID"/>
+                    <PropertyRef Name="workPackage_project_projectID"/>
+                    <PropertyRef Name="workPackage_uniqueBundleID"/>
+                    <PropertyRef Name="uniqueBundleID"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <NavigationProperty Name="workPackage" Type="CPVTProjectService.WorkPackage" Partner="workPackageFunctions">
+                    <ReferentialConstraint Property="workPackage_project_opportunityID" ReferencedProperty="project_opportunityID"/>
+                    <ReferentialConstraint Property="workPackage_project_projectID" ReferencedProperty="project_projectID"/>
+                    <ReferentialConstraint Property="workPackage_uniqueBundleID" ReferencedProperty="uniqueBundleID"/>
+                </NavigationProperty>
+                <Property Name="workPackage_project_opportunityID" Type="Edm.String" MaxLength="18" Nullable="false"/>
+                <Property Name="workPackage_project_projectID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="workPackage_uniqueBundleID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="uniqueBundleID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="workPackageFunctionID" Type="Edm.String" MaxLength="100"/>
+                <Property Name="workPackageFunctionName" Type="Edm.String" MaxLength="100"/>
+                <Property Name="isBlocked" Type="Edm.String" MaxLength="1"/>
+            </EntityType>
+            <EntityType Name="WorkPackageResource">
+                <Key>
+                    <PropertyRef Name="workPackage_project_opportunityID"/>
+                    <PropertyRef Name="workPackage_project_projectID"/>
+                    <PropertyRef Name="workPackage_uniqueBundleID"/>
+                    <PropertyRef Name="resourceID"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <NavigationProperty Name="workPackage" Type="CPVTProjectService.WorkPackage" Partner="workPackageResources">
+                    <ReferentialConstraint Property="workPackage_project_opportunityID" ReferencedProperty="project_opportunityID"/>
+                    <ReferentialConstraint Property="workPackage_project_projectID" ReferencedProperty="project_projectID"/>
+                    <ReferentialConstraint Property="workPackage_uniqueBundleID" ReferencedProperty="uniqueBundleID"/>
+                </NavigationProperty>
+                <Property Name="workPackage_project_opportunityID" Type="Edm.String" MaxLength="18" Nullable="false"/>
+                <Property Name="workPackage_project_projectID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="workPackage_uniqueBundleID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="resourceID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="resourceType" Type="Edm.String" MaxLength="100"/>
+                <Property Name="deliveryOrg" Type="Edm.String" MaxLength="100"/>
+                <Property Name="effort" Type="Edm.String" MaxLength="100"/>
+                <Property Name="UOM" Type="Edm.String" MaxLength="100"/>
+                <Property Name="billingControlCategory" Type="Edm.String" MaxLength="100"/>
+            </EntityType>
+            <EntityType Name="SalesOrderPartner">
+                <Key>
+                    <PropertyRef Name="salesOrder_project_opportunityID"/>
+                    <PropertyRef Name="salesOrder_project_projectID"/>
+                    <PropertyRef Name="salesOrder_salesOrderID"/>
+                    <PropertyRef Name="partnerFunction"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <NavigationProperty Name="salesOrder" Type="CPVTProjectService.SalesOrder" Partner="partners">
+                    <ReferentialConstraint Property="salesOrder_project_opportunityID" ReferencedProperty="project_opportunityID"/>
+                    <ReferentialConstraint Property="salesOrder_project_projectID" ReferencedProperty="project_projectID"/>
+                    <ReferentialConstraint Property="salesOrder_salesOrderID" ReferencedProperty="salesOrderID"/>
+                </NavigationProperty>
+                <Property Name="salesOrder_project_opportunityID" Type="Edm.String" MaxLength="18" Nullable="false"/>
+                <Property Name="salesOrder_project_projectID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="salesOrder_salesOrderID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="partnerFunction" Type="Edm.String" MaxLength="2" Nullable="false"/>
+                <Property Name="SAPCustomerID" Type="Edm.String" MaxLength="10"/>
+            </EntityType>
+            <EntityType Name="SalesOrderItem">
+                <Key>
+                    <PropertyRef Name="salesOrder_project_opportunityID"/>
+                    <PropertyRef Name="salesOrder_project_projectID"/>
+                    <PropertyRef Name="salesOrder_salesOrderID"/>
+                    <PropertyRef Name="salesOrderItemNo"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <NavigationProperty Name="salesOrder" Type="CPVTProjectService.SalesOrder" Partner="salesOrderItems">
+                    <ReferentialConstraint Property="salesOrder_project_opportunityID" ReferencedProperty="project_opportunityID"/>
+                    <ReferentialConstraint Property="salesOrder_project_projectID" ReferencedProperty="project_projectID"/>
+                    <ReferentialConstraint Property="salesOrder_salesOrderID" ReferencedProperty="salesOrderID"/>
+                </NavigationProperty>
+                <Property Name="salesOrder_project_opportunityID" Type="Edm.String" MaxLength="18" Nullable="false"/>
+                <Property Name="salesOrder_project_projectID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="salesOrder_salesOrderID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="salesOrderItemNo" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="materialNo" Type="Edm.String" MaxLength="100"/>
+                <Property Name="materialDesc" Type="Edm.String" MaxLength="100"/>
+                <Property Name="itemCategory" Type="Edm.String" MaxLength="100"/>
+                <Property Name="profitCentre" Type="Edm.String" MaxLength="100"/>
+                <Property Name="currency" Type="Edm.String" MaxLength="100"/>
+                <Property Name="netValue" Type="Edm.String" MaxLength="100"/>
+                <Property Name="SAPSalesOrderID" Type="Edm.String" MaxLength="100"/>
+                <NavigationProperty Name="partners" Type="Collection(CPVTProjectService.SalesOrderItemPartner)" Partner="salesOrderItemNo">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
+                <NavigationProperty Name="billingItems" Type="Collection(CPVTProjectService.BillingItem)" Partner="salesOrderItemNo">
+                    <OnDelete Action="Cascade"/>
+                </NavigationProperty>
+            </EntityType>
+            <EntityType Name="SalesOrderItemPartner">
+                <Key>
+                    <PropertyRef Name="salesOrderItemNo_salesOrder_project_opportunityID"/>
+                    <PropertyRef Name="salesOrderItemNo_salesOrder_project_projectID"/>
+                    <PropertyRef Name="salesOrderItemNo_salesOrder_salesOrderID"/>
+                    <PropertyRef Name="salesOrderItemNo_salesOrderItemNo"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <NavigationProperty Name="salesOrderItemNo" Type="CPVTProjectService.SalesOrderItem" Partner="partners">
+                    <ReferentialConstraint Property="salesOrderItemNo_salesOrder_project_opportunityID" ReferencedProperty="salesOrder_project_opportunityID"/>
+                    <ReferentialConstraint Property="salesOrderItemNo_salesOrder_project_projectID" ReferencedProperty="salesOrder_project_projectID"/>
+                    <ReferentialConstraint Property="salesOrderItemNo_salesOrder_salesOrderID" ReferencedProperty="salesOrder_salesOrderID"/>
+                    <ReferentialConstraint Property="salesOrderItemNo_salesOrderItemNo" ReferencedProperty="salesOrderItemNo"/>
+                </NavigationProperty>
+                <Property Name="salesOrderItemNo_salesOrder_project_opportunityID" Type="Edm.String" MaxLength="18" Nullable="false"/>
+                <Property Name="salesOrderItemNo_salesOrder_project_projectID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="salesOrderItemNo_salesOrder_salesOrderID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="salesOrderItemNo_salesOrderItemNo" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="partnerFunction" Type="Edm.String" MaxLength="2"/>
+                <Property Name="SAPCustomerID" Type="Edm.String" MaxLength="10"/>
+            </EntityType>
+            <EntityType Name="BillingItem">
+                <Key>
+                    <PropertyRef Name="salesOrderItemNo_salesOrder_project_opportunityID"/>
+                    <PropertyRef Name="salesOrderItemNo_salesOrder_project_projectID"/>
+                    <PropertyRef Name="salesOrderItemNo_salesOrder_salesOrderID"/>
+                    <PropertyRef Name="salesOrderItemNo_salesOrderItemNo"/>
+                    <PropertyRef Name="billingPlanItem"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <NavigationProperty Name="salesOrderItemNo" Type="CPVTProjectService.SalesOrderItem" Partner="billingItems">
+                    <ReferentialConstraint Property="salesOrderItemNo_salesOrder_project_opportunityID" ReferencedProperty="salesOrder_project_opportunityID"/>
+                    <ReferentialConstraint Property="salesOrderItemNo_salesOrder_project_projectID" ReferencedProperty="salesOrder_project_projectID"/>
+                    <ReferentialConstraint Property="salesOrderItemNo_salesOrder_salesOrderID" ReferencedProperty="salesOrder_salesOrderID"/>
+                    <ReferentialConstraint Property="salesOrderItemNo_salesOrderItemNo" ReferencedProperty="salesOrderItemNo"/>
+                </NavigationProperty>
+                <Property Name="salesOrderItemNo_salesOrder_project_opportunityID" Type="Edm.String" MaxLength="18" Nullable="false"/>
+                <Property Name="salesOrderItemNo_salesOrder_project_projectID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="salesOrderItemNo_salesOrder_salesOrderID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="salesOrderItemNo_salesOrderItemNo" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="billingPlanItem" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="dueDate" Type="Edm.Date"/>
+                <Property Name="billingNote" Type="Edm.String" MaxLength="100"/>
+                <Property Name="billingPlanAmount" Type="Edm.String" MaxLength="100"/>
+                <Property Name="serviceStartDate" Type="Edm.Date"/>
+                <Property Name="serviceEndDate" Type="Edm.Date"/>
+            </EntityType>
+            <Annotations Target="CPVTProjectService.Projects/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.Projects/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.Projects/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.Projects/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.WorkPackage/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.WorkPackage/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.WorkPackage/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.WorkPackage/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.SalesOrder/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.SalesOrder/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.SalesOrder/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.SalesOrder/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.WorkPackageItem/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.WorkPackageItem/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.WorkPackageItem/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.WorkPackageItem/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.WorkPackageFunction/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.WorkPackageFunction/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.WorkPackageFunction/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.WorkPackageFunction/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.WorkPackageResource/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.WorkPackageResource/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.WorkPackageResource/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.WorkPackageResource/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.SalesOrderPartner/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.SalesOrderPartner/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.SalesOrderPartner/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.SalesOrderPartner/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.SalesOrderItem/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.SalesOrderItem/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.SalesOrderItem/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.SalesOrderItem/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.SalesOrderItemPartner/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.SalesOrderItemPartner/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.SalesOrderItemPartner/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.SalesOrderItemPartner/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.BillingItem/createdAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.BillingItem/createdBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.BillingItem/modifiedAt">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="CPVTProjectService.BillingItem/modifiedBy">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

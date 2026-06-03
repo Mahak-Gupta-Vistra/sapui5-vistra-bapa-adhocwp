@@ -1,0 +1,38 @@
+<c:FragmentDefinition xmlns="sap.m"
+	xmlns:c="sap.ui.core">
+	<Table id="idResourceManagementTable" growing="true" mode="None" inset="false" items="{path: 'workPackageResources', sorter: {path: 'resourceID'}}" width="auto" autoPopinMode="true">
+		<headerToolbar>
+			<OverflowToolbar id="idResourceDetailToolbar">
+				<Title id="idResourceDetailTitle" text="{i18n>RESOURCE_MANAGEMENT_TITLE}"/>
+			</OverflowToolbar>
+		</headerToolbar>
+		<columns>
+			<Column id="idResoourceMngTableLengthColumn">
+				<Label id="idResoourceMngTableLengthLabel" text="{i18n>ROLE_ID_LBL}"/>
+			</Column>
+			<Column id="idDeliveryOrganizationIDColumn">
+				<Label id="idDeliveryOrganizationIDLabel" text="{i18n>DELIV_ORG_ID_LBL}" wrapping="true"/>
+			</Column>
+			<Column id="idDeliveryOrganizationMngColumn">
+				<Label id="idDeliveryOrganizationMngLabel" text="{i18n>RESOURCE_ID_LBL}"/>
+			</Column>
+			<Column id="idPlannedEffortColumn" hAlign="End">
+				<Label id="idPlannedEffortLabel" text="{i18n>PLANNED_EFFORT_LBL}" wrapping="true"/>
+			</Column>
+			<Column id="idConfirmedColumn" hAlign="End" importance="High">
+				<Label id="idConfirmedLabel" text="{i18n>CONFIRMATION_LBL}"/>
+			</Column>
+		</columns>
+		<items>
+			<ColumnListItem id="idResourceDetailColumnListItem">
+				<cells>
+					<Text id="idRoleDetailText" text="{role}" />
+					<Text id="idDeliveryOrgDetailText" text="{deliveryOrg}" />
+					<Text id="idResourceIDDetailText" text="{resourceID}" />
+					<Text id="idEffortDetailText" text="{effort}" textAlign="End"/>
+					<Text id="idIsConfirmedDetailText" text="{isConfirmed}"/>
+				</cells>
+			</ColumnListItem>
+		</items>
+	</Table>
+</c:FragmentDefinition>

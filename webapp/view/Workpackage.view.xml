@@ -1,0 +1,50 @@
+<mvc:View controllerName="com.vistra.bapa.adhocwp.controller.Workpackage"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+    <!-- Added WP:Mahak 2026-04-28 : New Workpackage view for Create WP flow -->
+
+    <f:DynamicPage id="idWorkpackageDynamicPage" showFooter="true" busy="{workpackageModel>/pageBusy}" busyIndicatorDelay="0">
+        <f:title>
+            <f:DynamicPageTitle id="idWorkpackageDynamicPageTitle">
+                <f:heading>
+                    <Title id="idWorkpackageTitleTxt" text="{i18n>CREATE_WP_TITLE}"/>
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <f:content>
+            <VBox id="idWorkpackageContentVBox" class="sapUiResponsiveMargin">
+                <Panel id="idWorkPackagePanelOne1" class="sapUiTinyMarginTop">
+                    <core:Fragment fragmentName="com.vistra.bapa.adhocwp.view.fragments.detail.AwpPackageHeader" type="XML"/>
+                </Panel>
+                <Panel id="idWorkPackagePanelThree3" class="sapUiTinyMarginTop">
+                    <core:Fragment fragmentName="com.vistra.bapa.adhocwp.view.fragments.detail.AwpBillingPlan" type="XML"/>
+                </Panel>
+                <Panel id="idServiceDatesDetailPanel2" class="sapUiTinyMarginTop">
+                    <core:Fragment fragmentName="com.vistra.bapa.adhocwp.view.fragments.detail.AwpServiceDates" type="XML"/>
+                </Panel>
+                <Panel id="idPricingDetailPanel3" class="sapUiTinyMarginTop" visible="{= ${workpackageModel>/contractType} === ${constants>/CONTRACT_TYPES/USAGE/KEY} || ${workpackageModel>/contractType} === ${constants>/CONTRACT_TYPES/TIME_EXPENSE/KEY} }">
+                    <core:Fragment fragmentName="com.vistra.bapa.adhocwp.view.fragments.detail.AwpPricing" type="XML"/>
+                </Panel>
+                <Panel id="idWorkPackagePanelFour4" class="sapUiTinyMarginTop">
+                    <core:Fragment fragmentName="com.vistra.bapa.adhocwp.view.fragments.detail.AwpResourceManagement" type="XML"/>
+                </Panel>
+            </VBox>
+        </f:content>
+
+        <!-- Added WP:Mahak 2026-04-28 : All three buttons right-aligned -->
+        <f:footer>
+            <OverflowToolbar id="idWorkpackageFooterToolbar">
+                <ToolbarSpacer id="idWPToolbarSpacer"/>
+                <Button id="idWPCancelButton" text="{i18n>CANCEL_BTN}" type="Transparent" press="onCancel"/>
+                <Button id="idWPDeleteDraftButton" text="{i18n>DELETE_BTN}" type="Reject" press="onDeleteDraft"/>
+                <Button id="idWPSubmitButton" text="{i18n>SUBMIT_BTN}" type="Emphasized" press="onSubmit"/>
+            </OverflowToolbar>
+        </f:footer>
+    </f:DynamicPage>
+
+</mvc:View>

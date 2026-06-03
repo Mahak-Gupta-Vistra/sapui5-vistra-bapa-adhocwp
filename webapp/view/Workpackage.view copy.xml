@@ -1,0 +1,144 @@
+<mvc:View controllerName="com.vistra.bapa.adhocwp.controller.Workpackage"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+    <!-- Added WP:Mahak 2026-04-28 : New Workpackage view for Create WP flow -->
+
+    <f:DynamicPage id="idWorkpackageDynamicPage" showFooter="true" busy="{workpackageModel>/pageBusy}" busyIndicatorDelay="0">
+        <f:title>
+            <f:DynamicPageTitle id="idWorkpackageDynamicPageTitle">
+                <f:heading>
+                    <Title id="idWorkpackageTitleTxt" text="{i18n>CREATE_WP_TITLE}"/>
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <f:content>
+            <VBox id="idWorkpackageContentVBox" class="sapUiResponsiveMargin">
+
+                <!-- Basic Info -->
+                <form:SimpleForm id="idWPBasicInfoForm" editable="true" layout="ColumnLayout"
+                    title="{i18n>BASIC_INFO_TITLE}" columnsM="2" columnsL="4" columnsXL="4">
+                    <form:content>
+                        <Label id="idWPNameLabel" text="{i18n>WP_NAME_LBL}" required="true"/>
+                        <Input id="idWPNameInput" value="{workpackageModel>/workPackageName}"/>
+                        <Label id="idWPDescLabel" text="{i18n>WP_DESC_LBL}"/>
+                        <Input id="idWPDescInput" value="{workpackageModel>/workPackageDescription}"/>
+                        <Label id="idWPStartDateLabel" text="{i18n>WP_START_DATE_LBL}" required="true"/>
+                        <DatePicker id="idWPStartDatePicker" dateValue="{workpackageModel>/startDate}" placeholder="e.g. Dec 23, 2026" displayFormat="MMM d, yyyy" change="onWPDateChange"/>
+                        <Label id="idWPEndDateLabel" text="{i18n>WP_END_DATE_LBL}" required="true"/>
+                        <DatePicker id="idWPEndDatePicker" dateValue="{workpackageModel>/endDate}" placeholder="e.g. Dec 23, 2026" displayFormat="MMM d, yyyy" change="onWPDateChange"/>
+                    </form:content>
+                </form:SimpleForm>
+
+                <!-- Service Info -->
+                <form:SimpleForm id="idWPServiceInfoForm" editable="true" layout="ColumnLayout"
+                    title="{i18n>SERVICE_INFO_TITLE}" columnsM="2" columnsL="4" columnsXL="4">
+                    <form:content>
+                        <Label id="idWPTypeLabel" text="{i18n>WP_TYPE_LBL}" required="true"/>
+                        <Input id="idWPTypeInput" value="{workpackageModel>/workPackageType}"/>
+                        <Label id="idWPContractTypeLabel" text="{i18n>CONTRACT_TYPE_LBL}" required="true"/>
+                        <Select id="idWPContractTypeSelect" selectedKey="{workpackageModel>/contractType}"
+                            items="{path: 'constants>/CONTRACT_TYPES_LIST'}">
+                            <core:Item key="{constants>KEY}" text="{constants>DESC}"/>
+                        </Select>
+                        <Label id="idWPProductIDLabel" text="{i18n>PRODUCT_ID_LBL}" required="true"/>
+                        <Input id="idWPProductIDInput" value="{workpackageModel>/productID}" placeholder="DISB0001PTE"/>
+                        <Label id="idWPProductDescLabel" text="{i18n>PRODUCT_DESC_LBL}" required="true"/>
+                        <Input id="idWPProductDescInput" value="{workpackageModel>/productDescription}" placeholder="Disbursements"/>
+                    </form:content>
+                </form:SimpleForm>
+
+                <!-- Finance Info -->
+                <form:SimpleForm id="idWPFinanceInfoForm" editable="true" layout="ColumnLayout"
+                    title="{i18n>FINANCE_INFO_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+                    <form:content>
+                        <Label id="idWPProfitCenterLabel" text="{i18n>PROFIT_CENTER_LBL}" required="true"/>
+                        <Input id="idWPProfitCenterInput" value="{workpackageModel>/profitCenter}" placeholder="80100000"/>
+                        <Label id="idWPAmountLabel" text="{i18n>BILLED_AMT_LBL}" required="true"/>
+                        <Input id="idWPAmountInput" value="{workpackageModel>/amountToBeBilled}"/>
+                        <Label id="idWPWBSLabel" text="{i18n>WBS_ELEMENT_LBL}"/>
+                        <Input id="idWPWBSInput" value="{workpackageModel>/wbsElement}"/>
+                        <Label id="idWPDiscountLabel" text="{i18n>DISCOUNT_PERCENT_LBL}" required="true"/>
+                        <Input id="idWPDiscountInput" value="{workpackageModel>/discountPercentage}" placeholder="{i18n>DISCOUNT_PERCENT_PH}"/>
+                        <Label id="idWPACVLabel" text="{i18n>ACV_LBL}" required="true"/>
+                        <Input id="idWPACVInput" value="{workpackageModel>/acv}" placeholder="0.04"/>
+                        <Label id="idWPOverrideBillingLabel" text="{i18n>OVERRIDE_BILLING_LBL}" required="true"/>
+                        <ComboBox id="idWPOverrideBillingComboBox" selectedKey="{workpackageModel>/overrideBillingCombination}"
+                            placeholder="{i18n>OVERRIDE_BILLING_PH}"/>
+                    </form:content>
+                </form:SimpleForm>
+
+                <!-- Blocked Functions -->
+                <form:SimpleForm id="idWPBlockedFunctionsForm" editable="true" layout="ColumnLayout"
+                    title="{i18n>BLOCKED_FUNCTIONS_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+                    <form:content>
+                        <Label id="idWPTimeRecordingLabel" text="{i18n>TIME_RECORDING_LBL}"/>
+                        <CheckBox id="idWPTimeRecordingCheckBox" selected="{workpackageModel>/timeRecordingBlocked}"/>
+                        <Label id="idWPActivityAllocLabel" text="{i18n>ACTIVITY_ALLOC_LBL}"/>
+                        <CheckBox id="idWPActivityAllocCheckBox" selected="{workpackageModel>/activityAllocationBlocked}"/>
+                        <Label id="idWPConcurExpenseLabel" text="{i18n>CONCUR_EXPENSE_LBL}"/>
+                        <CheckBox id="idWPConcurExpenseCheckBox" selected="{workpackageModel>/concurExpensePostingBlocked}"/>
+                        <Label id="idWPPurchasingLabel" text="{i18n>PURCHASING_LBL}"/>
+                        <CheckBox id="idWPPurchasingCheckBox" selected="{workpackageModel>/purchasingBlocked}"/>
+                        <Label id="idWPOtherExpenseLabel" text="{i18n>OTHER_EXPENSE_LBL}"/>
+                        <CheckBox id="idWPOtherExpenseCheckBox" selected="{workpackageModel>/otherExpensePostingBlocked}"/>
+                    </form:content>
+                </form:SimpleForm>
+
+                <!-- Other Info -->
+                <form:SimpleForm id="idWPOtherInfoForm" editable="true" layout="ColumnLayout"
+                    title="{i18n>OTHER_INFO_TITLE}" columnsM="2" columnsL="3" columnsXL="3">
+                    <form:content>
+                        <Label id="idWPBridgeCategoryLabel" text="{i18n>BRIDGE_CATEGORY_LBL}" required="true"/>
+                        <Input id="idWPBridgeCategoryInput" value="{workpackageModel>/bridgeCategory}"/>
+                        <Label id="idWPAffiliateIndLabel" text="{i18n>AFFILIATE_IND_LBL}"/>
+                        <CheckBox id="idWPAffiliateIndCheckBox" selected="{workpackageModel>/affiliateIndicator}"/>
+                        <Label id="idWPAffiliatePRNoLabel" text="{i18n>AFFILIATE_PR_NO_LBL}"/>
+                        <Input id="idWPAffiliatePRNoInput" value="{workpackageModel>/affiliatePRNo}"/>
+                    </form:content>
+                </form:SimpleForm>
+
+                <!-- Billing Plan Parameter -->
+                <core:Fragment fragmentName="com.vistra.bapa.adhocwp.view.fragments.WPBillingPlan" type="XML"/>
+
+                <!-- Billing Plan Table -->
+                <Panel id="idWPBillingPlanPanel" headerText="{i18n>BILLING_TABLE_TITLE}" backgroundDesign="Transparent">
+                    <Table id="idWPBillingPlanTable" items="{workpackageModel>/billingPlan}" alternateRowColors="false">
+                        <columns>
+                            <Column id="idWPBillingDueDateCol" width="80%">
+                                <Label text="{i18n>BILLING_DUE_DATE_LBL}" required="true"/>
+                            </Column>
+                            <Column id="idWPProcessingStatusCol" hAlign="Right">
+                                <Text text="{i18n>PROCESS_STATUS_LBL}"/>
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <DatePicker value="{workpackageModel>billingDueDate}" placeholder="e.g. 12/31/26" displayFormat="MM/dd/yy"/>
+                                    <Text text="{workpackageModel>processingStatus}"/>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </Panel>
+
+            </VBox>
+        </f:content>
+
+        <!-- Added WP:Mahak 2026-04-28 : All three buttons right-aligned -->
+        <f:footer>
+            <OverflowToolbar id="idWorkpackageFooterToolbar">
+                <ToolbarSpacer id="idWPToolbarSpacer"/>
+                <Button id="idWPCancelButton" text="{i18n>CANCEL_BTN}" type="Transparent" press="onCancel"/>
+                <Button id="idWPDeleteDraftButton" text="{i18n>DELETE_BTN}" type="Reject" press="onDeleteDraft"/>
+                <Button id="idWPSubmitButton" text="{i18n>SUBMIT_BTN}" type="Emphasized" press="onSubmit"/>
+            </OverflowToolbar>
+        </f:footer>
+    </f:DynamicPage>
+
+</mvc:View>

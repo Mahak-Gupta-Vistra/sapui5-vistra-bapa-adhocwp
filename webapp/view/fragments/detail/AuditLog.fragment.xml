@@ -1,0 +1,37 @@
+<c:FragmentDefinition xmlns="sap.m"
+    xmlns:c="sap.ui.core">
+    <Table id="idAuditLogTable" sticky="ColumnHeaders" items="{path: 'changelogs', sorter: {path: 'modifiedAt', descending: true}}" growing="true" mode="None" inset="false" width="auto" autoPopinMode="true">
+        <columns>
+            <Column id="idFieldColumn">
+                <Label id="idFieldLabel" text="{i18n>FIELD_COL}"/>
+            </Column>
+            <Column id="idChangeTypeColumn">
+                <Label id="idChangeTypeLabel" text="{i18n>CHANGE_TYPE_COL}"/>
+            </Column>
+            <Column id="idNewValueColumn">
+                <Label id="idNewValueLabel" text="{i18n>NEW_VALUE_COL}"/>
+            </Column>
+            <Column id="idPreviousValueColumn">
+                <Label id="idPreviousValueLabel" text="{i18n>PREVIOUS_VALUE_COL}"/>
+            </Column>
+            <Column id="idChangedByColumn">
+                <Label id="idChangedByLabel" text="{i18n>CHANGED_BY_COL}"/>
+            </Column>
+            <Column id="idDateColumn">
+                <Label id="idDateLabel" text="{i18n>DATE_COL}"/>
+            </Column>
+        </columns>
+        <items>
+            <ColumnListItem id="idAuditLogColumnListItem">
+                <cells>
+                    <FormattedText id="idFieldDescFormattedText" htmlText="{parts: [{path: 'fields', targetType: 'any'}, {path: 'constants>/PROPERTIES/FIELD_DESC'}], formatter: '.formatter.formatFields'}"/>
+                    <Text id="idChangeTypeText" text="{changeType}"/>
+                    <FormattedText id="idNewValueFormattedText" htmlText="{parts: [{path: 'fields', targetType: 'any'}, {path: 'constants>/PROPERTIES/NEW_VALUE'}], formatter: '.formatter.formatFields'}"/>
+                    <FormattedText id="idOldValueFormattedText" htmlText="{parts: [{path: 'fields', targetType: 'any'}, {path: 'constants>/PROPERTIES/OLD_VALUE'}], formatter: '.formatter.formatFields'}"/>
+                    <Text id="idChangedByText" text="{changedBy}"/>
+                    <Text id="idModifiedAtText" text="{modifiedAt}"/>
+                </cells>
+            </ColumnListItem>
+        </items>
+    </Table>
+</c:FragmentDefinition>

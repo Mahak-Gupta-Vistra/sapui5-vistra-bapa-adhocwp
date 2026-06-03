@@ -1,0 +1,37 @@
+<c:FragmentDefinition xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:c="sap.ui.core">
+    <Dialog id="idAddResourceDialog" title="{i18n>ADD_RESOURCE_BTN}" class="sapUiResponsivePadding" contentWidth="50rem" busy="{wizardModel>/pageBusy}" busyIndicatorDelay="0">
+        <content>
+            <VBox id="idAddResourceVBox" class="sapUiSmallMargin">
+                <f:SimpleForm id="idAddResourceSimpleForm" editable="true" layout="ColumnLayout" columnsM="3" columnsL="4" columnsXL="6">
+                    <f:content>
+                        <Label id="idRoleIDAddWizardLabel" text="{i18n>ROLE_ID_LBL}"/>
+                        <ComboBox id="idResourceRoleVHAddComboBox" selectedKey="{wizardModel>/addResource/roleID}" placeholder="{i18n>ROLE_PLACEHOLDER}" showSecondaryValues="true" items="{ path: '/ResourceRoleVH', sorter: { path: 'Description' }, length: 200 }">
+                            <c:ListItem id="idDescriptionRoleAddResourceListItem" key="{ID}" text="{Description}" additionalText="{ID}"/>
+                        </ComboBox>
+                        <Label id="idDeliveryOrganizationIDAddWizardLabel" text="{i18n>DELIV_ORG_ID_LBL}"/>
+                        <ComboBox id="idDeliveryOrgVHAddComboBox" selectedKey="{wizardModel>/addResource/deliveryOrg}" placeholder="{i18n>DELIVERY_ORG_PLACEHOLDER}" items="{ path: '/DeliveryOrgVH', sorter: { path: 'Description' }, length: 200 }">
+                            <c:ListItem id="idDescriptionDeliveryOrgAddResourceListItem" key="{Description}" text="{Description}"/>
+                        </ComboBox>
+                        <Label id="idResourceIDAddWizardLabel" text="{i18n>RESOURCE_ID_LBL}"/>
+                        <Input id="idResourceIDAddWizardInput" suggestionItemSelected="onAddResourceSelected" change="onResourceChange($event, true)" autocomplete="false" value="{wizardModel>/addResource/resourceID}" showSuggestion="true" suggest="onSuggestIDDesc" suggestionItems="{path: '/UpdateResourceVH', sorter: {path: 'ID'}}" filterSuggests="false" placeholder="{i18n>RESOURCE_PLACEHOLDER}">
+                            <c:ListItem id="idResourceAddListItem" key="{PersonelNumber}" text="{Description}" additionalText="{PersonelNumber}"/>
+                        </Input>
+                        <Label id="idPlannedEffortAddWizardLabel" text="{i18n>PLANNED_EFFORT_LBL}"/>
+                        <Input id="idPlannedEffortAddWizardInput" value="{wizardModel>/addResource/plannedEffort}" type="Number" placeholder="{i18n>EFFORT_PLACEHOLDER}"/>
+                        <Label id="idConfirmedAddWizardLabel" text="{i18n>CONFIRMATION_LBL}"/>
+                        <Switch id="idConfirmationAddWizardSwitch" state="{wizardModel>/addResource/confirmed}" enabled="{parts: [{path: 'wizardModel>/addResource/projectTransactionType', targetType: 'any'}, {path: 'wizardModel>/addResource/wpTransactionType', targetType: 'any'}, {path: 'wizardModel>/addResource/projectStage', targetType: 'any'}], formatter: '.formatter.isConfirmEnabled'}"/>
+                    </f:content>
+                </f:SimpleForm>
+            </VBox>
+        </content>
+        <footer>
+            <Toolbar id="idAddResourceDialogToolbar">
+                <ToolbarSpacer id="idAddResourceDialogToolbarSpacer"/>
+                <Button id="idAddResourceDialogButton" text="{i18n>ADD_RESOURCE_BTN}" press="createResource" type="Emphasized"/>
+                <Button id="idCancelAddResourceButton" text="{i18n>CANCEL_BTN}" press="onAddResourceCancel" />
+            </Toolbar>
+        </footer>
+    </Dialog>
+</c:FragmentDefinition>

@@ -1,0 +1,41 @@
+<c:FragmentDefinition xmlns="sap.m"
+    xmlns:c="sap.ui.core">
+    <Table id="idServiceDatesDetailTable" growing="true" items="{path: 'billingPlanItems', parameters : {$count : true}, sorter: {path: 'billingDueDate', descending: false}}">
+        <headerToolbar>
+            <OverflowToolbar id="idServiceDateDetailToolbar">
+                <Title id="idServiceDateDetailTitle" text="{i18n>SERVICE_DATE_TITLE}"/>
+                <ToolbarSpacer id="idServiceDateDetailToolbarSpacer"/>
+                <Label id="idShowInvoicedDetailLabel" text="{i18n>SHOW_INVOICED_LBL}:" visible="{=%{path: 'project/transactionType'} !== ${constants>/TRANSACTION_TYPES/NEW/KEY} &amp;&amp; %{path: 'project/transactionType'} !== ${constants>/TRANSACTION_TYPES/UPSELL/KEY} &amp;&amp; %{path: 'project/transactionType'} !== ${constants>/TRANSACTION_TYPES/UPSELL_CDM/KEY}}"/>
+                <Switch id="idShowInvoicedDetailSwitch" state="{detailModel>/showInvoiced}" change="filterBillingItems" customTextOn="{i18n>YES_TXT}" customTextOff="{i18n>NO_TXT}" visible="{=%{path: 'project/transactionType'} !== ${constants>/TRANSACTION_TYPES/NEW/KEY} &amp;&amp; %{path: 'project/transactionType'} !== ${constants>/TRANSACTION_TYPES/UPSELL/KEY} &amp;&amp; %{path: 'project/transactionType'} !== ${constants>/TRANSACTION_TYPES/UPSELL_CDM/KEY}}"/>
+            </OverflowToolbar>
+        </headerToolbar>
+        <columns>
+            <Column id="idServiceStartDateDetailColumn" visible="{=%{contractType} === ${constants>/CONTRACT_TYPES/PERIODIC_SRV/KEY}}">
+                <Label id="idServiceStartDateDetailLabel" text="{i18n>SERVICE_START_DATE_COL}"/>
+            </Column>
+            <Column id="idServiceEndDateDetailColumn" visible="{=%{contractType} === ${constants>/CONTRACT_TYPES/PERIODIC_SRV/KEY}}">
+                <Label id="idServiceEndDateDetailLabel" text="{i18n>SERVICE_END_DATE_COL}"/>
+            </Column>
+            <Column id="idBillingDueDetailColumn">
+                <Label id="idBillingDueDetailLabel" text="{i18n>BILLING_DUE_DATE_COL}"/>
+            </Column>
+            <Column id="idAmountDetailColumn" hAlign="End" visible="{=%{contractType} !== ${constants>/CONTRACT_TYPES/USAGE/KEY} &amp;&amp; %{contractType} !== ${constants>/CONTRACT_TYPES/TIME_EXPENSE/KEY}}">
+                <Label id="idAmountDetailLabel" text="{i18n>AMOUNT_COL}"/>
+            </Column>
+            <Column id="idProcessStatusDetailColumn" hAlign="End">
+                <Label id="idProcessStatusDetailLabel" text="{i18n>PROCESS_STATUS_COL}"/>
+            </Column>
+        </columns>
+        <items>
+            <ColumnListItem id="idServiceDateDetailColumnListItem">
+                <cells>
+                    <Text id="idServiceStartDateDetailText" text="{serviceStartDate}"/>
+                    <Text id="idServiceEndDateDetailText" text="{serviceEndDate}"/>
+                    <Text id="idBillingDueDateDetailText" text="{billingDueDate}"/>
+                    <Text id="idAmountServiceDetailText" text="{parts: ['amount', 'currency'], type: 'CurrencyType'}" />
+                    <Text id="idProcessingStatusDetailText" text="{path: 'processingStatus', formatter: '.formatter.formatProcessingStatus'}"/>
+                </cells>
+            </ColumnListItem>
+        </items>
+    </Table>
+</c:FragmentDefinition>

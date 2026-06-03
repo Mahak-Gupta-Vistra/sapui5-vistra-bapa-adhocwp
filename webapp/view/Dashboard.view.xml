@@ -1,0 +1,190 @@
+<mvc:View controllerName="com.vistra.bapa.adhocwp.controller.Dashboard"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns:f="sap.f"
+    xmlns="sap.m"
+    xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:core="sap.ui.core">
+
+    <!-- Added WP:Mahak 2026-04-28 : showFooter dynamically shows footer only on Staged Projects tab -->
+    <f:DynamicPage id="idDashboardDynamicPage" stickySubheaderProvider="idDashboardIconTabBar" preserveHeaderStateOnScroll="true" busy="{dashboardModel>/pageBusy}" busyIndicatorDelay="0" showFooter="{= ${dashboardModel>/selectedTab} === ${constants>/ICON_TAB_KEYS/STAGED_PROJECTS}}">
+        <f:title>
+            <f:DynamicPageTitle id="idDashboardDynamicPageTitle">
+                <f:heading>
+                    <Title id="idDashboardTitleTxt" text="{i18n>appTitle}" />
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <f:header>
+            <f:DynamicPageHeader id="idDashboardDynamicPageHeader">
+                <f:content>
+                    <smartFilterBar:SmartFilterBar id="idSmartFilterBar" useToolbar="true" search="onSearch" entitySet="Projects" enableBasicSearch="false" showClearOnFB="true" showFilterConfiguration="false" filterContainerWidth="13rem" clear="onClearFilters" persistencyKey="com.vistra.bapa.adhocwp.filters" visible="{=${dashboardModel>/selectedTab} !== ${constants>/ICON_TAB_KEYS/UPLOAD_FILE}}">
+                        <smartFilterBar:controlConfiguration>
+                            <smartFilterBar:ControlConfiguration id="idProjectIDControlConfiguration" key="projectID" label="{i18n>PROJECT_ID_LBL}" groupId="_BASIC" visibleInAdvancedArea="true" visible="{=${dashboardModel>/selectedTab} !== ${constants>/ICON_TAB_KEYS/STAGED_PROJECTS}}">
+                                <smartFilterBar:customControl>
+                                    <MultiInput id="idProjectIDMultiInput" placeholder="{i18n>PROJECT_ID_PH}" showValueHelp="false" showSuggestion="true" autocomplete="false" filterSuggests="false" tokens="{dashboardModel>/filters/projectID}" tokenUpdate="onTokenUpdate" suggestionItems="{path: '/S4Projects', sorter: {path: 'projectName'}}" suggest="onProjectIdSuggestItems">
+                                        <tokens>
+                                            <Token id="idTextProjectIDToken" key="{dashboardModel>key}" text="{dashboardModel>text}" />
+                                        </tokens>
+                                        <suggestionItems>
+                                            <core:ListItem id="ididProjectIDListItem" key="{projectID}" text="{projectID}" additionalText="{projectName}"/>
+                                        </suggestionItems>
+                                    </MultiInput>
+                                </smartFilterBar:customControl>
+                            </smartFilterBar:ControlConfiguration>
+                            <smartFilterBar:ControlConfiguration id="idProjectIDStageControlConfiguration" key="projectIDStage" label="{i18n>PROJECT_ID_LBL}" groupId="_BASIC" visibleInAdvancedArea="true" visible="{=${dashboardModel>/selectedTab} === ${constants>/ICON_TAB_KEYS/STAGED_PROJECTS}}">
+                                <smartFilterBar:customControl>
+                                    <MultiInput id="idProjectIDStageMultiInput" placeholder="{i18n>PROJECT_ID_PH}" showValueHelp="false" showSuggestion="true" autocomplete="false" filterSuggests="false" tokens="{dashboardModel>/filters/projectID}" tokenUpdate="onTokenUpdate" suggestionItems="{path: '/Projects', sorter: {path: 'projectName'}}" suggest="onProjectIdSuggestItems($event, true)">
+                                        <tokens>
+                                            <Token id="idTextProjectIDStageToken" key="{dashboardModel>key}" text="{dashboardModel>text}" />
+                                        </tokens>
+                                        <suggestionItems>
+                                            <core:ListItem id="ididProjectIDStageListItem" key="{projectID}" text="{projectID}" additionalText="{projectName}"/>
+                                        </suggestionItems>
+                                    </MultiInput>
+                                </smartFilterBar:customControl>
+                            </smartFilterBar:ControlConfiguration>
+                            <smartFilterBar:ControlConfiguration id="idSoldToControlConfiguration" key="SAPCustomerID" label="{i18n>SOLD_TO_LBL}" groupId="_BASIC" visibleInAdvancedArea="true">
+                                <smartFilterBar:customControl>
+                                    <MultiInput id="idSoldToMultiInput" placeholder="{i18n>CUSTOMER_PLACEHOLDER}" showValueHelp="false" showSuggestion="true" autocomplete="false" filterSuggests="false" tokens="{dashboardModel>/filters/soldTo}" tokenUpdate="onTokenUpdate" suggestionItems="{path: '/CustomersVH', sorter: {path: 'Description'}}" suggest="onSuggestCustomer">
+                                        <tokens>
+                                            <Token id="idTextSoldToToken" key="{dashboardModel>key}" text="{dashboardModel>text}" />
+                                        </tokens>
+                                        <suggestionItems>
+                                            <core:ListItem id="idIdSoldToListItem" key="{ID}" text="{ID}" additionalText="{Description}"/>
+                                        </suggestionItems>
+                                    </MultiInput>
+                                </smartFilterBar:customControl>
+                            </smartFilterBar:ControlConfiguration>
+                            <smartFilterBar:ControlConfiguration id="idOpportunityControlConfiguration" key="opportunityID" label="{i18n>OPPORTUNITY_ID_LBL}" groupId="_BASIC" visibleInAdvancedArea="true">
+                                <smartFilterBar:customControl>
+                                    <Input id="idOpportunityIDInput" autocomplete="false" value="{dashboardModel>/filters/opportunityID}" placeholder="{i18n>OPPORTUNITY_ID_PLACEHOLDER}" suggest="onSuggestOpportunity" showSuggestion="true" suggestionItems="{path: '/Projects', sorter: {path: 'opportunityID'}, parameters: {'$apply': 'groupby(opportunityID)'}}" filterSuggests="false">
+                                        <suggestionItems>
+                                            <core:Item id="idOpportunityIDItem" key="{opportunityID}" text="{opportunityID}"/>
+                                        </suggestionItems>
+                                    </Input>
+                                </smartFilterBar:customControl>
+                            </smartFilterBar:ControlConfiguration>
+                            <smartFilterBar:ControlConfiguration id="idServiceOrgControlConfiguration" key="organizationID" label="{i18n>SERVICE_ORG_LBL}" groupId="_BASIC" visibleInAdvancedArea="true">
+                                <smartFilterBar:customControl>
+                                    <MultiComboBox id="idDeliveryOrgVHMultiComboBox" selectedKeys="{dashboardModel>/filters/serviceOrgs}" placeholder="{i18n>SERVICE_ORG_PLACEHOLDER}" items="{ path: '/DeliveryOrgVH', sorter: { path: 'Description' }, length: 200 }">
+                                        <core:Item id="idDescriptionDeliveryOrgItem" key="{Description}" text="{Description}" />
+                                    </MultiComboBox>
+                                </smartFilterBar:customControl>
+                            </smartFilterBar:ControlConfiguration>
+                            <smartFilterBar:ControlConfiguration id="idCDMControlConfiguration" key="clientDeliveryMarket" label="{i18n>CDM_LBL}" groupId="_BASIC" visibleInAdvancedArea="true" visible="{=${dashboardModel>/selectedTab} !== ${constants>/ICON_TAB_KEYS/STAGED_PROJECTS}}">
+                                <smartFilterBar:customControl>
+                                    <MultiComboBox id="idCDMMultiComboBox" selectedKeys="{dashboardModel>/filters/CDMs}" placeholder="{i18n>CDM_PLACEHOLDER}" items="{ path: '/ClientMarketDeliveryVH', sorter: { path: 'Description' }, length:300}">
+                                        <core:Item id="idCDMItem" key="{ID}" text="{Description}" />
+                                    </MultiComboBox>
+                                </smartFilterBar:customControl>
+                            </smartFilterBar:ControlConfiguration>
+                            <smartFilterBar:ControlConfiguration id="idCDMStageControlConfiguration" key="clientDeliveryMarketCPVT" label="{i18n>CDM_LBL}" groupId="_BASIC" visibleInAdvancedArea="true" visible="{=${dashboardModel>/selectedTab} === ${constants>/ICON_TAB_KEYS/STAGED_PROJECTS}}">
+                                <smartFilterBar:customControl>
+                                    <MultiComboBox id="idCDMStageMultiComboBox" selectedKeys="{dashboardModel>/filters/CDMs}" placeholder="{i18n>CDM_PLACEHOLDER}" items="{ path: '/CPVTClientMarketDeliveryVH', sorter: { path: 'Description' }, length:300}">
+                                        <core:Item id="idCDMStageItem" key="{ID}" text="{Description}" />
+                                    </MultiComboBox>
+                                </smartFilterBar:customControl>
+                            </smartFilterBar:ControlConfiguration>
+                            <smartFilterBar:ControlConfiguration id="idProjectNameControlConfiguration" key="projectName" label="{i18n>PROJECT_NAME_LBL}" groupId="_BASIC" visibleInAdvancedArea="true">
+                                <smartFilterBar:customControl>
+                                    <Input id="idProjectNameInput" autocomplete="false" value="{dashboardModel>/filters/projectName}" placeholder="{i18n>PROJECT_PLACEHOLDER}" showSuggestion="true" suggest="onSuggestProject" suggestionItems="{path: '/Projects', sorter: {path: 'projectID'}}" filterSuggests="false">
+                                        <core:Item id="idProjectNameItem" key="{projectID}" text="{projectName}"/>
+                                    </Input>
+                                </smartFilterBar:customControl>
+                            </smartFilterBar:ControlConfiguration>
+                            <smartFilterBar:ControlConfiguration id="idBillToControlConfiguration" key="billToS4" label="{i18n>BILL_TO_LBL}" groupId="_BASIC" visibleInAdvancedArea="true">
+                                <smartFilterBar:customControl>
+                                    <MultiInput id="idBillToMultiInput" placeholder="{i18n>CUSTOMER_PLACEHOLDER}" showValueHelp="false" showSuggestion="true" autocomplete="false" filterSuggests="false" tokens="{dashboardModel>/filters/billTo}" tokenUpdate="onTokenUpdate" suggestionItems="{path: '/CustomersVH', sorter: {path: 'Description'}}" suggest="onSuggestCustomer">
+                                        <tokens>
+                                            <Token id="idTextBillToToken" key="{dashboardModel>key}" text="{dashboardModel>text}" />
+                                        </tokens>
+                                        <suggestionItems>
+                                            <core:ListItem id="idIdBillToListItem" key="{ID}" text="{ID}" additionalText="{Description}"/>
+                                        </suggestionItems>
+                                    </MultiInput>
+                                </smartFilterBar:customControl>
+                            </smartFilterBar:ControlConfiguration>
+                            <smartFilterBar:ControlConfiguration id="idCurrencyControlConfiguration" key="currency" label="{i18n>CURRENCY_LBL}" groupId="_BASIC" visibleInAdvancedArea="true">
+                                <smartFilterBar:customControl>
+                                    <MultiComboBox id="idCurrencyVHMultiComboBox" selectedKeys="{dashboardModel>/filters/currencies}" placeholder="{i18n>CURRENCY_PLACEHOLDER}" items="{ path: '/CurrencyVH', sorter: { path: 'Description' }, length:200 }">
+                                        <core:Item id="idCurrencyItem" key="{ID}" text="{Description}" />
+                                    </MultiComboBox>
+                                </smartFilterBar:customControl>
+                            </smartFilterBar:ControlConfiguration>
+                            <smartFilterBar:ControlConfiguration id="idReceiveDateControlConfiguration" key="createdAt" label="{i18n>CREATION_DATE}" groupId="_BASIC" visibleInAdvancedArea="true" visible="{=${dashboardModel>/selectedTab} === ${constants>/ICON_TAB_KEYS/STAGED_PROJECTS}}">
+                                <smartFilterBar:customControl>
+                                    <DateRangeSelection id="idReceiveDateRangeSelection" displayFormat="dd/MM/yyyy" value= "{'type': 'sap.ui.model.type.DateInterval','formatOptions': {
+					                'pattern': 'dd/MM/yyyy'}, 'parts': [{'type': 'sap.ui.model.type.Date', 'path': 'dashboardModel>/filters/fromDate'},{'type': 'sap.ui.model.type.Date','path': 'dashboardModel>/filters/toDate'}]}" />
+                                </smartFilterBar:customControl>
+                            </smartFilterBar:ControlConfiguration>
+                            <smartFilterBar:ControlConfiguration id="idTransactionTypeControlConfiguration" key="transactionType" label="{i18n>TRANSACTION_TYPE_LBL}" groupId="_BASIC" visibleInAdvancedArea="true" visible="{=${dashboardModel>/selectedTab} === ${constants>/ICON_TAB_KEYS/STAGED_PROJECTS}}">
+                                <smartFilterBar:customControl>
+                                    <MultiComboBox id="idTransactionTypesVHMultiComboBox" selectedKeys="{dashboardModel>/filters/transactionTypes}" placeholder="{i18n>TRANSACTION_TYPE_PLACEHOLDER}" items="{ path: '/TransactionTypesVH', sorter: { path: 'Description' } }">
+                                        <core:Item id="idDescriptionTransactionTypeItem" key="{ID}" text="{Description}" />
+                                    </MultiComboBox>
+                                </smartFilterBar:customControl>
+                            </smartFilterBar:ControlConfiguration>
+                            <smartFilterBar:ControlConfiguration id="idLastWorkedControlConfiguration" key="modifiedBy" label="{i18n>LAST_WORKED_LBL}" groupId="_BASIC" visibleInAdvancedArea="true" visible="{=${dashboardModel>/selectedTab} === ${constants>/ICON_TAB_KEYS/STAGED_PROJECTS}}">
+                                <smartFilterBar:customControl>
+                                    <Input id="idLastWorkedInput" value="{dashboardModel>/filters/lastWorked}" placeholder="{i18n>USER_PLACEHOLDER}"/>
+                                </smartFilterBar:customControl>
+                            </smartFilterBar:ControlConfiguration>
+                            <smartFilterBar:ControlConfiguration id="idStatusControlConfiguration" key="status" label="{i18n>STATUS_LBL}" groupId="_BASIC" visibleInAdvancedArea="true" visible="{=${dashboardModel>/selectedTab} === ${constants>/ICON_TAB_KEYS/STAGED_PROJECTS}}">
+                                <smartFilterBar:customControl>
+                                    <MultiComboBox id="idProjectStatusVHMultiComboBox" selectedKeys="{dashboardModel>/filters/statuses}" placeholder="{i18n>STATUS_PLACEHOLDER}" items="{ path: '/ProjectStatusVH', sorter: { path: 'Description' }}">
+                                        <core:Item id="idDescriptionStatusItem" key="{ID}" text="{Description}" />
+                                    </MultiComboBox>
+                                </smartFilterBar:customControl>
+                            </smartFilterBar:ControlConfiguration>
+                            <smartFilterBar:ControlConfiguration id="idSubmittedByControlConfiguration" key="submittedByFilter" label="{i18n>SUBMITTED_BY_LBL}" groupId="_BASIC" visibleInAdvancedArea="true" visible="{=${dashboardModel>/selectedTab} === ${constants>/ICON_TAB_KEYS/STAGED_PROJECTS}}">
+                                <smartFilterBar:customControl>
+                                    <Input id="idSubmittedByInput" value="{dashboardModel>/filters/submittedBy}" placeholder="{i18n>USER_PLACEHOLDER}"/>
+                                </smartFilterBar:customControl>
+                            </smartFilterBar:ControlConfiguration>
+                            <smartFilterBar:ControlConfiguration id="idProjectManagerFilterControlConfiguration" key="projectManagerFilter" label="{i18n>PROJECT_MANAGER_LBL}" groupId="_BASIC" visibleInAdvancedArea="true" visible="{=${dashboardModel>/selectedTab} === ${constants>/ICON_TAB_KEYS/STAGED_PROJECTS}}">
+                                <smartFilterBar:customControl>
+                                    <Input id="idProjectManagerFilterInput" value="{dashboardModel>/filters/projectManager}" placeholder="{i18n>USER_PLACEHOLDER}"/>
+                                </smartFilterBar:customControl>
+                            </smartFilterBar:ControlConfiguration>
+
+                            
+                            <smartFilterBar:ControlConfiguration id="idProjectPartnerFilterControlConfiguration" key="projectPartnerFilter" label="{i18n>PROJECT_PARTNER_LBL}" groupId="_BASIC" visibleInAdvancedArea="true" visible="{=${dashboardModel>/selectedTab} === ${constants>/ICON_TAB_KEYS/STAGED_PROJECTS}}">
+                                <smartFilterBar:customControl>
+                                    <Input id="idProjectPartnerFilterInput" value="{dashboardModel>/filters/projectPartner}" placeholder="{i18n>USER_PLACEHOLDER}"/>
+                                </smartFilterBar:customControl>
+                            </smartFilterBar:ControlConfiguration>
+                        </smartFilterBar:controlConfiguration>
+                    </smartFilterBar:SmartFilterBar>
+                </f:content>
+            </f:DynamicPageHeader>
+        </f:header>
+
+        <f:content>
+            <IconTabBar id="idDashboardIconTabBar" stretchContentHeight="true" class="sapUiResponsiveContentPadding" selectedKey="{dashboardModel>/selectedTab}" select="onIconTabSelect">
+                <items>
+                    <IconTabFilter id="idStagedProjectsIconTabFilter" text="{i18n>STAGED_PROJECTS_ICON_TAB}" key="{constants>/ICON_TAB_KEYS/STAGED_PROJECTS}">
+                        <smartTable:SmartTable id="idStageTableSmartTable" beforeRebindTable="onBeforeRebindStageTable" entitySet="Requests" tableType="ResponsiveTable" useVariantManagement="true" header="{i18n>PROJECTS_TITLE_SMART_TAB}" persistencyKey="com.vistra.bapa.stageproject" showRowCount="true" enableCopy="false" enableExport="true" editTogglable="false" enableAutoColumnWidth="true" enableAutoBinding="true" exportType="UI5Client" beforeExport=".onBeforeExport">
+                            <core:Fragment fragmentName="com.vistra.bapa.adhocwp.view.fragments.StagedProjectsTable" type="XML"/>
+                        </smartTable:SmartTable>
+                    </IconTabFilter> 
+                    <IconTabFilter id="idAuditLogDashboardIconTabFilter" text="{i18n>AUDIT_LOG_ICON_TAB}" key="{constants>/ICON_TAB_KEYS/AUDIT_LOG_PROJECTS}">
+                        <core:Fragment fragmentName="com.vistra.bapa.adhocwp.view.fragments.AuditLogTable" type="XML"/>
+                    </IconTabFilter>
+                    <IconTabFilter id="idUploadIconTabFilter" text="{i18n>UPLOAD_ICON_TAB}" key="{constants>/ICON_TAB_KEYS/UPLOAD_FILE}" >
+                        <core:Fragment fragmentName="com.vistra.bapa.adhocwp.view.fragments.UploadFileTable" type="XML"/>
+                    </IconTabFilter>
+                </items>
+            </IconTabBar>
+        </f:content>
+
+        <!-- Added WP:Mahak 2026-04-28 : Footer toolbar with Create WP button for Staged Projects tab -->
+        <f:footer>
+            <OverflowToolbar id="idDashboardFooterToolbar">
+                <ToolbarSpacer id="idDashboardToolbarSpacer"/>
+                <Button id="idCreateWPButton" text="{i18n>CREATE_WP_BTN}" type="Emphasized" press="onCreateWP"/>
+            </OverflowToolbar>
+        </f:footer>
+    </f:DynamicPage>
+</mvc:View>

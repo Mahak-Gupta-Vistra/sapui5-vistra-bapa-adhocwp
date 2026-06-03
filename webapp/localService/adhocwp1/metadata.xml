@@ -1,0 +1,891 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Capabilities.V1.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Alias="Capabilities" Namespace="Org.OData.Capabilities.V1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Alias="UI" Namespace="com.sap.vocabularies.UI.v1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Validation.V1.xml" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Alias="Validation" Namespace="Org.OData.Validation.V1"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="AdhocWPService" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <Annotation Term="Core.Links" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Collection>
+                    <Record>
+                        <PropertyValue Property="rel" String="author"/>
+                        <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+                    </Record>
+                </Collection>
+            </Annotation>
+            <EntityContainer Name="EntityContainer" m:IsDefaultEntityContainer="true">
+                <EntitySet Name="Requests" EntityType="AdhocWPService.Requests"/>
+                <FunctionImport Name="Requests_submit" ReturnType="Edm.String" m:HttpMethod="POST" sap:action-for="AdhocWPService.Requests">
+                    <Parameter Name="RequestID" Type="Edm.Guid" Nullable="false" Mode="In"/>
+                    <Parameter Name="comment" Type="Edm.String" Mode="In" Nullable="true"/>
+                </FunctionImport>
+                <FunctionImport Name="Requests_pmApprove" ReturnType="Edm.String" m:HttpMethod="POST" sap:action-for="AdhocWPService.Requests">
+                    <Parameter Name="RequestID" Type="Edm.Guid" Nullable="false" Mode="In"/>
+                    <Parameter Name="comment" Type="Edm.String" Mode="In" Nullable="true"/>
+                </FunctionImport>
+                <FunctionImport Name="Requests_pmReject" ReturnType="Edm.String" m:HttpMethod="POST" sap:action-for="AdhocWPService.Requests">
+                    <Parameter Name="RequestID" Type="Edm.Guid" Nullable="false" Mode="In"/>
+                    <Parameter Name="reason" Type="Edm.String" Mode="In" Nullable="true"/>
+                </FunctionImport>
+                <FunctionImport Name="Requests_pcApprove" ReturnType="Edm.String" m:HttpMethod="POST" sap:action-for="AdhocWPService.Requests">
+                    <Parameter Name="RequestID" Type="Edm.Guid" Nullable="false" Mode="In"/>
+                    <Parameter Name="comment" Type="Edm.String" Mode="In" Nullable="true"/>
+                </FunctionImport>
+                <FunctionImport Name="Requests_pcReject" ReturnType="Edm.String" m:HttpMethod="POST" sap:action-for="AdhocWPService.Requests">
+                    <Parameter Name="RequestID" Type="Edm.Guid" Nullable="false" Mode="In"/>
+                    <Parameter Name="reason" Type="Edm.String" Mode="In" Nullable="true"/>
+                </FunctionImport>
+                <FunctionImport Name="Requests_cancel" ReturnType="Edm.String" m:HttpMethod="POST" sap:action-for="AdhocWPService.Requests">
+                    <Parameter Name="RequestID" Type="Edm.Guid" Nullable="false" Mode="In"/>
+                    <Parameter Name="reason" Type="Edm.String" Mode="In" Nullable="true"/>
+                </FunctionImport>
+                <EntitySet Name="Items" EntityType="AdhocWPService.Items"/>
+                <EntitySet Name="BillingPlanLines" EntityType="AdhocWPService.BillingPlanLines"/>
+                <EntitySet Name="Resources" EntityType="AdhocWPService.Resources"/>
+                <EntitySet Name="TieredUsages" EntityType="AdhocWPService.TieredUsages"/>
+                <EntitySet Name="AuditLogs" EntityType="AdhocWPService.AuditLogs"/>
+                <EntitySet Name="Notifications" EntityType="AdhocWPService.Notifications"/>
+                <EntitySet Name="StatusCodes" EntityType="AdhocWPService.StatusCodes"/>
+                <EntitySet Name="CustomerVH" EntityType="AdhocWPService.CustomerVH"/>
+                <EntitySet Name="ProjectVH" EntityType="AdhocWPService.ProjectVH"/>
+                <EntitySet Name="ProjectManagerVH" EntityType="AdhocWPService.ProjectManagerVH"/>
+                <EntitySet Name="ProjectPartnerVH" EntityType="AdhocWPService.ProjectPartnerVH"/>
+                <EntitySet Name="ServiceOrganizationVH" EntityType="AdhocWPService.ServiceOrganizationVH"/>
+                <EntitySet Name="CurrencyVH" EntityType="AdhocWPService.CurrencyVH"/>
+                <EntitySet Name="CDMVH" EntityType="AdhocWPService.CDMVH"/>
+                <EntitySet Name="RecordTypeVH" EntityType="AdhocWPService.RecordTypeVH"/>
+                <EntitySet Name="SubmittedByVH" EntityType="AdhocWPService.SubmittedByVH"/>
+                <FunctionImport Name="uploadExcel" ReturnType="Collection(AdhocWPService.return_AdhocWPService_uploadExcel)" m:HttpMethod="POST">
+                    <Parameter Name="fileContent" Type="Edm.Binary" Mode="In" Nullable="true"/>
+                    <Parameter Name="fileName" Type="Edm.String" Mode="In" Nullable="true"/>
+                </FunctionImport>
+                <FunctionImport Name="escalatePMAbsence" ReturnType="AdhocWPService.return_AdhocWPService_escalatePMAbsence" m:HttpMethod="POST"/>
+                <FunctionImport Name="getProjectDetails" ReturnType="AdhocWPService.return_AdhocWPService_getProjectDetails" m:HttpMethod="GET">
+                    <Parameter Name="projectId" Type="Edm.String" Mode="In" Nullable="true"/>
+                </FunctionImport>
+                <AssociationSet Name="Requests_Items" Association="AdhocWPService.Requests_Items">
+                    <End Role="Requests" EntitySet="Requests"/>
+                    <End Role="Items" EntitySet="Items"/>
+                </AssociationSet>
+                <AssociationSet Name="Requests_AuditLogs" Association="AdhocWPService.Requests_AuditLogs">
+                    <End Role="Requests" EntitySet="Requests"/>
+                    <End Role="AuditLogs" EntitySet="AuditLogs"/>
+                </AssociationSet>
+                <AssociationSet Name="Requests_Notifications" Association="AdhocWPService.Requests_Notifications">
+                    <End Role="Requests" EntitySet="Requests"/>
+                    <End Role="Notifications" EntitySet="Notifications"/>
+                </AssociationSet>
+                <AssociationSet Name="Items_BillingPlanLines" Association="AdhocWPService.Items_BillingPlanLines">
+                    <End Role="Items" EntitySet="Items"/>
+                    <End Role="BillingPlanLines" EntitySet="BillingPlanLines"/>
+                </AssociationSet>
+                <AssociationSet Name="Items_Resources" Association="AdhocWPService.Items_Resources">
+                    <End Role="Items" EntitySet="Items"/>
+                    <End Role="Resources" EntitySet="Resources"/>
+                </AssociationSet>
+                <AssociationSet Name="Items_TieredUsage" Association="AdhocWPService.Items_TieredUsage">
+                    <End Role="Items" EntitySet="Items"/>
+                    <End Role="TieredUsages" EntitySet="TieredUsages"/>
+                </AssociationSet>
+            </EntityContainer>
+            <EntityType Name="Requests">
+                <Key>
+                    <PropertyRef Name="RequestID"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="RequestID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="ProjectID" Type="Edm.String" MaxLength="40" Nullable="false"/>
+                <Property Name="OpportunityID" Type="Edm.String" MaxLength="18"/>
+                <Property Name="Status" Type="Edm.String" MaxLength="30" Nullable="false"/>
+                <Property Name="DataSource" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RequestorID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="RequestorName" Type="Edm.String" MaxLength="255"/>
+                <Property Name="RequestorEmail" Type="Edm.String" MaxLength="241"/>
+                <Property Name="PMID" Type="Edm.String" MaxLength="100"/>
+                <Property Name="PMName" Type="Edm.String" MaxLength="255"/>
+                <Property Name="PMEmail" Type="Edm.String" MaxLength="241"/>
+                <Property Name="SubmittedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="PMActionAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="PCTeamActionAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="RejectionComment" Type="Edm.String" MaxLength="500"/>
+                <NavigationProperty Name="Items" Relationship="AdhocWPService.Requests_Items" FromRole="Requests" ToRole="Items"/>
+                <NavigationProperty Name="AuditLogs" Relationship="AdhocWPService.Requests_AuditLogs" FromRole="Requests" ToRole="AuditLogs"/>
+                <NavigationProperty Name="Notifications" Relationship="AdhocWPService.Requests_Notifications" FromRole="Requests" ToRole="Notifications"/>
+            </EntityType>
+            <EntityType Name="Items">
+                <Key>
+                    <PropertyRef Name="RequestID"/>
+                    <PropertyRef Name="ItemID"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="RequestID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="ItemID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="OpportunityID" Type="Edm.String" MaxLength="18"/>
+                <Property Name="ProjectIdentifier" Type="Edm.String" MaxLength="40" Nullable="false"/>
+                <Property Name="ProductID" Type="Edm.String" MaxLength="40" Nullable="false"/>
+                <Property Name="ProductDescription" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="ContractType" Type="Edm.String" MaxLength="4" Nullable="false"/>
+                <Property Name="WorkPackageName" Type="Edm.String" MaxLength="60" Nullable="false"/>
+                <Property Name="WorkPackageType" Type="Edm.String" MaxLength="2" Nullable="false"/>
+                <Property Name="LongDescription" Type="Edm.String" MaxLength="1000"/>
+                <Property Name="StartDate" Type="Edm.DateTime" Nullable="false" sap:display-format="Date"/>
+                <Property Name="EndDate" Type="Edm.DateTime" Nullable="false" sap:display-format="Date"/>
+                <Property Name="ProfitCenter" Type="Edm.String" MaxLength="10"/>
+                <Property Name="BillingAmount" Type="Edm.Decimal" Precision="15" Scale="2" Nullable="false"/>
+                <Property Name="Currency" Type="Edm.String" MaxLength="5"/>
+                <Property Name="BillingFrequency" Type="Edm.String" MaxLength="30" Nullable="false"/>
+                <Property Name="FirstBillingDate" Type="Edm.DateTime" Nullable="false" sap:display-format="Date"/>
+                <Property Name="FirstBillingAmount" Type="Edm.Decimal" Precision="15" Scale="2"/>
+                <Property Name="SubsequentBillingDate" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="SubsequentBillingAmountPerCycle" Type="Edm.Decimal" Precision="15" Scale="2"/>
+                <Property Name="DiscountPercentage" Type="Edm.Decimal" Precision="5" Scale="2"/>
+                <Property Name="ACVValue" Type="Edm.Decimal" Precision="15" Scale="2" Nullable="false"/>
+                <Property Name="AffiliateIndicator" Type="Edm.String" MaxLength="1"/>
+                <Property Name="CombineWPForBilling" Type="Edm.Boolean"/>
+                <Property Name="UsageBasedMinimumPrice" Type="Edm.Decimal" Precision="15" Scale="2"/>
+                <Property Name="UsageBasedFlatRate" Type="Edm.Decimal" Precision="15" Scale="2"/>
+                <Property Name="WP_ID_S4" Type="Edm.String" MaxLength="40"/>
+                <Property Name="cpvtErrorMsg" Type="Edm.String" MaxLength="500"/>
+                <Property Name="CostCenter" Type="Edm.String" MaxLength="10"/>
+                <Property Name="ServiceUnit" Type="Edm.String" MaxLength="10"/>
+                <NavigationProperty Name="BillingPlanLines" Relationship="AdhocWPService.Items_BillingPlanLines" FromRole="Items" ToRole="BillingPlanLines"/>
+                <NavigationProperty Name="Resources" Relationship="AdhocWPService.Items_Resources" FromRole="Items" ToRole="Resources"/>
+                <NavigationProperty Name="TieredUsage" Relationship="AdhocWPService.Items_TieredUsage" FromRole="Items" ToRole="TieredUsages"/>
+            </EntityType>
+            <EntityType Name="BillingPlanLines">
+                <Key>
+                    <PropertyRef Name="BillingPlanLineID"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="BillingPlanLineID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="RequestID" Type="Edm.Guid"/>
+                <Property Name="ItemID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="BillingDate" Type="Edm.DateTime" Nullable="false" sap:display-format="Date"/>
+                <Property Name="BillingAmount" Type="Edm.Decimal" Precision="15" Scale="2" Nullable="false"/>
+                <Property Name="Currency" Type="Edm.String" MaxLength="5"/>
+            </EntityType>
+            <EntityType Name="Resources">
+                <Key>
+                    <PropertyRef Name="ResourceLineID"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="ResourceLineID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="RequestID" Type="Edm.Guid"/>
+                <Property Name="ItemID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="PersonnelNumber" Type="Edm.String" MaxLength="40" Nullable="false"/>
+                <Property Name="ResourceName" Type="Edm.String" MaxLength="100"/>
+                <Property Name="DeliveryOrg" Type="Edm.String" MaxLength="40" Nullable="false"/>
+                <Property Name="DeliveryOrgName" Type="Edm.String" MaxLength="100"/>
+                <Property Name="Role" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="Effort" Type="Edm.Decimal" Precision="8" Scale="2"/>
+                <Property Name="IsConfirmed" Type="Edm.Boolean"/>
+            </EntityType>
+            <EntityType Name="TieredUsages">
+                <Key>
+                    <PropertyRef Name="TierID"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="TierID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="RequestID" Type="Edm.Guid"/>
+                <Property Name="ItemID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="ScaleQuantityFrom" Type="Edm.Decimal" Precision="15" Scale="4" Nullable="false"/>
+                <Property Name="ScaleQuantityTo" Type="Edm.Decimal" Precision="15" Scale="4" Nullable="false"/>
+                <Property Name="ProjectSpecificAmount" Type="Edm.Decimal" Precision="15" Scale="2" Nullable="false"/>
+                <Property Name="Per" Type="Edm.Decimal" Precision="10" Scale="2"/>
+                <Property Name="UnitOfMeasure" Type="Edm.String" MaxLength="3"/>
+            </EntityType>
+            <EntityType Name="AuditLogs">
+                <Key>
+                    <PropertyRef Name="LogID"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="LogID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="RequestID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="Action" Type="Edm.String" MaxLength="30" Nullable="false"/>
+                <Property Name="FromStatus" Type="Edm.String" MaxLength="30"/>
+                <Property Name="ToStatus" Type="Edm.String" MaxLength="30"/>
+                <Property Name="ActionBy" Type="Edm.String" MaxLength="100"/>
+                <Property Name="ActionAt" Type="Edm.DateTimeOffset" Precision="7" Nullable="false"/>
+                <Property Name="Comment" Type="Edm.String" MaxLength="500"/>
+            </EntityType>
+            <EntityType Name="Notifications">
+                <Key>
+                    <PropertyRef Name="NotificationID"/>
+                </Key>
+                <Property Name="createdAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="modifiedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+                <Property Name="modifiedBy" Type="Edm.String" MaxLength="255"/>
+                <Property Name="NotificationID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="RequestID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="NotificationType" Type="Edm.String" MaxLength="30" Nullable="false"/>
+                <Property Name="RecipientEmail" Type="Edm.String" MaxLength="241" Nullable="false"/>
+                <Property Name="Status" Type="Edm.String" MaxLength="20"/>
+                <Property Name="RetryCount" Type="Edm.Int32"/>
+                <Property Name="LastError" Type="Edm.String" MaxLength="500"/>
+                <Property Name="ProcessedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+            </EntityType>
+            <EntityType Name="StatusCodes">
+                <Key>
+                    <PropertyRef Name="code"/>
+                </Key>
+                <Property Name="code" Type="Edm.String" MaxLength="30" Nullable="false"/>
+                <Property Name="descr" Type="Edm.String" MaxLength="60" Nullable="false"/>
+            </EntityType>
+            <EntityType Name="CustomerVH">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="Description" Type="Edm.String" MaxLength="100"/>
+            </EntityType>
+            <EntityType Name="ProjectVH">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="Description" Type="Edm.String" MaxLength="100"/>
+            </EntityType>
+            <EntityType Name="ProjectManagerVH">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="Description" Type="Edm.String" MaxLength="100"/>
+            </EntityType>
+            <EntityType Name="ProjectPartnerVH">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="Description" Type="Edm.String" MaxLength="100"/>
+            </EntityType>
+            <EntityType Name="ServiceOrganizationVH">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="Description" Type="Edm.String" MaxLength="100"/>
+            </EntityType>
+            <EntityType Name="CurrencyVH">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="Description" Type="Edm.String" MaxLength="100"/>
+            </EntityType>
+            <EntityType Name="CDMVH">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="Description" Type="Edm.String" MaxLength="100"/>
+            </EntityType>
+            <EntityType Name="RecordTypeVH">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="Description" Type="Edm.String" MaxLength="100"/>
+            </EntityType>
+            <EntityType Name="SubmittedByVH">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.String" MaxLength="100" Nullable="false"/>
+                <Property Name="Description" Type="Edm.String" MaxLength="100"/>
+            </EntityType>
+            <ComplexType Name="return_AdhocWPService_uploadExcel">
+                <Property Name="row" Type="Edm.Int32"/>
+                <Property Name="status" Type="Edm.String"/>
+                <Property Name="message" Type="Edm.String"/>
+                <Property Name="requestID" Type="Edm.Guid"/>
+            </ComplexType>
+            <ComplexType Name="return_AdhocWPService_escalatePMAbsence">
+                <Property Name="escalated" Type="Edm.Int32"/>
+            </ComplexType>
+            <ComplexType Name="return_AdhocWPService_getProjectDetails">
+                <Property Name="projectId" Type="Edm.String"/>
+                <Property Name="projectName" Type="Edm.String"/>
+                <Property Name="status" Type="Edm.String"/>
+                <Property Name="startDate" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="endDate" Type="Edm.DateTime" sap:display-format="Date"/>
+                <Property Name="pmId" Type="Edm.String"/>
+                <Property Name="pmName" Type="Edm.String"/>
+                <Property Name="pmEmail" Type="Edm.String"/>
+            </ComplexType>
+            <Association Name="Requests_Items">
+                <End Role="Requests" Type="AdhocWPService.Requests" Multiplicity="1">
+                    <OnDelete Action="Cascade"/>
+                </End>
+                <End Role="Items" Type="AdhocWPService.Items" Multiplicity="*"/>
+            </Association>
+            <Association Name="Requests_AuditLogs">
+                <End Role="Requests" Type="AdhocWPService.Requests" Multiplicity="1">
+                    <OnDelete Action="Cascade"/>
+                </End>
+                <End Role="AuditLogs" Type="AdhocWPService.AuditLogs" Multiplicity="*"/>
+            </Association>
+            <Association Name="Requests_Notifications">
+                <End Role="Requests" Type="AdhocWPService.Requests" Multiplicity="1">
+                    <OnDelete Action="Cascade"/>
+                </End>
+                <End Role="Notifications" Type="AdhocWPService.Notifications" Multiplicity="*"/>
+            </Association>
+            <Association Name="Items_BillingPlanLines">
+                <End Role="Items" Type="AdhocWPService.Items" Multiplicity="1">
+                    <OnDelete Action="Cascade"/>
+                </End>
+                <End Role="BillingPlanLines" Type="AdhocWPService.BillingPlanLines" Multiplicity="*"/>
+            </Association>
+            <Association Name="Items_Resources">
+                <End Role="Items" Type="AdhocWPService.Items" Multiplicity="1">
+                    <OnDelete Action="Cascade"/>
+                </End>
+                <End Role="Resources" Type="AdhocWPService.Resources" Multiplicity="*"/>
+            </Association>
+            <Association Name="Items_TieredUsage">
+                <End Role="Items" Type="AdhocWPService.Items" Multiplicity="1">
+                    <OnDelete Action="Cascade"/>
+                </End>
+                <End Role="TieredUsages" Type="AdhocWPService.TieredUsages" Multiplicity="*"/>
+            </Association>
+            <Annotations Target="AdhocWPService.Requests/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.Requests/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.Requests/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.Requests/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.Requests/RequestID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.Requests/Status" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="DRAFT"/>
+                            <PropertyValue Property="Value" String="DRAFT"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="AWAITING_PM_APPROVAL"/>
+                            <PropertyValue Property="Value" String="AWAITING_PM_APPROVAL"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="WITH_PC_TEAM"/>
+                            <PropertyValue Property="Value" String="WITH_PC_TEAM"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="S4_COMPLETED"/>
+                            <PropertyValue Property="Value" String="S4_COMPLETED"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="REJECTED"/>
+                            <PropertyValue Property="Value" String="REJECTED"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="CANCELLED"/>
+                            <PropertyValue Property="Value" String="CANCELLED"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="AdhocWPService.Items/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.Items/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.Items/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.Items/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.Items/RequestID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.Items/ItemID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.Items/ContractType" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="PS01"/>
+                            <PropertyValue Property="Value" String="PS01"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="PS02"/>
+                            <PropertyValue Property="Value" String="PS02"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="PS06"/>
+                            <PropertyValue Property="Value" String="PS06"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="PS07"/>
+                            <PropertyValue Property="Value" String="PS07"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="AdhocWPService.BillingPlanLines/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.BillingPlanLines/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.BillingPlanLines/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.BillingPlanLines/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.BillingPlanLines/BillingPlanLineID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.Resources/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.Resources/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.Resources/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.Resources/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.Resources/ResourceLineID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.TieredUsages/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.TieredUsages/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.TieredUsages/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.TieredUsages/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.TieredUsages/TierID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.EntityContainer/AuditLogs" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="AdhocWPService.AuditLogs/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.AuditLogs/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.AuditLogs/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.AuditLogs/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.AuditLogs/LogID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.EntityContainer/Notifications" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="AdhocWPService.Notifications/createdAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Created On"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.Notifications/createdBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Immutable" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Created By"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.Notifications/modifiedAt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Common.Label" String="Changed On"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.Notifications/modifiedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="UI.HiddenFilter" Bool="true"/>
+                <Annotation Term="UI.ExcludeFromNavigationContext" Bool="true"/>
+                <Annotation Term="Core.Computed" Bool="true"/>
+                <Annotation Term="Core.Description" String="User's unique ID"/>
+                <Annotation Term="Common.Label" String="Changed By"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.Notifications/NotificationID" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="AdhocWPService.EntityContainer/StatusCodes" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="AdhocWPService.StatusCodes/code" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="DRAFT"/>
+                            <PropertyValue Property="Value" String="DRAFT"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="AWAITING_PM_APPROVAL"/>
+                            <PropertyValue Property="Value" String="AWAITING_PM_APPROVAL"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="WITH_PC_TEAM"/>
+                            <PropertyValue Property="Value" String="WITH_PC_TEAM"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="S4_COMPLETED"/>
+                            <PropertyValue Property="Value" String="S4_COMPLETED"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="REJECTED"/>
+                            <PropertyValue Property="Value" String="REJECTED"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="CANCELLED"/>
+                            <PropertyValue Property="Value" String="CANCELLED"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="AdhocWPService.EntityContainer/CustomerVH" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="AdhocWPService.EntityContainer/ProjectVH" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="AdhocWPService.EntityContainer/ProjectManagerVH" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="AdhocWPService.EntityContainer/ProjectPartnerVH" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="AdhocWPService.EntityContainer/ServiceOrganizationVH" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="AdhocWPService.EntityContainer/CurrencyVH" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="AdhocWPService.EntityContainer/CDMVH" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="AdhocWPService.EntityContainer/RecordTypeVH" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="AdhocWPService.EntityContainer/SubmittedByVH" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record Type="Capabilities.DeleteRestrictionsType">
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record Type="Capabilities.InsertRestrictionsType">
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record Type="Capabilities.UpdateRestrictionsType">
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

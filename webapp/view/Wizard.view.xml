@@ -1,0 +1,36 @@
+<mvc:View controllerName="com.vistra.bapa.adhocwp.controller.Wizard"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:f="sap.f"
+	xmlns:core="sap.ui.core" displayBlock="true" height="100%">
+	<f:DynamicPage id="idWizardDynamicPage" showFooter="true" class="sapUiNoContentPadding" busy="{wizardModel>/pageBusy}" busyIndicatorDelay="0">
+		<f:title>
+			<f:DynamicPageTitle id="idWizardDynamicPageTitle">
+				<f:heading>
+					<Title id="idProjectDescWizardTitle" text="{path: 'transactionType', formatter: '.formatter.formatTransactionTypeText'}"/>
+				</f:heading>
+			</f:DynamicPageTitle>
+		</f:title>
+		<f:content>
+			<Wizard id="idWizard" showNextButton="false" navigationChange="handleNavigationChange" renderMode="Page" height="100%" class="sapUiResponsivePadding--header sapUiResponsivePadding--content">
+				<WizardStep id="idHeaderWizardStep" validated="true" title="{i18n>PROJECT_HEADER_INFO_TITLE}">
+					<core:Fragment fragmentName="com.vistra.bapa.adhocwp.view.fragments.wizard.ProjectHeaderStep" type="XML"/>
+				</WizardStep>
+				<WizardStep id="idWorkPackageWizardStep" validated="true" title="{i18n>WORK_PACKAGE_TITLE}" activate="onWPStepActivate">
+					<core:Fragment fragmentName="com.vistra.bapa.adhocwp.view.fragments.wizard.WorkPackageStep" type="XML"/>
+				</WizardStep>
+			</Wizard>
+		</f:content>
+		<f:footer>
+			<OverflowToolbar id="idWizardOverflowToolbar">
+				<Button id="idMessageButton" icon="{path: 'message>/', formatter: '.formatter.getMessageIcon'}" text="{=${message>/}.length}" type="{path: 'message>/', formatter: '.formatter.getMessageType'}" press="onMessagePopoverPress" visible="{=${message>/}.length > 0}"/>
+				<ToolbarSpacer id="idWizardToolbarSpacer"/>
+				<Button id="idPreviousStepButton" text="{i18n>PREVIOUS_BTN}" visible="{wizardModel>/previousBtnVisible}" press="onPreviousStep" />
+				<Button id="idNextStepButton" text="{i18n>NEXT_BTN}" type="Emphasized" enabled="{wizardModel>/nextBtnEnabled}" visible="{wizardModel>/nextBtnVisible}" press="onNextStep" />
+				<Button id="idSubmitForApprovalButton" text="{i18n>SUBMIT_BTN}" type="Emphasized" press="onSubmit" visible="{wizardModel>/submitBtnVisible}"/>
+				<Button id="idDeleteButton" text="{i18n>DELETE_BTN}" type="Reject" press="onDeleteDraft" visible="{parts: [{path: 'status',targetType:'any'}, {path: 'dataSource',targetType:'any'}, {path: 'transactionType',targetType:'any'}], formatter: '.formatter.isDeleteDraftVisible'}"/>
+				<Button id="idCancelWizardButton" text="{i18n>CANCEL_BTN}" type="Transparent" press="onWizardCancel"/>
+			</OverflowToolbar>
+		</f:footer>
+	</f:DynamicPage>
+</mvc:View>

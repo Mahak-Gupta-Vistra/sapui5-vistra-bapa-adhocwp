@@ -1,0 +1,75 @@
+<core:FragmentDefinition xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:smarttable="sap.ui.comp.smarttable">
+  <smarttable:SmartTable id="idAuditLogSmartTable" entitySet="AuditLogs" tableType="Table" enableAutoBinding="true" showVariantManagement="false"  useVariantManagement="false"  showTablePersonalisation="false"  enableExport="true" beforeExport=".onBeforeExportAuditLog" enableCopy="false"  exportType="UI5Client"  initiallyVisibleFields="colFieldDesc,colChangeType,colNewValue,colOldValue,colModifiedAt,colChangedBy"  beforeRebindTable=".onBeforeRebindAuditLog">
+  
+    <Table id="idAuditLogDashboardTable" growing="true" growingThreshold="100" sticky="ColumnHeaders">
+      <columns>
+        <Column id="idProjectNameColumn">
+          <customData>
+            <core:CustomData key="p13nData"
+              value='{"columnKey":"colProjectName","leadingProperty":"project/projectName","visible":true}'/>
+          </customData>
+          <Label id="idProjectNameLabel" text="{i18n>PROJECT_COL}"/>
+        </Column>
+
+        <Column id="idField2Column">
+          <customData>
+            <core:CustomData key="p13nData" value='{"columnKey":"colFieldDesc","leadingProperty":"fields","visible":true}'/>
+          </customData>
+          <Label id="idField2Label" text="{i18n>FIELD_COL}"/>
+        </Column>
+
+        <Column id="idChangeType2Column">
+          <customData>
+            <core:CustomData key="p13nData"  value='{"columnKey":"colChangeType","leadingProperty":"changeType","visible":true}'/>
+          </customData>
+          <Label id="idChangeType2Label" text="{i18n>CHANGE_TYPE_COL}"/>
+        </Column>
+
+        <Column id="idNewValue2Column">
+          <customData>
+            <core:CustomData key="p13nData"  value='{"columnKey":"colNewValue","leadingProperty":"fields","visible":true}'/>
+          </customData>
+          <Label id="idNewValue2Label" text="{i18n>NEW_VALUE_COL}"/>
+        </Column>
+
+        <Column id="idPreviousValue2Column">
+          <customData>
+            <core:CustomData key="p13nData"  value='{"columnKey":"colOldValue","leadingProperty":"fields","visible":true}'/>
+          </customData>
+          <Label id="idPreviousValue2Label" text="{i18n>PREVIOUS_VALUE_COL}"/>
+        </Column>
+
+        <Column id="idChangedBy2Column">
+          <customData>
+            <core:CustomData key="p13nData"  value='{"columnKey":"colChangedBy","leadingProperty":"changedBy","visible":true}'/>
+          </customData>
+          <Label id="idChangedBy2Label" text="{i18n>CHANGED_BY_COL}"/>
+        </Column>
+
+        <Column id="idDate2Column">
+          <customData>
+            <core:CustomData key="p13nData"  value='{"columnKey":"colModifiedAt","leadingProperty":"modifiedAt","visible":true}'/>
+          </customData>
+          <Label id="idDate2Label" text="{i18n>DATE_COL}"/>
+        </Column>
+
+      </columns>
+
+      <items>
+        <ColumnListItem id="idAuditLogDashboardColumnListItem">
+          <cells>
+            <Text id="idProjectNameText" text="{project/projectName}"/>
+            <Text id="idFieldText" text="{ parts:[{path:'fields',targetType:'any'},{path:'constants>/PROPERTIES/FIELD_DESC'}],formatter:'.formatter.formatFields' }"/>
+            <Text id="idChangeType2Text" text="{changeType}"/>
+            <Text id="idNewValueText" text="{ parts:[{path:'fields',targetType:'any'},{path:'constants>/PROPERTIES/NEW_VALUE'}],formatter:'.formatter.formatFields' }"/>
+            <Text id="idOldValueText" text="{ parts:[{path:'fields',targetType:'any'},{path:'constants>/PROPERTIES/OLD_VALUE'}], formatter:'.formatter.formatFields' }"/>
+            <Text id="idChangedBy2Text" text="{changedBy}"/>
+            <Text id="idDateText" text="{ path:'modifiedAt', formatter:'.formatter.formatDate' }"/>
+          </cells>
+        </ColumnListItem>
+      </items>
+    </Table>
+  </smarttable:SmartTable>
+</core:FragmentDefinition>

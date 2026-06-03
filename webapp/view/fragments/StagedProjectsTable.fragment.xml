@@ -1,0 +1,76 @@
+<c:FragmentDefinition xmlns="sap.m"
+    xmlns:c="sap.ui.core">
+    <Table id="idDashboardProjectsTable" growing="true" sticky="ColumnHeaders" mode="None" itemPress="onProjectPress" inset="false" updateFinished=".onProjectsTableUpdateFinished" autoPopinMode="true">
+        <columns>
+            <Column id="idDashboardProjectSourceSystemCol">
+                <customData>
+                    <c:CustomData id="idDashboardProjectSourceSystemCol_p13n" key="p13nData" value='{"columnKey":"DataSource","leadingProperty":"DataSource", "filterProperty":"DataSource", "sortProperty":"DataSource"}'/>
+                </customData>
+                <Label id="idDashboardProjectSourceSystemLbl" text="{i18n>SOURCE_SYS_COL}" />
+            </Column>
+            <Column id="idDashboardProjectsProjectIDCol">
+                <customData>
+                    <c:CustomData id="idDashboardProjectsProjectIDCol_p13n" key="p13nData" value='{"columnKey":"ProjectID","leadingProperty":"ProjectID", "filterProperty":"ProjectID", "sortProperty":"ProjectID"}'/>
+                </customData>
+                <Label id="idDashboardProjectsProjectIDLbl" text="{i18n>PROJECT_ID_COL}" wrapping="true"/>
+            </Column>
+            <Column id="idDashboardProjectsOpportunityCol">
+                <customData>
+                    <c:CustomData id="idDashboardProjectsOpportunityCol_p13n" key="p13nData" value='{"columnKey":"OpportunityID","leadingProperty":"OpportunityID", "filterProperty":"OpportunityID", "sortProperty":"OpportunityID"}'/>
+                </customData>
+                <Label id="idDashboardProjectsOpportunityLbl" text="{i18n>OPPORTUNITY_ID_COL}" wrapping="true"/>
+            </Column>
+            <Column id="idDashboardProjectsRequestorCol">
+                <customData>
+                    <c:CustomData id="idDashboardProjectsRequestorCol_p13n" key="p13nData" value='{"columnKey":"RequestorName","leadingProperty":"RequestorName", "filterProperty":"RequestorName", "sortProperty":"RequestorName"}'/>
+                </customData>
+                <Label id="idDashboardProjectsRequestorLbl" text="{i18n>REQUESTOR_COL}" wrapping="true"/>
+            </Column>
+            <Column id="idDashboardProjectsPMCol">
+                <customData>
+                    <c:CustomData id="idDashboardProjectsPMCol_p13n" key="p13nData" value='{"columnKey":"PMName","leadingProperty":"PMName", "filterProperty":"PMName", "sortProperty":"PMName"}'/>
+                </customData>
+                <Label id="idDashboardProjectsPMLbl" text="{i18n>PROJECT_MANAGER_COL}" wrapping="true"/>
+            </Column>
+            <Column id="idDashboardProjectsSubmittedAtCol" hAlign="End">
+                <customData>
+                    <c:CustomData id="idDashboardProjectsSubmittedAtCol_p13n" key="p13nData" value='{"columnKey":"SubmittedAt","leadingProperty":"SubmittedAt", "filterProperty":"SubmittedAt", "sortProperty":"SubmittedAt"}'/>
+                </customData>
+                <Label id="idDashboardProjectsSubmittedAtLbl" text="{i18n>SUBMITTED_AT_COL}" wrapping="true"/>
+            </Column>
+            <Column id="idDashboardProjectsReceiveDateCol" hAlign="End">
+                <customData>
+                    <c:CustomData id="idDashboardProjectsReceiveDateCol_p13n" key="p13nData" value='{"columnKey":"createdAt","leadingProperty":"createdAt", "filterProperty":"createdAt", "sortProperty":"createdAt"}'/>
+                </customData>
+                <Label id="idDashboardProjectsReceiveDateLbl" text="{i18n>CREATION_DATE_COL}" wrapping="true"/>
+            </Column>
+            <Column id="idDashboardProjectsLastWorkedCol">
+                <customData>
+                    <c:CustomData id="idDashboardProjectsLastWorkedCol_p13n" key="p13nData" value='{"columnKey":"modifiedBy","leadingProperty":"modifiedBy", "filterProperty":"modifiedBy", "sortProperty":"modifiedBy"}'/>
+                </customData>
+                <Label id="idDashboardProjectsLastWorkedLbl" text="{i18n>LAST_WORKED_COL}" wrapping="true"/>
+            </Column>
+            <Column id="idDashboardProjectsStatusCol" hAlign="End" importance="High">
+                <customData>
+                    <c:CustomData id="idDashboardProjectsStatusCol_p13n" key="p13nData" value='{"columnKey":"Status","leadingProperty":"Status", "filterProperty":"Status", "sortProperty":"Status"}'/>
+                </customData>
+                <Label id="idDashboardProjectsStatusLbl" text="{i18n>STATUS_COL}" />
+            </Column>
+        </columns>
+        <items>
+            <ColumnListItem id="idDashboardProjectsRowItem" type="Navigation">
+                <cells>
+                    <Text id="idDashboardProjectSourceSysTxt" text="{path: 'DataSource', formatter: '.formatter.formatDataSource'}"/>
+                    <Text id="idDashboardProjectsProjectIDTxt" text="{ProjectID}" />
+                    <Text id="idDashboardProjectsOpportunityTxt" text="{OpportunityID}" />
+                    <Text id="idDashboardProjectsRequestorTxt" text="{RequestorID}" />
+                    <Text id="idDashboardProjectsPMTxt" text="{PMName}" />
+                    <Text id="idDashboardProjectsSubmittedAtTxt" text="{path: 'SubmittedAt', formatter: '.formatter.formatDate'}" />
+                    <Text id="idDashboardProjectsCreatedAtTxt" text="{path: 'createdAt', formatter: '.formatter.formatDate'}" />
+                    <Text id="idDashboardProjectsModifiedByTxt" text="{modifiedBy}" />
+                    <ObjectStatus id="idDashboardProjectsStatusObj" text="{path: 'Status', formatter: '.formatter.formatStatusText'}" state="{path: 'Status', formatter: '.formatter.formatStatusColour'}" />
+                </cells>
+            </ColumnListItem>
+        </items>
+    </Table>
+</c:FragmentDefinition>

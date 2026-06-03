@@ -1,0 +1,22 @@
+<c:FragmentDefinition xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:c="sap.ui.core">
+    <f:SimpleForm id="idBillingPlanDetailForm" editable="true" layout="ColumnLayout" title="{i18n>BILLING_PLAN_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+        <f:content>
+            <Label id="idBillingFrequencyDetailLabel" text="{i18n>BILLING_FREQUENCY_LBL}" visible="{=%{path: 'contractType'} !== ${constants>/CONTRACT_TYPES/FIXED_PRICE/KEY}}"/>
+            <Text id="idBillingFrequencyText" text="{billingFrequency}" visible="{=%{path: 'contractType'} !== ${constants>/CONTRACT_TYPES/FIXED_PRICE/KEY}}"/>
+            
+            <Label id="idFirstBillingDateDetailLabel" text="{i18n>FIRST_BILLING_DATE_LBL}" />
+            <Text id="idFirstBillingText" text="{firstBillingDate}"/>
+            
+            <Label id="idFirstBillingAmountDetailLabel" text="{i18n>FIRST_BILLING_AMT_LBL}" visible="{=%{path: 'contractType'} !== ${constants>/CONTRACT_TYPES/TIME_EXPENSE/KEY} &amp;&amp;  %{path: 'contractType'} !== ${constants>/CONTRACT_TYPES/USAGE/KEY}}"/>
+            <Text id="idFirstBillingAmountText" text="{firstBillingAmount}" visible="{=%{path: 'contractType'} !== ${constants>/CONTRACT_TYPES/TIME_EXPENSE/KEY} &amp;&amp;  %{path: 'contractType'} !== ${constants>/CONTRACT_TYPES/USAGE/KEY}}"/>
+            
+            <Label id="idSubsequentBillingDateDetailLabel" text="{i18n>SUBSEQUENT_BILLING_DATE_LBL}" visible="{=%{path: 'contractType'} !== ${constants>/CONTRACT_TYPES/FIXED_PRICE/KEY} &amp;&amp; %{billingFrequency} !== ${constants>/BILLING_FREQ/ONE_OFF}}"/>
+            <Text id="idSubsequentBillingDateText" text="{subsequentBillingDate}" visible="{=%{path: 'contractType'} !== ${constants>/CONTRACT_TYPES/FIXED_PRICE/KEY} &amp;&amp; %{billingFrequency} !== ${constants>/BILLING_FREQ/ONE_OFF}}"/>
+            
+            <Label id="idSubsequentBillingAmountDetailLabel" text="{i18n>SUBSEQUENT_BILLING_AMT_LBL}" visible="{=%{path: 'contractType'} !== ${constants>/CONTRACT_TYPES/FIXED_PRICE/KEY} &amp;&amp; %{path: 'contractType'} !== ${constants>/CONTRACT_TYPES/TIME_EXPENSE/KEY} &amp;&amp;  %{path: 'contractType'} !== ${constants>/CONTRACT_TYPES/USAGE/KEY}}"/>
+            <Text id="idSubsequentBillingAmountText" text="{subsequentBillingAmountPerCycle}" visible="{=%{path: 'contractType'} !== ${constants>/CONTRACT_TYPES/FIXED_PRICE/KEY} &amp;&amp; %{path: 'contractType'} !== ${constants>/CONTRACT_TYPES/TIME_EXPENSE/KEY} &amp;&amp;  %{path: 'contractType'} !== ${constants>/CONTRACT_TYPES/USAGE/KEY}}"/>
+        </f:content>
+    </f:SimpleForm>
+</c:FragmentDefinition>

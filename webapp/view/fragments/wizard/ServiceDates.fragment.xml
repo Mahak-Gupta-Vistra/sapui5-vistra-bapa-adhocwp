@@ -1,0 +1,44 @@
+<c:FragmentDefinition xmlns="sap.m"
+    xmlns:c="sap.ui.core">
+    <Table id="idServiceDatesWizardTable" growingTriggerText="test" growing="true" items="{path: 'billingPlanItems', parameters : {$count : true}, sorter: {path: 'billingDueDate', descending: false}}">
+        <headerToolbar>
+            <OverflowToolbar id="idServiceDateWizardToolbar">
+                <Title id="idServiceDateWizardTitle" text="{i18n>SERVICE_DATE_TITLE}"/>
+                <ToolbarSpacer id="idServiceDateToolbarSpacer"/>
+                <Label id="idShowInvoicedWizardLabel" text="{i18n>SHOW_INVOICED_LBL}:" visible="{=%{path: 'project/transactionType'} !== ${constants>/TRANSACTION_TYPES/NEW/KEY} &amp;&amp; %{path: 'project/transactionType'} !== ${constants>/TRANSACTION_TYPES/UPSELL/KEY} &amp;&amp; %{path: 'project/transactionType'} !== ${constants>/TRANSACTION_TYPES/UPSELL_CDM/KEY}}"/>
+                <Switch id="idShowInvoicedWizardSwitch" state="{path: 'wizardModel>/showInvoiced', mode: 'TwoWay'}" change="filterBillingItems" customTextOn="{i18n>YES_TXT}" customTextOff="{i18n>NO_TXT}" visible="{=%{path: 'project/transactionType'} !== ${constants>/TRANSACTION_TYPES/NEW/KEY} &amp;&amp; %{path: 'project/transactionType'} !== ${constants>/TRANSACTION_TYPES/UPSELL/KEY} &amp;&amp; %{path: 'project/transactionType'} !== ${constants>/TRANSACTION_TYPES/UPSELL_CDM/KEY}}"/>
+            </OverflowToolbar>
+        </headerToolbar>
+        <columns>
+            <Column id="idServiceStartDateWizardColumn" visible="{=%{contractType} === ${constants>/CONTRACT_TYPES/PERIODIC_SRV/KEY}}">
+                <Label id="idServiceStartDateWizardLabel" text="{i18n>SERVICE_START_DATE_COL}" required="true"/>
+            </Column>
+            <Column id="idServiceEndDateWizardColumn" visible="{=%{contractType} === ${constants>/CONTRACT_TYPES/PERIODIC_SRV/KEY}}">
+                <Label id="idServiceEndDateWizardLabel" text="{i18n>SERVICE_END_DATE_COL}" required="true"/>
+            </Column>
+            <Column id="idBillingDueWizardColumn">
+                <Label id="idBillingDueWizardLabel" text="{i18n>BILLING_DUE_DATE_COL}" required="true"/>
+            </Column>
+            <Column id="idAmountWizardColumn" hAlign="End" visible="{=%{contractType} !== ${constants>/CONTRACT_TYPES/USAGE/KEY} &amp;&amp; %{contractType} !== ${constants>/CONTRACT_TYPES/TIME_EXPENSE/KEY}}">
+                <Label id="idAmountWizardLabel" text="{i18n>AMOUNT_COL}" required="true"/>
+            </Column>
+            <Column id="idProcessStatusWizardColumn" hAlign="End" width="8rem">
+                <Label id="idProcessStatusWizardLabel" text="{i18n>PROCESS_STATUS_COL}"/>
+            </Column>
+        </columns>
+        <items>
+            <ColumnListItem id="idServiceDateWizardColumnListItem">
+                <cells>
+                    <DatePicker id="idServiceStartDateWizardDatePicker" dateValue="{serviceStartDate}" change="onServiceDateChange" enabled="{=%{processingStatus} !== ${constants>/PROCESSING_STATUSES/INVOICED/KEY} &amp;&amp; %{processingStatus} !== ${constants>/PROCESSING_STATUSES/BILLING_REQUESTED/KEY}}"/>
+                    <DatePicker id="idServiceEndDateWizardDatePicker" dateValue="{serviceEndDate}" change="onServiceDateChange" enabled="{=%{processingStatus} !== ${constants>/PROCESSING_STATUSES/INVOICED/KEY} &amp;&amp; %{processingStatus} !== ${constants>/PROCESSING_STATUSES/BILLING_REQUESTED/KEY}}"/>
+                    <DatePicker id="idBillingDueDateWizardDatePicker" dateValue="{path: 'billingDueDate', mode: 'OneWay'}" change=".onDateManualChange($event, ${constants>/PROPERTIES/BILLING_DUE_DATE})" enabled="{=%{processingStatus} !== ${constants>/PROCESSING_STATUSES/INVOICED/KEY} &amp;&amp; %{processingStatus} !== ${constants>/PROCESSING_STATUSES/BILLING_REQUESTED/KEY}}"/>
+                    <HBox id="idAmountServiceWizardHBox" alignItems="Center" justifyContent="End">
+                        <Input id="idAmountServiceWizardInput" value="{path: 'amount', mode: 'OneWay'}" change=".onPricingChange($event, ${constants>/PROPERTIES/AMOUNT})" textAlign="End" enabled="{=%{processingStatus} !== ${constants>/PROCESSING_STATUSES/INVOICED/KEY} &amp;&amp; %{processingStatus} !== ${constants>/PROCESSING_STATUSES/BILLING_REQUESTED/KEY}}"/>
+                        <Text id="idCurrencyServiceWizardText" text="{currency}" class="sapUiTinyMarginBegin"/>
+                    </HBox>
+                    <Text id="idProcessingStatusWizardText" text="{path: 'processingStatus', formatter: '.formatter.formatProcessingStatus'}"/>
+                </cells>
+            </ColumnListItem>
+        </items>
+    </Table>
+</c:FragmentDefinition>

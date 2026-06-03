@@ -1,0 +1,77 @@
+<c:FragmentDefinition xmlns="sap.m"
+    xmlns:c="sap.ui.core">
+    <Dialog id="idEditDownsellProjectDialog" title="{path: 'transactionType', formatter: '.formatter.formatTransactionTypeText'}" busy="{dashboardModel>/pageBusy}" busyIndicatorDelay="0">
+        <content>
+            <VBox class="sapUiSmallMargin" id="idEditDownsellDialogVBox">
+                <ObjectAttribute id="idProjectNameObjectAttribute" title="{i18n>PROJECT_NAME_LBL}" text="{projectName}" class="sapUiSmallMarginBottom"/>
+                <Label id="idClosureReasonEditDownsellLabel" text="{i18n>CLOSURE_REASON_LBL}" visible="{=%{transactionType} === ${constants>/TRANSACTION_TYPES/DOWNSELL_PROJECT/KEY}}" required="true"/>
+                <ComboBox id="idClosureReasonVHEditComboBox" selectedKey="{closureReason}" placeholder="{i18n>CLOSURE_REASON_PLACEHOLDER}" items="{ path: '/ClosureReasonVH', sorter: { path: 'Description' }}" visible="{=%{transactionType} === ${constants>/TRANSACTION_TYPES/DOWNSELL_PROJECT/KEY}}">
+                    <c:ListItem id="idDescriptionClosureVHEditListItem" key="{ID}" text="{Description}" additionalText="{ID}"/>
+                </ComboBox>
+                <Label id="idEffectiveDateEditDownsellLabel" text="{i18n>EFFECTIVE_DATE_LBL}" visible="{=%{transactionType} === ${constants>/TRANSACTION_TYPES/DOWNSELL_PROJECT/KEY}}" required="true"/>
+                <DatePicker id="idEffectiveDateEditDownsellDatePicker" dateValue="{effectiveDate}" visible="{=%{transactionType} === ${constants>/TRANSACTION_TYPES/DOWNSELL_PROJECT/KEY}}"/>
+                <Table id="idWorkPackagesEditDownsellTable" visible="{=%{transactionType} === ${constants>/TRANSACTION_TYPES/DOWNSELL_WP/KEY}}" growing="true" sticky="ColumnHeaders,HeaderToolbar" inset="false" items="{path: 'workPackages', sorter: {path: 'productDescription', descending: true}, filters: [{path: 'transactionType', operator: 'EQ', value1: 'Downsell_WP'}]}" width="auto" autoPopinMode="true">
+                    <columns>
+                        <Column id="idWorkPackageIDEditDownsellColumn">
+                            <Label id="idWorkPackageIDEditDownsellLabel" text="{i18n>WP_ID_COL}" wrapping="true"/>
+                        </Column>
+                        <Column id="idWorkPackageNameEditDownsellColumn">
+                            <Label id="idWorkPackageNameEditDownsellLabel" text="{i18n>WP_NAME_COL}" wrapping="true"/>
+                        </Column>
+                        <Column id="idDurationFromEditDownsellColumn">
+                            <Label id="idDurationFromEditDownsellLabel" text="{i18n>DURATION_FROM_COL}" wrapping="true"/>
+                        </Column>
+                        <Column id="idDurationToEditDownsellColumn">
+                            <Label id="idDurationToEditDownsellLabel" text="{i18n>DURATION_TO_COL}" wrapping="true"/>
+                        </Column>
+                        <Column id="idContractTypeEditDownsellColumn">
+                            <Label id="idContractTypeEditDownsellLabel" text="{i18n>CONTRACT_TYPE_COL}" wrapping="true"/>
+                        </Column>
+                        <Column id="idProductIDEditDownsellColumn">
+                            <Label id="idProductIDEditDownsellLabel" text="{i18n>PRODUCT_ID_COL}" wrapping="true"/>
+                        </Column>
+                        <Column id="idProductDescriptionEditDownsellColumn">
+                            <Label id="idProductDescriptionEditDownsellLabel" text="{i18n>PRODUCT_DESC_COL}" wrapping="true"/>
+                        </Column>
+                        <Column id="idClosureReasonEditDownsellColumn" importance="High" width="14rem">
+                            <Label id="idClosureReasonEditDownsellWPLabel" text="{i18n>CLOSURE_REASON_COL}" required="true"/>
+                        </Column>
+                        <Column id="idEffectiveDateEditDownsellColumn" importance="High" width="14rem">
+                            <Label id="idEffectiveDateEditDownsellWPLabel" text="{i18n>EFFECTIVE_DATE_COL}" required="true"/>
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem id="idSelectWorkPackageEditColumnListItem">
+                            <cells>
+                                <Text id="idWorkPackageIDEditDownsellText" text="{workPackageID}"/>
+                                <Text id="idWorkPackageNameEditDownsellText" text="{workPackageName}"/>
+                                <Text id="idStartDateEditDownsellText" text="{startDate}"/>
+                                <Text id="idEndDateEditDownsellText" text="{endDate}"/>
+                                <Text id="idContractTypeEditDownsellText" text="{path: 'contractType', formatter: '.formatter.formatContractType'}"/>
+                                <Text id="idProductIDEditDownsellText" text="{productID}"/>
+                                <Text id="idProductDescriptionEditDownsellText" text="{productDescription}"/>
+                                <ComboBox id="idClosureReasonVHEditWPComboBox" selectedKey="{closureReason}" placeholder="{i18n>CLOSURE_REASON_PLACEHOLDER}" items="{ path: '/ClosureReasonVH', sorter: { path: 'Description' }, templateShareable: false}">
+                                    <c:ListItem id="idDescriptionClosureVHEditDownsellWPListItem" key="{ID}" text="{Description}" additionalText="{ID}"/>
+                                </ComboBox>
+                                <DatePicker id="idEffectiveDateWPEditDatePicker" dateValue="{effectiveDate}"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+                <List id="idRejectionCommentsEditList" headerText="{i18n>REJECTION_COMMENTS_TITLE}" items="{path: 'rejectionComments', sorter: {path: 'modifiedAt', descending: true}}" visible="{=%{rejectionComments}.length > 0}">
+                    <FeedListItem id="idRejectionCommentEditFeedListItem" sender="{modifiedBy}" timestamp="{modifiedAt}" text="{rejectionComment}"/>
+                </List>
+            </VBox>
+        </content>
+        <footer>
+            <Toolbar id="idEditDownsellDialogToolbar">
+                <content>
+                    <ToolbarSpacer id="idEditDownsellDialogToolbarSpacer"/>
+                    <Button id="idSaveEditButton" type="Emphasized" text="{i18n>SUBMIT_BTN}" press="onSubmit"/>
+                    <Button id="idCancelEditButton" text="{i18n>CANCEL_BTN}" press="onCancelEditDownsell" ariaHasPopup="Dialog" />
+                </content>
+            </Toolbar>
+        </footer>
+    </Dialog>
+</c:FragmentDefinition>

@@ -1,0 +1,72 @@
+<c:FragmentDefinition xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:c="sap.ui.core">
+    <f:SimpleForm id="idWPBasicInfoSimpleForm" editable="true" layout="ColumnLayout" title="{i18n>BASIC_INFO_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+        <f:content>
+            <Label id="idWorkPackageNameWizardLabel" text="{i18n>WP_NAME_LBL}" required="true"/>
+            <Input id="idWorkPackageNameWizardInput" value="{workPackageName}" enabled="{=%{path: 'project/transactionType'} === ${constants>/TRANSACTION_TYPES/NEW/KEY} || %{path: 'project/transactionType'} === ${constants>/TRANSACTION_TYPES/UPSELL/KEY} || %{path: 'project/transactionType'} === ${constants>/TRANSACTION_TYPES/UPSELL_CDM/KEY}}"/>
+            <Label id="idWorkPackageDescriptionWizardLabel" text="{i18n>WP_DESC_LBL}"/>
+            <Input id="idLongDescWizardInput" value="{longDesc}" enabled="{parts: [{path: 'project/transactionType', targetType: 'any'}, {path: 'transactionType', targetType: 'any'}], formatter: '.formatter.isWorkPackageEditable'}"/>
+            <Label id="idWorkPackageStartDateLabel" text="{i18n>WP_START_DATE_LBL}" required="true"/>
+            <DatePicker id="idStartDateWPDatePicker" dateValue="{startDate}" enabled="{=%{path: 'project/transactionType'} === ${constants>/TRANSACTION_TYPES/NEW/KEY} || %{path: 'project/transactionType'} === ${constants>/TRANSACTION_TYPES/UPSELL/KEY} || %{path: 'project/transactionType'} === ${constants>/TRANSACTION_TYPES/UPSELL_CDM/KEY}}"/>
+            <Label id="idWorkPackageEndDateLabel" text="{i18n>WP_END_DATE_LBL}" required="true"/>
+            <DatePicker id="idEndDateWPDatePicker" dateValue="{endDate}" enabled="{parts: [{path: 'project/transactionType', targetType: 'any'}, {path: 'transactionType', targetType: 'any'}], formatter: '.formatter.isWorkPackageEditable'}"/>
+        </f:content>
+    </f:SimpleForm>
+    <f:SimpleForm id="idWPServiceInfoSimpleForm" editable="true" layout="ColumnLayout" title="{i18n>SERVICE_INFO_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+        <f:content>
+            <Label id="idWorkPackageTypeWizardLabel" text="{i18n>WP_TYPE_LBL}" required="true"/>
+            <Text id="idWorkPackageTypeWizardText" text="{workPackageType}"/>
+            <Label id="idContractTypeWizardLabel" text="{i18n>CONTRACT_TYPE_LBL}" required="true"/>
+            <Text id="idContractTypeWizardText" text="{path: 'contractType', formatter: '.formatter.formatContractType'}"/>
+            <Label id="idProductIDWizardLabel" text="{i18n>PRODUCT_ID_LBL}" required="true"/>
+            <Text id="idProductIDWizardText" text="{productID}"/>
+            <Label id="idProductDescriptionWizardLabel" text="{i18n>PRODUCT_DESC_LBL}" required="true"/>
+            <Text id="idProductDescriptionWizardText" text="{productDescription}"/>
+        </f:content>
+    </f:SimpleForm>
+    <f:SimpleForm id="idWPFinanceInfoSimpleForm" editable="true" layout="ColumnLayout" title="{i18n>FINANCE_INFO_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+        <f:content>
+            <Label id="idProfitCenterWizardLabel" text="{i18n>PROFIT_CENTER_LBL}" required="true"/>
+            <Text id="idProfitCenterWizardText" text="{profitCenter}"/>
+            <Label id="idAmountToBeBilledWizardLabel" text="{i18n>BILLED_AMT_LBL}" required="true"/>
+            <Input id="idBillingAmountWizardInput" value="{billingAmount}" enabled="{parts: [{path: 'project/transactionType', targetType: 'any'}, {path: 'transactionType', targetType: 'any'}], formatter: '.formatter.isWorkPackageEditable'}"/>
+            <Label id="idWBSElementWizardLabel" text="{i18n>WBS_ELEMENT_LBL}"/>
+            <Text id="idWbsElementWizardText" text="{wbsElement}"/>
+            <Label id="idDiscountPercentageWizardLabel" text="{i18n>DISCOUNT_PERCENT_LBL}" required="true"/>
+            <Input id="idDiscountWizardInput" value="{discount}" enabled="{parts: [{path: 'project/transactionType', targetType: 'any'}, {path: 'transactionType', targetType: 'any'}], formatter: '.formatter.isWorkPackageEditable'}"/>
+            <Label id="idACVWizardLabel" text="{i18n>ACV_LBL}" required="true"/>
+            <Input id="idACVValueWPWizardInput" value="{ACVValue}" enabled="{=%{project/transactionType} === ${constants>/TRANSACTION_TYPES/CHANGE/KEY}}"/>
+            <Label id="idCombineWizardLabel" text="{i18n>OVERRIDE_BILLING_LBL}" required="true"/>
+            <ComboBox id="idCombineWPWizardComboBox" selectedKey="{combineWPForBilling}" placeholder="{i18n>OVERRIDE_BILLING_PH}" items="{ path: '/OverrideBillingVH', parameters: {$$updateGroupId: '$direct', $$groupId: '$direct'}, sorter: { path: 'Description' }}" enabled="{parts: [{path: 'project/transactionType', targetType: 'any'}, {path: 'transactionType', targetType: 'any'}], formatter: '.formatter.isWorkPackageEditable'}">
+                <c:ListItem id="idCombineWPItem" key="{ID}" text="{Description}" additionalText="{ID}"/>
+            </ComboBox>
+        </f:content>
+    </f:SimpleForm>
+    <f:SimpleForm id="idBlockedFunctionsWizardSimpleForm" editable="true" layout="ColumnLayout" title="{i18n>BLOCKED_FUNCTIONS_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+        <f:content>
+            <Label id="idTimeRecordingWizardLabel" text="{i18n>TIME_RECORDING_LBL}"/>
+            <CheckBox id="idTimeRecordingBlockedWizardCheckBox" selected="{timeRecordingBlocked}"/>
+            <Label id="idActivityAllocationWizardLabel" text="{i18n>ACTIVITY_ALLOC_LBL}"/>
+            <CheckBox id="idActivityAllocationWizardCheckBox" selected="{activityAllocationBlocked}"/>
+            <Label id="idConcurExpenseWizardLabel" text="{i18n>CONCUR_EXPENSE_LBL}"/>
+            <CheckBox id="idConcurExpenseWizardCheckBox" selected="{concurExpensePostingBlocked}"/>
+            <Label id="idPurchasingWizardLabel" text="{i18n>PURCHASING_LBL}"/>
+            <CheckBox id="idPurchasingWizardCheckBox" selected="{purchasingBlocked}"/>
+            <Label id="idOtherExpenseWizardLabel" text="{i18n>OTHER_EXPENSE_LBL}"/>
+            <CheckBox id="idOtherExpenseWizardCheckBox" selected="{otherExpensePostingBlocked}"/>
+        </f:content>
+    </f:SimpleForm>
+    <f:SimpleForm id="idWPOtherInfoSimpleForm" editable="true" layout="ColumnLayout" title="{i18n>OTHER_INFO_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+        <f:content>
+            <Label id="idBridgeCategoryWizardLabel" text="{i18n>BRIDGE_CATEGORY_LBL}" required="true"/>
+            <Text id="idBridgeCategoryWizardText" text="{transactionType}"/>
+            <Label id="idAffiliateIndicatorWizardLabel" text="{i18n>AFFILIATE_IND_LBL}"/>
+            <CheckBox id="idAffiliateIndicatorWizardCheckBox" selected="{affiliateIndicator}" enabled="{parts: [{path: 'project/transactionType', targetType: 'any'}, {path: 'transactionType', targetType: 'any'}], formatter: '.formatter.isWorkPackageEditable'}"/>
+            <Label id="idAffiliatePRNoWizardLabel" text="{i18n>AFFILIATE_PR_NO_LBL}"/>
+            <Text id="idAffiliatePONumWizardInput" text="{affiliatePONum}"/>
+            <Label id="idWPOppIDWizardLabel" text="{i18n>WP_OPPORTUNITY_LBL}"/>
+            <Input id="idWPOppIDInput" value="{opportunityID}" placeholder="{i18n>OPPORTUNITY_ID_PLACEHOLDER}" visible="{=%{transactionType} === ${constants>/TRANSACTION_TYPES/UPSELL/KEY}}"/>
+        </f:content>
+    </f:SimpleForm>
+</c:FragmentDefinition>

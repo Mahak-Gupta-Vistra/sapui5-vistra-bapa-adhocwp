@@ -1,0 +1,123 @@
+<c:FragmentDefinition xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:c="sap.ui.core">
+    <VBox id="idTEVBox" visible="{=%{contractType} === ${constants>/CONTRACT_TYPES/TIME_EXPENSE/KEY} &amp;&amp; !(%{productID} || '').includes(${constants>/DISBURSEMENT_PRODUCT/KEY})}">
+        <f:SimpleForm id="idTEPricingWizardSimpleForm" editable="true" layout="ColumnLayout" title="{i18n>TE_PRICING_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+            <Label id="idValidFromTEWizardLabel" text="{i18n>VALID_FROM_LBL}" required="true"/>
+            <Text id="idValidFromTEWizardText" text="{startDate}"/>
+            <Label id="idValidToTEWizardLabel" text="{i18n>VALID_TO_LBL}" required="true"/>
+            <Text id="idValidToTEWizardText" text="{endDate}"/>
+            <Label id="idDiscountTEWizardLabel" text="{i18n>DISCOUNT_PERCENT_LBL}" required="true"/>
+            <Input id="idDiscountTEWizardInput" value="{discountPercentage}" change="onDiscountChange" placeholder="{i18n>DISCOUNT_PERCENT_PH}" enabled="{parts: [{path: 'project/transactionType', targetType: 'any'}, {path: 'transactionType', targetType: 'any'}], formatter: '.formatter.isPricingEditable'}"/>
+        </f:SimpleForm>
+
+        <Table id="idTEWizardTable" items="{path: 'pricingConditions', sorter: {path: 'product', descending: false}}">
+            <columns>
+                <Column id="idRoleTEWizardColumn">
+                    <Label id="idRoleTEWizardLabel" text="{i18n>ROLE_COL}" required="true"/>
+                </Column>
+                <Column id="idRoleDescTEWizardColumn">
+                    <Label id="idRoleDescWizardLabel" text="{i18n>ROLE_DESC_COL}" required="true"/>
+                </Column>
+                <Column id="idRateTEWizardColumn" hAlign="End">
+                    <Label id="idRateTEWizardLabel" text="{i18n>PROJECT_RATE_COL}" required="true"/>
+                </Column>
+                <Column id="idCurrencyTEWizardColumn" width="6rem">
+                    <Label id="idCurrencyTEWizardLabel" text="{i18n>CURRENCY_COL}" required="true"/>
+                </Column>
+                <Column id="idPerTEWizardColumn" hAlign="End" width="4rem">
+                    <Label id="idPerTEWizardLabel" text="{i18n>PER_COL}" required="true"/>
+                </Column>
+                <Column id="idUOMTEWizardColumn">
+                    <Label id="idUOMTEWizardLabel" text="{i18n>UOM_COL}" required="true"/>
+                </Column>
+                <!-- Need to fetch original amount -->
+                <Column id="idOriginalAmtWizardColumn" visible="false"/>
+            </columns>
+            <items>
+                <ColumnListItem id="idTEWizardColumnListItem">
+                    <cells>
+                        <Text id="idProductWizardText" text="{product}"/>
+                        <Text id="idProductDescriptionTEWizardText" text="{productDescription}"/>
+                        <Text id="idAmountWizardText" text="{amount}"/>
+                        <Text id="idCurrencyTEWizardText" text="{workPackage/project/currency}"/>
+                        <Text id="idPricingUnitWizardText" text="{pricingUnit}"/>
+                        <Text id="idUnitOfMeasureWizardText" text="{unitOfMeasure}"/>
+                        <Text id="idOriginalAmountWizardText" text="{originalAmount}"/>
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </VBox>
+
+    <VBox id="idUsageVBox" visible="{=%{contractType} === ${constants>/CONTRACT_TYPES/USAGE/KEY}}">
+        <f:SimpleForm id="idUsagePricingWizardSimpleForm" editable="true" layout="ColumnLayout" title="{i18n>USAGE_PRICING_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+            <Label id="idValidFromUsageWizardLabel" text="{i18n>VALID_FROM_LBL}"/>
+            <Text id="idValidFromUsageWizardText" text="{startDate}"/>
+            <Label id="idValidToUsageWizardLabel" text="{i18n>VALID_TO_LBL}"/>
+            <Text id="idValidToUsageWizardText" text="{endDate}"/>
+        </f:SimpleForm>
+
+        <VBox id="idBaseWizardVBox" items="{path: 'pricingConditions', sorter: {path: 'amount', descending: false}}">
+            <f:SimpleForm id="idUsageBaseWizardSimpleForm" editable="true" layout="ColumnLayout" title="{i18n>BASE_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+                <Label id="idAmountUsageBaseWizardLabel" text="{i18n>MIN_AMT_LBL}" required="true"/>
+                <Input id="idAmountUsageBaseWizardInput" value="{path: 'amount', mode: 'OneWay'}" textAlign="End" change=".onPricingChange($event, ${constants>/PROPERTIES/AMOUNT})" placeholder="{i18n>AMT_PH}" enabled="{parts: [{path: 'workPackage/project/transactionType', targetType: 'any'}, {path: 'workPackage/transactionType', targetType: 'any'}], formatter: '.formatter.isPricingEditable'}"/>
+                <Label id="idCurrencyUsageBaseWizardLabel" text="{i18n>CURRENCY_LBL}" required="true"/>
+                <Text id="idCurrencyUsageBaseWizardText" text="{workPackage/project/currency}"/>
+            </f:SimpleForm>
+        </VBox>
+
+        <VBox id="idStaticWizardVBox" items="{path: 'pricingConditions', sorter: {path: 'amount', descending: false}}">
+            <f:SimpleForm id="idUsageStaticWizardSimpleForm" editable="true" layout="ColumnLayout" title="{i18n>STATIC_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+                <Label id="idAmountUsageStaticWizardLabel" text="{i18n>FLAT_RATE_LBL}" required="true"/>
+                <Input id="idAmountUsageStaticWizardInput" value="{path: 'amount', mode: 'OneWay'}" textAlign="End" placeholder="{i18n>AMT_PH}" change=".onPricingChange($event, ${constants>/PROPERTIES/AMOUNT})" enabled="{parts: [{path: 'workPackage/project/transactionType', targetType: 'any'}, {path: 'workPackage/transactionType', targetType: 'any'}], formatter: '.formatter.isPricingEditable'}"/>
+                <Label id="idCurrencyUsageStaticWizardLabel" text="{i18n>CURRENCY_LBL}" required="true"/>
+                <Text id="idCurrencyUsageStaticWizardText" text="{workPackage/project/currency}"/>
+                <Label id="idPerStaticWizardLabel" text="{i18n>PER_LBL}" required="true"/>
+                <Text id="idPricingUnitStaticWizardText" text="{pricingUnit}"/>
+                <Label id="idUOMStaticWizardLabel" text="{i18n>UOM_LBL}" required="true"/>
+                <Text id="idUOMStaticWizardText" text="{unitOfMeasure}"/>
+            </f:SimpleForm>
+        </VBox>
+
+        <Table id="idUsageWizardTable" items="{path: 'pricingConditions', sorter: {path: 'scaleQuantityFrom', descending: false}}">
+            <headerToolbar>
+                <OverflowToolbar id="idUsageWizardOverflowToolbar">
+                    <Title id="idTierWizardTitle" text="{i18n>TIER_TITLE}"/>
+                </OverflowToolbar>
+            </headerToolbar>
+            <columns>
+                <Column id="idFromUsageWizardColumn" hAlign="End">
+                    <Label id="idScaleFromWizardLabel" text="{i18n>SCALE_QTY_FROM_LBL}" required="true"/>
+                </Column>
+                <Column id="idToUsageWizardColumn" hAlign="End">
+                    <Label id="idScaleToWizardLabel" text="{i18n>SCALE_QTY_TO_LBL}" required="true"/>
+                </Column>
+                <Column id="idAmountUsageWizardColumn" hAlign="End">
+                    <Label id="idAmountUsageWizardLabel" text="{i18n>PROJECT_AMT_COL}" required="true"/>
+                </Column>
+                <Column id="idCurrencyUsageWizardColumn" width="6rem">
+                    <Label id="idCurrencyUsageWizardLabel" text="{i18n>CURRENCY_COL}" required="true"/>
+                </Column>
+                <Column id="idPerUsageizardColumn" hAlign="End" width="4rem">
+                    <Label id="idPerUsageWizardLabel" text="{i18n>PER_COL}" required="true"/>
+                </Column>
+                <Column id="idUOMUsageWizardColumn">
+                    <Label id="idUOMUsageWizardLabel" text="{i18n>UOM_COL}" required="true"/>
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem id="idUsageWizardColumnListItem">
+                    <cells>
+                        <Input id="idFromUsageWizardInput" value="{path: 'scaleQuantityFrom', mode: 'OneWay'}" type="Number" textAlign="End" change=".onPricingChange($event, ${constants>/PROPERTIES/SCALE_FROM})" enabled="{parts: [{path: 'workPackage/project/transactionType', targetType: 'any'}, {path: 'workPackage/transactionType', targetType: 'any'}], formatter: '.formatter.isPricingEditable'}"/>
+                        <Input id="idToUsageWizardInput" value="{path: 'scaleQuantityTo', mode: 'OneWay'}" type="Number" textAlign="End" change=".onPricingChange($event, ${constants>/PROPERTIES/SCALE_TO})" enabled="{parts: [{path: 'workPackage/project/transactionType', targetType: 'any'}, {path: 'workPackage/transactionType', targetType: 'any'}], formatter: '.formatter.isPricingEditable'}"/>
+                        <Input id="idAmountUsageWizardInput" value="{path: 'amount', mode: 'OneWay'}" type="Number" textAlign="End" change=".onPricingChange($event, ${constants>/PROPERTIES/AMOUNT})" enabled="{parts: [{path: 'workPackage/project/transactionType', targetType: 'any'}, {path: 'workPackage/transactionType', targetType: 'any'}], formatter: '.formatter.isPricingEditable'}"/>
+                        <Text id="idCurrencyUsageWizardText" text="{workPackage/project/currency}" />
+                        <Text id="idPricingUnitUsageWizardText" text="{pricingUnit}"/>
+                        <Text id="idUnitOfMeasureUsageWizardText" text="{unitOfMeasure}"/>
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </VBox>
+</c:FragmentDefinition>

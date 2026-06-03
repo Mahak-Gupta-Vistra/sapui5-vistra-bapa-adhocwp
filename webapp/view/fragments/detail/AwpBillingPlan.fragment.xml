@@ -1,0 +1,26 @@
+<c:FragmentDefinition xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:c="sap.ui.core">
+    <f:SimpleForm id="idAwpBillingPlanSimpleForm" editable="true" layout="ColumnLayout" title="{i18n>BILLING_PLAN_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+        <f:content>
+            <Label id="idAwpBillingFrequencyLabel" text="{i18n>BILLING_FREQUENCY_LBL}" visible="{= ${workpackageModel>/contractType} !== ${constants>/CONTRACT_TYPES/FIXED_PRICE/KEY} }"/>
+            <Select id="idAwpBillingFrequencySelect" selectedKey="{workpackageModel>/billingFrequency}"
+                visible="{= ${workpackageModel>/contractType} !== ${constants>/CONTRACT_TYPES/FIXED_PRICE/KEY} }"
+                items="{path: 'constants>/BILLING_FREQUENCY'}">
+                <c:Item key="{constants>KEY}" text="{constants>DESC}"/>
+            </Select>
+
+            <Label id="idAwpFirstBillingDateLabel" text="{i18n>FIRST_BILLING_DATE_LBL}" required="true"/>
+            <DatePicker id="idAwpFirstBillingDatePicker" value="{workpackageModel>/firstBillingDate}" placeholder="e.g. Dec 31, 2026"/>
+
+            <Label id="idAwpFirstBillingAmountLabel" text="{i18n>FIRST_BILLING_AMT_LBL}" required="true" visible="{= ${workpackageModel>/contractType} !== ${constants>/CONTRACT_TYPES/TIME_EXPENSE/KEY} &amp;&amp; ${workpackageModel>/contractType} !== ${constants>/CONTRACT_TYPES/USAGE/KEY} }"/>
+            <Input id="idAwpFirstBillingAmountInput" value="{workpackageModel>/firstBillingAmount}" visible="{= ${workpackageModel>/contractType} !== ${constants>/CONTRACT_TYPES/TIME_EXPENSE/KEY} &amp;&amp; ${workpackageModel>/contractType} !== ${constants>/CONTRACT_TYPES/USAGE/KEY} }"/>
+
+            <Label id="idAwpSubsequentBillingDateLabel" text="{i18n>SUBSEQUENT_BILLING_DATE_LBL}" visible="{= ${workpackageModel>/contractType} !== ${constants>/CONTRACT_TYPES/FIXED_PRICE/KEY} &amp;&amp; ${workpackageModel>/billingFrequency} !== ${constants>/BILLING_FREQ/ONE_OFF} }"/>
+            <DatePicker id="idAwpSubsequentBillingDatePicker" value="{workpackageModel>/subsequentBillingDate}" placeholder="e.g. Dec 31, 2026" visible="{= ${workpackageModel>/contractType} !== ${constants>/CONTRACT_TYPES/FIXED_PRICE/KEY} &amp;&amp; ${workpackageModel>/billingFrequency} !== ${constants>/BILLING_FREQ/ONE_OFF} }"/>
+
+            <Label id="idAwpSubsequentBillingAmountLabel" text="{i18n>SUBSEQUENT_BILLING_AMT_LBL}" visible="{= ${workpackageModel>/contractType} !== ${constants>/CONTRACT_TYPES/FIXED_PRICE/KEY} &amp;&amp; ${workpackageModel>/contractType} !== ${constants>/CONTRACT_TYPES/TIME_EXPENSE/KEY} &amp;&amp; ${workpackageModel>/contractType} !== ${constants>/CONTRACT_TYPES/USAGE/KEY} }"/>
+            <Input id="idAwpSubsequentBillingAmountInput" value="{workpackageModel>/subsequentBillingAmountPerCycle}" visible="{= ${workpackageModel>/contractType} !== ${constants>/CONTRACT_TYPES/FIXED_PRICE/KEY} &amp;&amp; ${workpackageModel>/contractType} !== ${constants>/CONTRACT_TYPES/TIME_EXPENSE/KEY} &amp;&amp; ${workpackageModel>/contractType} !== ${constants>/CONTRACT_TYPES/USAGE/KEY} }"/>
+        </f:content>
+    </f:SimpleForm>
+</c:FragmentDefinition>

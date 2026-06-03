@@ -1,0 +1,45 @@
+<core:FragmentDefinition xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:u="sap.ui.unified">
+
+  <Table id="idUploadDashboardTable" items="{dashboardModel>/excelUpload}" growing="true" growingThreshold="100" sticky="ColumnHeaders" inset="false">
+    <headerToolbar>
+      <OverflowToolbar id="idUploadDashboardOverflowToolbar">
+        <content>
+          <Title id="idUploadDashboardTitle" text="{i18n>UPLOAD_TABLE_TITLE}" />
+          <ToolbarSpacer id="idUploadDashboardToolbarSpacer" />
+          <Button id="idUploadDashboardBtnDownloadTemplate" icon="sap-icon://download" text="{i18n>TEMP_DOWNLOAD_TXT}" press=".onDownloadTemplate" />
+          <u:FileUploader id="idUploadDashboardFileUploader" sameFilenameAllowed="true" style="Transparent" iconOnly="false" buttonOnly="true" fileType="XLSX,xlsx" icon="sap-icon://upload" iconFirst="true" change=".onUpload" />
+        </content>
+      </OverflowToolbar>
+    </headerToolbar>
+    <columns>
+      <Column id="idUploadProjCol">
+        <Label id="idUploadProjectTxt" text="{i18n>OPPORTUNITY_ID_LBL}" />
+      </Column>
+      <Column id="idUploadProjIdentifierCol">
+        <Label id="idUploadProjIdentifierTxt" text="{i18n>PROJECT_IDENTIFIER_LBL}" />
+      </Column>
+      <Column id="idUploadProjNameCol">
+        <Label id="idUploadProjNameTxt" text="{i18n>PROJECT_NAME_LBL}" />
+      </Column>
+      <Column id="idUploadProjDescCol">
+        <Label id="idUploadProjDescTxt" text="{i18n>PROJECT_DESC_LBL}" />
+      </Column>
+      <Column id="idErrorMssgCol">
+        <Label id="idErrorMssgTxt" text="{i18n>ERR_MSSG_COL}" />
+      </Column>
+    </columns>
+    <items>
+      <ColumnListItem id="idExcelColumnListItem">
+        <cells>
+          <Text id="idOpportunityIDExcelText" text="{dashboardModel>opportunityID}"/>
+          <Text id="idProjectIdentifierExcelText" text="{dashboardModel>projectIdentifier}" />
+          <Text id="idProjectNameExcelText" text="{dashboardModel>projectName}"/>
+          <Text id="idProjectDescExcelText" text="{dashboardModel>projectDesc}"/>
+          <Text id="idErrorMessageExcelText" text="{dashboardModel>errorMessage}" />
+        </cells>
+      </ColumnListItem>
+    </items>
+  </Table>
+</core:FragmentDefinition>

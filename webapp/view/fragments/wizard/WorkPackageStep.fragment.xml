@@ -1,0 +1,8 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:f="sap.f"
+	xmlns:core="sap.ui.core">
+	<f:FlexibleColumnLayout id="idWizardFlexibleColumnLayout" defaultTransitionNameBeginColumn="show" defaultTransitionNameMidColumn="show" layout="{wizardModel>/layout}" backgroundDesign="Solid">
+		<f:beginColumnPages>
+			<core:Fragment fragmentName="com.vistra.bapa.adhocwp.view.fragments.wizard.WorkPackageList" type="XML"/>
+		</f:beginColumnPages>
+	</f:FlexibleColumnLayout>
+</core:FragmentDefinition>

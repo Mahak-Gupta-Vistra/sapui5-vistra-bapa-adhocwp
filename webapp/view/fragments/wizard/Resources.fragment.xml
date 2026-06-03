@@ -1,0 +1,52 @@
+<c:FragmentDefinition xmlns="sap.m"
+	xmlns:c="sap.ui.core">
+	<Table id="idWorkPackageResourcesTable" growing="true" mode="None" inset="false" items="{path: 'workPackageResources', sorter: {path: 'resourceID'}}" width="auto" autoPopinMode="true">
+		<headerToolbar>
+			<OverflowToolbar id="idResourcesWizardOverflowToolbar">
+				<Title id="idResourceManagementWizardTitle" text="{i18n>RESOURCE_MANAGEMENT_TITLE}"/>
+				<ToolbarSpacer id="idResourceWizardToolbarSpacer"/>
+				<Button id="idAddResourceButton" text="{i18n>ADD_RESOURCE_BTN}" press="onAddResource" visible="{parts: [{path: 'project/transactionType', targetType: 'any'}, {path: 'transactionType', targetType: 'any'}], formatter: '.formatter.isWorkPackageEditable'}"/>
+			</OverflowToolbar>
+		</headerToolbar>
+		<columns>
+			<Column id="idRoleColumn">
+				<Label id="idRoleIDLabel" text="{i18n>ROLE_ID_LBL}"/>
+			</Column>
+			<Column id="idDelivOrgColumn">
+				<Label id="idDeliveryOrgLabel" text="{i18n>DELIV_ORG_ID_LBL}" wrapping="true"/>
+			</Column>
+			<Column id="idResourceIDColumn">
+				<Label id="idResourceIDLabel" text="{i18n>RESOURCE_ID_LBL}"/>
+			</Column>
+			<Column id="idResourceNameColumn">
+				<Label id="idResourceNameLabel" text="{i18n>RESOURCE_NAME_LBL}"/>
+			</Column>
+			<Column id="idPlannedHoursColumn" hAlign="End">
+				<Label id="idPlannedHoursLabel" text="{i18n>PLANNED_EFFORT_LBL}" wrapping="true"/>
+			</Column>
+			<Column id="idConfirmationColumn" hAlign="Center" importance="High" width="6rem">
+				<Label id="idConfirmationLabel" text="{i18n>CONFIRMATION_LBL}"/>
+			</Column>
+			<Column id="idDeleteResourceColumn" hAlign="End" importance="High" width="3rem" visible="{parts: [{path: 'project/transactionType', targetType: 'any'}, {path: 'transactionType', targetType: 'any'}], formatter: '.formatter.isWorkPackageEditable'}"/>
+		</columns>
+		<items>
+			<ColumnListItem id="idResourceColumnListItem">
+				<cells>
+					<ComboBox id="idResourceRoleVHComboBox" selectedKey="{role}" showSecondaryValues="true" placeholder="{i18n>ROLE_PLACEHOLDER}" items="{ path: '/ResourceRoleVH', sorter: { path: 'Description' }, length: 200, templateShareable: false }" enabled="{parts: [{path: 'workPackage/project/transactionType', targetType: 'any'}, {path: 'workPackage/transactionType', targetType: 'any'}], formatter: '.formatter.isWorkPackageEditable'}">
+						<c:ListItem id="idDescriptionResourceRoleListItem" key="{ID}" text="{Description}" additionalText="{ID}"/>
+					</ComboBox>
+					<ComboBox id="idDeliveryOrgVHResourceComboBox" selectedKey="{deliveryOrg}" placeholder="{i18n>DELIVERY_ORG_PLACEHOLDER}" items="{ path: '/DeliveryOrgVH', sorter: { path: 'Description' }, length: 200, templateShareable: false }" enabled="{parts: [{path: 'workPackage/project/transactionType', targetType: 'any'}, {path: 'workPackage/transactionType', targetType: 'any'}], formatter: '.formatter.isWorkPackageEditable'}">
+						<c:ListItem id="idDescriptionDeliveryOrgResourceListItem" key="{Description}" text="{Description}"/>
+					</ComboBox>
+					<Input id="idResourceIDWizardInput" autocomplete="false" value="{resourceID}" showSuggestion="true" change="onResourceChange($event, false)" suggest="onSuggestIDDesc" suggestionItems="{path: '/UpdateResourceVH', sorter: {path: 'ID'}, templateShareable: false}" filterSuggests="false" suggestionItemSelected="onChangeResourceSelected" placeholder="{i18n>RESOURCE_PLACEHOLDER}" enabled="{parts: [{path: 'workPackage/project/transactionType', targetType: 'any'}, {path: 'workPackage/transactionType', targetType: 'any'}], formatter: '.formatter.isWorkPackageEditable'}">
+						<c:ListItem id="idDescriptionListItem" key="{PersonelNumber}" text="{Description}" additionalText="{PersonelNumber}"/>
+					</Input>
+					<Text id="idResourceNameWizardText" text="{resourceName}"/>
+					<Input id="idEffortInput" value="{effort}" textAlign="End" placeholder="{i18n>EFFORT_PLACEHOLDER}" enabled="{parts: [{path: 'workPackage/project/transactionType', targetType: 'any'}, {path: 'workPackage/transactionType', targetType: 'any'}], formatter: '.formatter.isWorkPackageEditable'}"/>
+					<Switch id="idIsConfirmedSwitch" state="{isConfirmed}" enabled="{parts: [{path: 'workPackage/project/transactionType', targetType: 'any'}, {path: 'workPackage/transactionType', targetType: 'any'}, {path: 'workPackage/project/projectStage', targetType: 'any'}], formatter: '.formatter.isConfirmEnabled'}"/>
+					<Button id="idDeleteResourceButton" icon="sap-icon://delete" type="Transparent" press="onDeleteResource"/>
+				</cells>
+			</ColumnListItem>
+		</items>
+	</Table>
+</c:FragmentDefinition>

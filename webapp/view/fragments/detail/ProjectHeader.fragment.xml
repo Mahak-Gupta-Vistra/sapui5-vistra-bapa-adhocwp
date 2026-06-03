@@ -1,0 +1,140 @@
+<c:FragmentDefinition xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:c="sap.ui.core">
+    <VBox id="idDetailHeaderVBox" height="100%">
+        <Table id="idPartnersDetailTable" growing="true" mode="None" inset="false" width="auto" autoPopinMode="true" class="sapUiMediumMarginBottom">
+            <headerToolbar>
+                <OverflowToolbar id="idPartnerDetailOverflowToolbar">
+                    <Title id="idPartnersDetailTitle" text="{i18n>PARTNERS_TITLE}" />
+                </OverflowToolbar>
+            </headerToolbar>
+            <columns>
+                <Column id="idPartnerFunctionDetailColumn">
+                    <Label id="idPartnerFunctionDetailLabel" text="{i18n>PARTNER_FUNCTION_COL}"/>
+                </Column>
+                <Column id="idBPIDDetailColumn">
+                    <Label id="idBusinessPartnerIDS4DetailLabel" text="{i18n>BP_ID_S4_COL}"/>
+                </Column>
+                <Column id="idBPNameDetailColumn">
+                    <Label id="idBusinessPartnerNameDetailLabel" text="{i18n>BP_NAME_COL}"/>
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem id="idSoldToDetailColumnListItem">
+                    <cells>
+                        <Text id="idSoldToDetailText" text="{i18n>SOLD_TO_TXT}"/>
+                        <Text id="idSAPCustomerIDPartnerDetailText" text="{customer}"/>
+                        <Text id="idCustomerNamePartnerDetailText" text="{customerName}"/>
+                    </cells>
+                </ColumnListItem>
+                <ColumnListItem id="idBillToDetailColumnListItem">
+                    <cells>
+                        <Text id="idBillToDetailText" text="{i18n>BILL_TO_TXT}"/>
+                        <Text id="idBillToSPartnerDetailText" text="{billTo}"/>
+                        <Text id="idBillToNamePartnerDetailText" text="{billToName}"/>
+                    </cells>
+                </ColumnListItem>
+                <ColumnListItem id="idShipToDetailColumnListItem">
+                    <cells>
+                        <Text id="idShipToDetailText" text="{i18n>SHIP_TO_TXT}"/>
+                        <Text id="idShipToSPartnerDetailText" text="{shipToS4}"/>
+                        <Text id="idShipToNamePartnerDetailText" text="{shipToName}"/>
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+
+        <f:SimpleForm id="idProjectHeaderSimpleForm" title="{i18n>GENERAL_DATA_TITLE}" editable="false" layout="ColumnLayout" columnsM="3" columnsL="4" columnsXL="6">
+            <f:content>
+                <Label id="idProjectIDProjectHeaderLabel" text="{i18n>PROJECT_ID_LBL}"/>
+                <Text id="idProjectIDProjectHeaderText" text="{projectID}"/>
+                <Label id="idProjectNameProjectHeaderLabel" text="{i18n>PROJECT_NAME_LBL}"/>
+                <Text id="idProjectNameProjectHeaderInput" text="{projectName}" />
+                <Label id="idDurationFromProjectHeaderLabel" text="{i18n>DURATION_FROM_LBL}"/>
+                <Text id="idStartDateProjectHeaderText" text="{startDate}"/>
+                <Label id="idDurationToProjectHeaderLabel" text="{i18n>DURATION_TO_LBL}"/>
+                <Text id="idEndDateProjectHeaderText" text="{endDate}"/>
+                <Label id="idProjectManagerProjectHeaderLabel" text="{i18n>PROJECT_MANAGER_LBL}"/>
+                <Text id="idProjectManagerID" text="{projectManagerName}"/>
+                <Label id="idStatusProjectHeaderLabel" text="{i18n>STAGE_LBL}"/>
+                <Text id="idProjStageProjectHeaderText" text="{path: 'projectStage', formatter: '.formatter.formatStageText'}"/>
+                <Label id="idCurrencyProjectHeaderLabel" text="{i18n>CURRENCY_LBL}"/>
+                <Text id="idCurrencyProjectHeaderText" text="{currency}"/>
+                <Label id="idDescriptionProjectHeaderLabel" text="{i18n>DESC_LBL}"/>
+                <Text id="idProjectDescProjectHeaderText" text="{projectDesc}" />
+                <Label id="idServiceOrganizationProjectHeaderLabel" text="{i18n>SERVICE_ORG_LBL}"/>
+                <Text id="idOrganizationIDProjectHeaderText" text="{organizationName} ({organizationID})"/>
+                <Label id="idCostCenterProjectHeaderLabel" text="{i18n>COST_CENTER_LBL}"/>
+                <Text id="idCostCentreProjectHeaderText" text="{costCentreDesc} ({costCentre})"/>
+                <Label id="idProfitCenterProjectHeaderLabel" text="{i18n>PROFIT_CENTER_LBL}"/>
+                <Text id="idProfitCentreProjectHeaderText" text="{profitCentreDesc} ({profitCentre})"/>
+                <Label id="idPublicProjectProjectHeaderLabel" text="{i18n>PUBLIC_PROJECT_LBL}"/>
+                <Text id="idPublicProjectProjectHeaderCheckBox" text="{publicProject}" />
+                <Label id="idRestrictUnstaffedPostingProjectHeaderLabel" text="{i18n>RESTRICT_POSTING_LBL}"/>
+                <Text id="idRestrictPostingProjectHeaderCheckBox" />
+                <Label id="idUseProjectBillingNewProjectHeaderLabel" text="{i18n>USE_PROJECT_BILLING_LBL}"/>
+                <Text id="idUseProjectBillingProjectHeaderCheckBox" text="{useProjectBilling}" />
+                <Label id="idOpportunityIDProjectHeaderLabel" text="{i18n>OPPORTUNITY_ID_LBL}"/>
+                <Text id="idOpportunityIDProjectHeaderText" text="{opportunityID}"/>
+                <Label id="idCDMCodeProjectLabel" text="{i18n>CDM_CODE_LBL}"/>
+                <Text id="idClientDeliveryMarketProjectText" text="{clientDeliveryMarket}"/>
+                <Label id="idACVProjectHeaderLabel" text="{i18n>ACV_LBL}"/>
+                <Text id="idACVValueProjectText" text="{ACVValue}"/>
+                <Label id="idPriceIncreaseIndicatorProjectHeaderLabel" text="{i18n>PRICE_INCREASE_IND_LBL}"/>
+                <Text id="idPriceIncreaseIndicatorProjectHeaderText" text="{priceIncreaseIndicator}"/>
+                <Label id="idOpportunityOwnerProjectHeaderLabel" text="{i18n>OPPORTUNITY_OWNER_LBL}"/>
+                <Text id="idOpportunityOwnerProjectHeaderText" text="{opportunityOwner}"/>
+                <Label id="idCPIRPIProjectHeaderLabel" text="{i18n>CPI_RPI_LBL}"/>
+                <Text id="idCPIRPIProjectHeaderText" text="{parts: [{path: 'CPIRPIIndicator'}, {path: 'vhModel>/CPIRPIIndicatorVH'}], formatter: '.formatter.formatDescription'}"/>
+                <Label id="idPIPercentProjectHeaderLabel" text="{i18n>PI_PERCENT_LBL}"/>
+                <Text id="idCPIPercentProjectHeaderText" text="{priceIncreasePercent}"/>
+                <Label id="idRefreshDateProjectHeaderLabel" text="{i18n>FIRST_REFRESH_DATE_LBL}"/>
+                <Text id="idRefreshDateProjectHeaderText" text="{firstPriceRefreshDate}"/>
+                <Label id="idRefreshCountryProjectHeaderLabel" text="{i18n>REFRESH_COUNTRY_LBL}"/>
+                <Text id="idRefreshCountryProjectHeaderText" text="{priceRefreshCountry}"/>
+                <Label id="idKYCProjectHeaderLabel" text="{i18n>KYC_LBL}"/>
+                <Text id="idIsKYCProjectHeaderText" text="{isKYC}"/>
+                <Label id="idClosureReasonHeaderLabel" text="{i18n>CLOSURE_REASON_LBL}" visible="{=%{transactionType} === ${constants>/TRANSACTION_TYPES/DOWNSELL_PROJECT/KEY}}"/>
+                <Text id="idClosureReasonHeaderText" text="{parts: [{path: 'closureReason'}, {path: 'vhModel>/ClosureReasonVH'}], formatter: '.formatter.formatDescriptionID'}" visible="{=%{transactionType} === ${constants>/TRANSACTION_TYPES/DOWNSELL_PROJECT/KEY}}"/>
+                <Label id="idClosureEffectiveDateHeaderLabel" text="{i18n>CLOSURE_EFFECTIVE_DATE_LBL}" visible="{=%{transactionType} === ${constants>/TRANSACTION_TYPES/DOWNSELL_PROJECT/KEY}}"/>
+                <Text id="idEffectiveDateHeaderText" text="{effectiveDate}" visible="{=%{transactionType} === ${constants>/TRANSACTION_TYPES/DOWNSELL_PROJECT/KEY}}"/>
+                <Label id="idAdminFeeDetailLabel" text="{i18n>ADMIN_FEE_LBL}"/>
+                <Text id="idAdminFeeDetailText" text="{adminFee}%"/>
+                <Label id="idReferenceDetailLabel" text="{i18n>REFERENCE_LBL}"/>
+                <Text id="idCustomerReferenceDetailText" text="{customerReference}"/>
+            </f:content>
+        </f:SimpleForm>
+
+        <Table id="idRolesDetailTable" growing="true" mode="None" inset="false" width="auto" autoPopinMode="true" class="sapUiSmallMarginTop">
+            <headerToolbar>
+                <OverflowToolbar id="idRoleDetailOverflowToolbar">
+                    <Title id="idResponsibilitiesDetailTitle" text="{i18n>RESPONSIBILITIES_TITLE}" />
+                </OverflowToolbar>
+            </headerToolbar>
+            <columns>
+                <Column id="idRoleDetailColumn">
+                    <Label id="idRoleDetailLabel" text="{i18n>ROLE_COL}"/>
+                </Column>
+                <Column id="idBPDetailColumn">
+                    <Label id="idBusinessPartnerDetailLabel" text="{i18n>BP_COL}"/>
+                </Column>
+                <Column id="idBPNamePartnerDetailColumn">
+                    <Label id="idBusinessPartnerNamePartnerDetailLabel" text="{i18n>BP_NAME_COL}"/>
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem id="idPartnerDetailColumnListItem">
+                    <cells>
+                        <Text id="idProjectPartnerDetailText" text="{i18n>PROJECT_PARTNER_LBL}"/>
+                        <Text id="idProjectPartnerIDDetailText" text="{projectPartnerID}"/>
+                        <Text id="idProjectPartnerNameDetailText" text="{projectPartnerName}"/>
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+
+        <List id="idRejectionCommentsDetailList" headerText="{i18n>REJECTION_COMMENTS_TITLE}" items="{path: 'rejectionComments', sorter: {path: 'modifiedAt', descending: true}}" visible="{=%{rejectionComments}.length > 0}">
+            <FeedListItem id="idRejectionCommentDetailFeedListItem" sender="{modifiedBy}" timestamp="{modifiedAt}" text="{rejectionComment}"/>
+        </List>
+    </VBox>
+</c:FragmentDefinition>

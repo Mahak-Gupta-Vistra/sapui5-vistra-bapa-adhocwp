@@ -1,0 +1,120 @@
+<c:FragmentDefinition xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:c="sap.ui.core">
+    <VBox id="idAwpTEVBox" visible="{= ${workpackageModel>/contractType} === ${constants>/CONTRACT_TYPES/TIME_EXPENSE/KEY} &amp;&amp; !(${workpackageModel>/productID} || '').includes(${constants>/DISBURSEMENT_PRODUCT/KEY}) }">
+        <f:SimpleForm id="idAwpTEPricingSimpleForm" editable="true" layout="ColumnLayout" title="{i18n>TE_PRICING_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+            <Label id="idAwpValidFromTELabel" text="{i18n>VALID_FROM_LBL}" required="true"/>
+            <DatePicker id="idAwpValidFromTEDatePicker" dateValue="{workpackageModel>/startDate}" placeholder="e.g. Dec 31, 2026" displayFormat="MMM d, yyyy"/>
+            <Label id="idAwpValidToTELabel" text="{i18n>VALID_TO_LBL}" required="true"/>
+            <DatePicker id="idAwpValidToTEDatePicker" dateValue="{workpackageModel>/endDate}" placeholder="e.g. Dec 31, 2026" displayFormat="MMM d, yyyy"/>
+            <Label id="idAwpDiscountTELabel" text="{i18n>DISCOUNT_PERCENT_LBL}" required="true"/>
+            <Input id="idAwpDiscountTEInput" value="{workpackageModel>/discountPercentage}"/>
+        </f:SimpleForm>
+
+        <Table id="idAwpTETable" items="{path: 'workpackageModel>/pricingConditions', sorter: {path: 'product', descending: false}}">
+            <columns>
+                <Column id="idAwpRoleTEColumn">
+                    <Label id="idAwpRoleTELabel" text="{i18n>ROLE_COL}" required="true"/>
+                </Column>
+                <Column id="idAwpRoleDescTEColumn">
+                    <Label id="idAwpRoleDescTELabel" text="{i18n>ROLE_DESC_COL}" required="true"/>
+                </Column>
+                <Column id="idAwpRateTEColumn" hAlign="End">
+                    <Label id="idAwpRateTELabel" text="{i18n>PROJECT_RATE_COL}" required="true"/>
+                </Column>
+                <Column id="idAwpCurrencyTEColumn" width="6rem">
+                    <Label id="idAwpCurrencyTELabel" text="{i18n>CURRENCY_COL}" required="true"/>
+                </Column>
+                <Column id="idAwpPerTEColumn" hAlign="End" width="4rem">
+                    <Label id="idAwpPerTELabel" text="{i18n>PER_COL}" required="true"/>
+                </Column>
+                <Column id="idAwpUOMTEColumn">
+                    <Label id="idAwpUOMTELabel" text="{i18n>UOM_COL}" required="true"/>
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem id="idAwpTEColumnListItem">
+                    <cells>
+                        <Input id="idAwpProductTEInput" value="{workpackageModel>product}"/>
+                        <Input id="idAwpProductDescriptionTEInput" value="{workpackageModel>productDescription}"/>
+                        <Input id="idAwpAmountPricingTEInput" value="{workpackageModel>amount}" textAlign="End"/>
+                        <Input id="idAwpCurrencyTEInput" value="{workpackageModel>currency}"/>
+                        <Input id="idAwpPricingUnitTEInput" value="{workpackageModel>pricingUnit}" textAlign="End"/>
+                        <Input id="idAwpUnitOfMeasureTEInput" value="{workpackageModel>unitOfMeasure}"/>
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </VBox>
+
+    <VBox id="idAwpUsageVBox" visible="{= ${workpackageModel>/contractType} === ${constants>/CONTRACT_TYPES/USAGE/KEY} }">
+        <f:SimpleForm id="idAwpUsagePricingSimpleForm" editable="true" layout="ColumnLayout" title="{i18n>USAGE_PRICING_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+            <Label id="idAwpValidFromUsageLabel" text="{i18n>VALID_FROM_LBL}"/>
+            <DatePicker id="idAwpValidFromUsageDatePicker" dateValue="{workpackageModel>/startDate}" placeholder="e.g. Dec 31, 2026" displayFormat="MMM d, yyyy"/>
+            <Label id="idAwpValidToUsageLabel" text="{i18n>VALID_TO_LBL}"/>
+            <DatePicker id="idAwpValidToUsageDatePicker" dateValue="{workpackageModel>/endDate}" placeholder="e.g. Dec 31, 2026" displayFormat="MMM d, yyyy"/>
+        </f:SimpleForm>
+
+        <VBox id="idAwpBaseVBox" items="{path: 'workpackageModel>/pricingConditions'}">
+            <f:SimpleForm id="idAwpUsageBaseSimpleForm" editable="true" layout="ColumnLayout" title="{i18n>BASE_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+                <Label id="idAwpAmountUsageBaseLabel" text="{i18n>MIN_AMT_LBL}" required="true"/>
+                <Input id="idAwpAmountUsageBaseInput" value="{workpackageModel>amount}"/>
+                <Label id="idAwpCurrencyUsageBaseLabel" text="{i18n>CURRENCY_LBL}" required="true"/>
+                <Input id="idAwpCurrencyUsageBaseInput" value="{workpackageModel>currency}"/>
+            </f:SimpleForm>
+        </VBox>
+
+        <VBox id="idAwpStaticVBox" items="{path: 'workpackageModel>/pricingConditions'}">
+            <f:SimpleForm id="idAwpUsageStaticSimpleForm" editable="true" layout="ColumnLayout" title="{i18n>STATIC_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+                <Label id="idAwpAmountUsageStaticLabel" text="{i18n>FLAT_RATE_LBL}" required="true"/>
+                <Input id="idAwpAmountUsageStaticInput" value="{workpackageModel>amount}"/>
+                <Label id="idAwpCurrencyUsageStaticLabel" text="{i18n>CURRENCY_LBL}" required="true"/>
+                <Input id="idAwpCurrencyUsageStaticInput" value="{workpackageModel>currency}"/>
+                <Label id="idAwpPerStaticLabel" text="{i18n>PER_LBL}" required="true"/>
+                <Input id="idAwpPricingUnitStaticInput" value="{workpackageModel>pricingUnit}"/>
+                <Label id="idAwpUOMStaticLabel" text="{i18n>UOM_LBL}" required="true"/>
+                <Input id="idAwpUOMStaticInput" value="{workpackageModel>unitOfMeasure}"/>
+            </f:SimpleForm>
+        </VBox>
+
+        <Table id="idAwpUsageTable" items="{path: 'workpackageModel>/pricingConditions', sorter: {path: 'scaleQuantityFrom', descending: false}}">
+            <headerToolbar>
+                <OverflowToolbar id="idAwpUsageOverflowToolbar">
+                    <Title id="idAwpTierTitle" text="{i18n>TIER_TITLE}"/>
+                </OverflowToolbar>
+            </headerToolbar>
+            <columns>
+                <Column id="idAwpFromUsageColumn" hAlign="End">
+                    <Label id="idAwpScaleFromLabel" text="{i18n>SCALE_QTY_FROM_LBL}" required="true"/>
+                </Column>
+                <Column id="idAwpToUsageColumn" hAlign="End">
+                    <Label id="idAwpScaleToLabel" text="{i18n>SCALE_QTY_TO_LBL}" required="true"/>
+                </Column>
+                <Column id="idAwpAmountUsageColumn" hAlign="End">
+                    <Label id="idAwpAmountUsageLabel" text="{i18n>PROJECT_AMT_COL}" required="true"/>
+                </Column>
+                <Column id="idAwpCurrencyUsageColumn" width="6rem">
+                    <Label id="idAwpCurrencyUsageLabel" text="{i18n>CURRENCY_COL}" required="true"/>
+                </Column>
+                <Column id="idAwpPerUsageColumn" hAlign="End" width="4rem">
+                    <Label id="idAwpPerUsageLabel" text="{i18n>PER_COL}" required="true"/>
+                </Column>
+                <Column id="idAwpUOMUsageColumn">
+                    <Label id="idAwpUOMUsageLabel" text="{i18n>UOM_COL}" required="true"/>
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem id="idAwpUsageColumnListItem">
+                    <cells>
+                        <Input id="idAwpFromUsageInput" value="{workpackageModel>scaleQuantityFrom}" textAlign="End"/>
+                        <Input id="idAwpToUsageInput" value="{workpackageModel>scaleQuantityTo}" textAlign="End"/>
+                        <Input id="idAwpAmountUsageInput" value="{workpackageModel>amount}" textAlign="End"/>
+                        <Input id="idAwpCurrencyUsageInput" value="{workpackageModel>currency}"/>
+                        <Input id="idAwpPricingUnitUsageInput" value="{workpackageModel>pricingUnit}" textAlign="End"/>
+                        <Input id="idAwpUnitOfMeasureUsageInput" value="{workpackageModel>unitOfMeasure}"/>
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </VBox>
+</c:FragmentDefinition>

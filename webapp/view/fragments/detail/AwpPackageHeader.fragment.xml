@@ -1,0 +1,75 @@
+<c:FragmentDefinition xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:c="sap.ui.core">
+    <f:SimpleForm id="idAwpBasicInfoSimpleForm" editable="true" layout="ColumnLayout" title="{i18n>BASIC_INFO_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+        <f:content>
+            <Label id="idAwpWorkPackageNameLabel" text="{i18n>WP_NAME_LBL}" required="true"/>
+            <Input id="idAwpWorkPackageNameInput" value="{workpackageModel>/workPackageName}"/>
+            <Label id="idAwpWorkPackageDescriptionLabel" text="{i18n>WP_DESC_LBL}"/>
+            <Input id="idAwpWorkPackageDescriptionInput" value="{workpackageModel>/workPackageDescription}"/>
+            <Label id="idAwpStartDateLabel" text="{i18n>WP_START_DATE_LBL}" required="true"/>
+            <DatePicker id="idAwpStartDatePicker" dateValue="{workpackageModel>/startDate}" placeholder="e.g. Dec 23, 2026" displayFormat="MMM d, yyyy" change="onWPDateChange"/>
+            <Label id="idAwpEndDateLabel" text="{i18n>WP_END_DATE_LBL}" required="true"/>
+            <DatePicker id="idAwpEndDatePicker" dateValue="{workpackageModel>/endDate}" placeholder="e.g. Dec 23, 2026" displayFormat="MMM d, yyyy" change="onWPDateChange"/>
+        </f:content>
+    </f:SimpleForm>
+    <f:SimpleForm id="idAwpServiceInfoSimpleForm" editable="true" layout="ColumnLayout" title="{i18n>SERVICE_INFO_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+        <f:content>
+            <Label id="idAwpWorkPackageTypeLabel" text="{i18n>WP_TYPE_LBL}" required="true"/>
+            <Input id="idAwpWorkPackageTypeInput" value="{workpackageModel>/workPackageType}"/>
+            <Label id="idAwpContractTypeLabel" text="{i18n>CONTRACT_TYPE_LBL}" required="true"/>
+            <Select id="idAwpContractTypeSelect" selectedKey="{workpackageModel>/contractType}"
+                items="{path: 'constants>/CONTRACT_TYPES'}">
+                <c:Item key="{constants>KEY}" text="{constants>DESC}"/>
+            </Select>
+            <Label id="idAwpProductIDLabel" text="{i18n>PRODUCT_ID_LBL}" required="true"/>
+            <Input id="idAwpProductIDInput" value="{workpackageModel>/productID}" placeholder="DISB0001PTE"/>
+            <Label id="idAwpProductDescriptionLabel" text="{i18n>PRODUCT_DESC_LBL}" required="true"/>
+            <Input id="idAwpProductDescriptionInput" value="{workpackageModel>/productDescription}" placeholder="Disbursements"/>
+        </f:content>
+    </f:SimpleForm>
+    <f:SimpleForm id="idAwpFinanceInfoSimpleForm" editable="true" layout="ColumnLayout" title="{i18n>FINANCE_INFO_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+        <f:content>
+            <Label id="idAwpProfitCenterLabel" text="{i18n>PROFIT_CENTER_LBL}" required="true"/>
+            <Input id="idAwpProfitCenterInput" value="{workpackageModel>/profitCenter}" placeholder="80100000"/>
+            <Label id="idAwpAmountToBeBilledLabel" text="{i18n>BILLED_AMT_LBL}" required="true"/>
+            <Input id="idAwpAmountToBeBilledInput" value="{workpackageModel>/amountToBeBilled}"/>
+            <Label id="idAwpWBSElementLabel" text="{i18n>WBS_ELEMENT_LBL}"/>
+            <Input id="idAwpWBSElementInput" value="{workpackageModel>/wbsElement}"/>
+            <Label id="idAwpDiscountPercentageLabel" text="{i18n>DISCOUNT_PERCENT_LBL}" required="true"/>
+            <Input id="idAwpDiscountPercentageInput" value="{workpackageModel>/discountPercentage}" placeholder="{i18n>DISCOUNT_PERCENT_PH}"/>
+            <Label id="idAwpACVLabel" text="{i18n>ACV_LBL}" required="true"/>
+            <Input id="idAwpACVInput" value="{workpackageModel>/acv}" placeholder="0.04"/>
+            <Label id="idAwpOverrideBillingLabel" text="{i18n>OVERRIDE_BILLING_LBL}" required="true"/>
+            <ComboBox id="idAwpOverrideBillingComboBox" selectedKey="{workpackageModel>/overrideBillingCombination}"
+                placeholder="{i18n>OVERRIDE_BILLING_PH}"
+                items="{ path: '/OverrideBillingVH', parameters: {$$updateGroupId: '$direct', $$groupId: '$direct'}, sorter: { path: 'Description' } }">
+                <c:ListItem id="idAwpOverrideBillingListItem" key="{ID}" text="{Description}" additionalText="{ID}"/>
+            </ComboBox>
+        </f:content>
+    </f:SimpleForm>
+    <f:SimpleForm id="idAwpBlockedFunctionsSimpleForm" editable="true" layout="ColumnLayout" title="{i18n>BLOCKED_FUNCTIONS_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+        <f:content>
+            <Label id="idAwpTimeRecordingLabel" text="{i18n>TIME_RECORDING_LBL}"/>
+            <CheckBox id="idAwpTimeRecordingCheckBox" selected="{workpackageModel>/timeRecordingBlocked}"/>
+            <Label id="idAwpActivityAllocationLabel" text="{i18n>ACTIVITY_ALLOC_LBL}"/>
+            <CheckBox id="idAwpActivityAllocationCheckBox" selected="{workpackageModel>/activityAllocationBlocked}"/>
+            <Label id="idAwpConcurExpenseLabel" text="{i18n>CONCUR_EXPENSE_LBL}"/>
+            <CheckBox id="idAwpConcurExpenseCheckBox" selected="{workpackageModel>/concurExpensePostingBlocked}"/>
+            <Label id="idAwpPurchasingLabel" text="{i18n>PURCHASING_LBL}"/>
+            <CheckBox id="idAwpPurchasingCheckBox" selected="{workpackageModel>/purchasingBlocked}"/>
+            <Label id="idAwpOtherExpenseLabel" text="{i18n>OTHER_EXPENSE_LBL}"/>
+            <CheckBox id="idAwpOtherExpenseCheckBox" selected="{workpackageModel>/otherExpensePostingBlocked}"/>
+        </f:content>
+    </f:SimpleForm>
+    <f:SimpleForm id="idAwpOtherInfoSimpleForm" editable="true" layout="ColumnLayout" title="{i18n>OTHER_INFO_TITLE}" columnsM="3" columnsL="4" columnsXL="6">
+        <f:content>
+            <Label id="idAwpBridgeCategoryLabel" text="{i18n>BRIDGE_CATEGORY_LBL}" required="true"/>
+            <Input id="idAwpBridgeCategoryInput" value="{workpackageModel>/bridgeCategory}"/>
+            <Label id="idAwpAffiliateIndicatorLabel" text="{i18n>AFFILIATE_IND_LBL}"/>
+            <CheckBox id="idAwpAffiliateIndicatorCheckBox" selected="{workpackageModel>/affiliateIndicator}"/>
+            <Label id="idAwpAffiliatePRNoLabel" text="{i18n>AFFILIATE_PR_NO_LBL}"/>
+            <Input id="idAwpAffiliatePRNoInput" value="{workpackageModel>/affiliatePRNo}"/>
+        </f:content>
+    </f:SimpleForm>
+</c:FragmentDefinition>

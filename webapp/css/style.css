@@ -1,0 +1,4 @@
+/* Make flexible column layout fit rest of screen */
+.comVistraCPVTProject :is(div):has(> .sapFFCL) {
+    height: 95%;
+}

@@ -1,0 +1,27 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page id="idWorkPackagePage" title="{workPackageName}" titleAlignment="Start">
+        <headerContent>
+            <OverflowToolbar id="idWPDEtailOverflowToolbar">
+                <Button id="idCloseWizardButton" icon="sap-icon://decline" press="onCloseMidColumn"/>
+            </OverflowToolbar>
+        </headerContent>
+        <content>
+            <Panel id="idWPHeaderWizardPanel" class="sapUiTinyMarginTop">
+                <core:Fragment fragmentName="com.vistra.bapa.adhocwp.view.fragments.wizard.WorkPackageHeader" type="XML"/>
+            </Panel>
+            <Panel id="idBillingWizardPanel" class="sapUiTinyMarginTop">
+                <core:Fragment fragmentName="com.vistra.bapa.adhocwp.view.fragments.wizard.BillingPlan" type="XML"/>
+            </Panel>
+            <Panel id="idServiceDatesWizardPanel" class="sapUiTinyMarginTop">
+                <core:Fragment fragmentName="com.vistra.bapa.adhocwp.view.fragments.wizard.ServiceDates" type="XML"/>
+            </Panel>
+            <Panel id="idPricingWizardPanel" class="sapUiTinyMarginTop" visible="{=%{contractType} === ${constants>/CONTRACT_TYPES/USAGE/KEY} || %{contractType} === ${constants>/CONTRACT_TYPES/TIME_EXPENSE/KEY}}">
+                <core:Fragment fragmentName="com.vistra.bapa.adhocwp.view.fragments.wizard.Pricing" type="XML"/>
+            </Panel>
+            <Panel id="idResourcesWizardPanel" class="sapUiTinyMarginTop">
+                <core:Fragment fragmentName="com.vistra.bapa.adhocwp.view.fragments.wizard.Resources" type="XML"/>
+            </Panel>
+        </content>
+    </Page>
+</core:FragmentDefinition>

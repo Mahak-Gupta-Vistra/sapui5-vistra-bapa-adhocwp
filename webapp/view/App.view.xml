@@ -1,0 +1,5 @@
+<mvc:View controllerName="com.vistra.bapa.adhocwp.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <App id="app" class="comVistraCPVTProject"/>
+</mvc:View>
